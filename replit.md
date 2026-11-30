@@ -1,29 +1,30 @@
 # STEM Industry Skills — SPC Practice Prototype
 
-A five-minute educational web prototype for laboratory STEM PhD students practicing an SPC control-chart concept using fictional data.
+A focused educational prototype for laboratory STEM PhD students reviewing AI skill suggestions, correcting a learning plan, and practicing an SPC concept using fictional data.
 
 ## Milestone scope
 
-This is the First Working Slice for a Current State of Generative AI semester project. Keep this milestone frontend-only, with prepared examples and deterministic branching. Do not add live AI, accounts, payments, a database, permanent learner profiles, job-board integration, instrument simulation, or a large course catalog. Do not publish yet.
+This is the First Working Slice for a Current State of Generative AI semester project. The user authorized a live-AI revision of the earlier prepared-only slice: varied job/background analysis, correctable findings and learning plans, and visible protected Start over. Preserve prepared SPC practice. Do not add accounts, payments, a database, permanent learner profiles, job-board integration, instrument simulation, or a large course catalog. Do not publish or push without a new user request.
 
 The audience is final-year laboratory STEM PhD students transitioning into industry; avoid overstating their experience or suggesting certification or workplace competence. The title is descriptive and provisional, not an approved brand.
 
-**Why:** the user deliberately scoped this milestone to one understandable five-minute learning flow, not a production learning platform.
+**Why:** the user wants three focused improvements to the existing educational slice, not a production learning platform.
 
 See `README.md` for use, limitations, references, and observed test results. Keep it suitable for the user's existing public GitHub repository; do not create or replace a repository.
 
 ## Run & Operate
 
-- Open the web preview at `/` and select **Load sample scenario**.
-- Managed workflow: `artifacts/spc-learning-slice: web`.
+- Open the web preview at `/`; choose live AI with consent or prepared sample.
+- Managed workflows: `artifacts/spc-learning-slice: web` and `artifacts/api-server: API Server`.
 - `pnpm --filter @workspace/spc-learning-slice typecheck` — app type check.
 - `node --test artifacts/spc-learning-slice/tests/logic.test.mjs` — deterministic rule checks.
-- No secrets, database, or backend are needed for this prototype.
+- `pnpm --filter @workspace/spc-learning-slice test` — 7 original rules plus DOM/safety tests; no live calls.
+- Live mode uses Replit-managed OpenAI server configuration. Never expose values. Prepared mode does not call the provider. No database is used.
 
 ## Stack
 
 - pnpm workspaces, React, Vite, TypeScript; in-memory React state only.
-- The starter API and database libraries are unused by this prototype.
+- Express API and Replit AI Integrations/OpenAI; generated shared API contracts. Database libraries are unused.
 
 ## Where things live
 
@@ -32,11 +33,13 @@ See `README.md` for use, limitations, references, and observed test results. Kee
 
 ## Architecture decisions
 
-Only the exact fictional scenario is supported; arbitrary text must receive an explicit unsupported-content message, not an implied AI analysis. Self-reported experience must not be silently overridden by diagnostic feedback.
+Live mode accepts meaningful varied inputs and must never silently substitute prepared responses. Prepared mode supports only the exact sample. Self-reported corrections are authoritative in the deterministic plan; missing information is unknown, not missing competence. Every finding needs review before a plan. Do not force SPC for unrelated roles. Source edits invalidate old findings/plan/practice; Start over asks before clearing work. Self-reported SPC experience must not be silently overridden by diagnostic feedback.
+
+**Why:** omitted experience and weak transfer inferences can create false deficits; corrections must actually change recommendations rather than merely change displayed labels.
 
 ## Product
 
-Target scenario → confirm potential gap → diagnostic and introductory/challenge practice → review. Fictional data, supplied historical control limits, optional specification comparison, answer-specific feedback, retries and restart.
+Target role/background → review and correct evidence-linked findings → prioritized plan with optional SPC practice → review actual attempts. Fictional SPC data, supplied historical control limits, optional specification comparison, answer-specific feedback and retries remain deterministic.
 
 ## User preferences
 

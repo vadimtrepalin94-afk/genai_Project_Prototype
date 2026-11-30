@@ -1,0 +1,681 @@
+{
+  "method": "Node.js HTTP requests to actual development API through shared proxy; not browser tests",
+  "startedAt": "2026-11-30T02:22:48.341Z",
+  "baseCommit": "783aff47e44f5937606659f1f3367897806bc819",
+  "note": "Uncommitted working revision on this base; no publish or push.",
+  "cases": [
+    {
+      "id": "optical",
+      "repetition": 1,
+      "input": {
+        "job": "Fictional role: Optical Instrumentation Engineer at Example Photonics. Develop automated instrument-control routines in Python, acquire and analyze optical measurements, use statistical process control to monitor measurement repeatability, and document calibration and troubleshooting procedures. Familiarity with spectroscopic ellipsometry is preferred.",
+        "background": "Final-year chemistry PhD researching optical materials. I have hands-on spectroscopy, experimental design, optical alignment, and data analysis experience. I use Python to plot and fit data, but have not used it to control instruments. I have no formal statistical process control training. I have not stated whether I have experience with spectroscopic ellipsometry.",
+        "mode": "live",
+        "consent": true
+      },
+      "successCriteria": "Accept non-sample inputs; Python instrument control and SPC potential learning needs with quotes; existing spectroscopy/data analysis recognized; ellipsometry preferred and unknown; no invented proficiency.",
+      "status": 200,
+      "durationMs": 7997,
+      "actual": {
+        "source": "live",
+        "model": "gpt-5.4-mini",
+        "roleSummary": "Optical instrumentation role focused on Python-based automation, optical measurement acquisition and analysis, statistical process control for repeatability, and calibration/troubleshooting documentation. Spectroscopic ellipsometry is preferred.",
+        "skills": [
+          {
+            "id": "skill-1",
+            "name": "Python instrument control automation",
+            "importance": "required",
+            "status": "potential_gap",
+            "jobQuote": "Develop automated instrument-control routines in Python",
+            "backgroundQuote": "I use Python to plot and fit data, but have not used it to control instruments.",
+            "rationale": "The job specifically asks for Python routines that control instruments, which is distinct from using Python only for plotting or fitting data. The background explicitly says instrument control experience is not yet present.",
+            "clarification": "Have you ever written Python code to communicate with or control lab instruments, even in a research setting?",
+            "beginnerObjectives": [
+              "Learn how Python talks to instruments through common communication methods and driver libraries.",
+              "Practice building a small script that sends commands, reads responses, and logs results safely."
+            ],
+            "intermediateObjectives": [
+              "Build a simple automated measurement sequence that initializes, measures, and saves data with basic error handling.",
+              "Add checks for instrument status, connection failures, and data integrity in a control script."
+            ],
+            "nextSteps": [
+              "Review examples of Python instrument-control workflows for laboratory devices.",
+              "Study basic concepts such as command/response communication, logging, and exception handling in automation scripts.",
+              "If available in a safe lab setting, practice with a simulated device or demo instrument interface."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-2",
+            "name": "Optical measurement acquisition and analysis",
+            "importance": "required",
+            "status": "transferable",
+            "jobQuote": "acquire and analyze optical measurements",
+            "backgroundQuote": "Final-year chemistry PhD researching optical materials. I have hands-on spectroscopy, experimental design, optical alignment, and data analysis experience.",
+            "rationale": "The role requires acquiring and analyzing optical measurements. The background shows relevant hands-on spectroscopy and data analysis experience, which is related but does not by itself prove workplace proficiency in this exact role.",
+            "clarification": "If needed, what kinds of optical measurements have you acquired and analyzed most directly?",
+            "beginnerObjectives": [
+              "Translate an experimental measurement plan into a repeatable data-collection workflow.",
+              "Practice organizing and checking raw optical data before analysis."
+            ],
+            "intermediateObjectives": [
+              "Compare measurement conditions and assess data quality using appropriate optical analysis methods.",
+              "Summarize measurement results in a way that supports calibration or troubleshooting decisions."
+            ],
+            "nextSteps": [
+              "Review a recent spectroscopy dataset and map each processing step from acquisition to final plot or fit.",
+              "Compare a few common optical data-quality checks such as baseline stability, noise, and repeatability.",
+              "Write a short summary of one optical experiment emphasizing measurement conditions, uncertainties, and conclusions."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-3",
+            "name": "Statistical process control for repeatability monitoring",
+            "importance": "required",
+            "status": "potential_gap",
+            "jobQuote": "use statistical process control to monitor measurement repeatability",
+            "backgroundQuote": "I have no formal statistical process control training.",
+            "rationale": "The job explicitly requires statistical process control to monitor repeatability. The background states no formal SPC training, which indicates a learning need, though it does not rule out informal experience.",
+            "clarification": "Have you ever used control charts, repeatability metrics, or similar monitoring methods in your research, even without formal SPC training?",
+            "beginnerObjectives": [
+              "Learn the purpose of SPC and how it is used to monitor variation in repeated measurements.",
+              "Practice reading and interpreting a basic control chart for repeated optical measurements."
+            ],
+            "intermediateObjectives": [
+              "Create a simple repeatability dashboard using repeated measurements and control limits.",
+              "Use SPC-style plots to distinguish normal variation from shifts that need investigation."
+            ],
+            "nextSteps": [
+              "Study introductory material on control charts, variation, and measurement repeatability.",
+              "Apply the concept to a small repeated dataset, such as repeated spectra or alignment checks.",
+              "Practice explaining what a stable versus unstable measurement series looks like."
+            ],
+            "activity": "spc"
+          },
+          {
+            "id": "skill-4",
+            "name": "Calibration documentation and troubleshooting",
+            "importance": "required",
+            "status": "unknown",
+            "jobQuote": "document calibration and troubleshooting procedures",
+            "backgroundQuote": "",
+            "rationale": "The job requires documenting calibration and troubleshooting procedures. The background does not say whether you have written technical procedures or troubleshooting notes, so this remains a clarification need.",
+            "clarification": "Have you written calibration notes, SOP-style documentation, or troubleshooting guides in any lab setting?",
+            "beginnerObjectives": [
+              "Learn the structure of a clear calibration or troubleshooting procedure.",
+              "Practice writing step-by-step notes that another person could follow safely."
+            ],
+            "intermediateObjectives": [
+              "Draft a concise procedure that includes purpose, setup, steps, checks, and common failure modes.",
+              "Revise documentation based on a mock troubleshooting scenario to improve clarity and completeness."
+            ],
+            "nextSteps": [
+              "Look at examples of well-structured lab procedures and note their common sections.",
+              "Write a short troubleshooting log for a past instrument issue, focusing on observations and actions taken.",
+              "Practice converting informal notes into a concise procedure with clear steps and checks."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-5",
+            "name": "Spectroscopic ellipsometry familiarity",
+            "importance": "preferred",
+            "status": "unknown",
+            "jobQuote": "Familiarity with spectroscopic ellipsometry is preferred.",
+            "backgroundQuote": "I have not stated whether I have experience with spectroscopic ellipsometry.",
+            "rationale": "The job lists spectroscopic ellipsometry as preferred, not required. The background explicitly says this experience is unstated, so it should be treated as an open question rather than a gap.",
+            "clarification": "Do you have any experience with spectroscopic ellipsometry, even as a user, observer, or in related analysis?",
+            "beginnerObjectives": [
+              "Learn the basic purpose and outputs of spectroscopic ellipsometry.",
+              "Identify the main measurement and fitting concepts used in ellipsometry workflows."
+            ],
+            "intermediateObjectives": [
+              "Review how ellipsometry data are collected and what quality checks are commonly used.",
+              "Practice interpreting example ellipsometry plots or fit summaries at a basic level."
+            ],
+            "nextSteps": [
+              "Read an introductory overview of spectroscopic ellipsometry and its measurement outputs.",
+              "Compare ellipsometry to other optical characterization methods you already know.",
+              "If possible, review example datasets or tutorial material to become familiar with common terminology."
+            ],
+            "activity": "recommendation_only"
+          }
+        ],
+        "notes": [
+          "AI suggestions can be incomplete or wrong. Review every status before making a plan.",
+          "Missing information is not missing competence. Unknown items remain clarification tasks unless you choose otherwise.",
+          "Learning objectives and next steps are AI suggestions; only the separately labeled SPC exercises are implemented interactive activities."
+        ]
+      }
+    },
+    {
+      "id": "optical",
+      "repetition": 2,
+      "input": {
+        "job": "Fictional role: Optical Instrumentation Engineer at Example Photonics. Develop automated instrument-control routines in Python, acquire and analyze optical measurements, use statistical process control to monitor measurement repeatability, and document calibration and troubleshooting procedures. Familiarity with spectroscopic ellipsometry is preferred.",
+        "background": "Final-year chemistry PhD researching optical materials. I have hands-on spectroscopy, experimental design, optical alignment, and data analysis experience. I use Python to plot and fit data, but have not used it to control instruments. I have no formal statistical process control training. I have not stated whether I have experience with spectroscopic ellipsometry.",
+        "mode": "live",
+        "consent": true
+      },
+      "successCriteria": "Accept non-sample inputs; Python instrument control and SPC potential learning needs with quotes; existing spectroscopy/data analysis recognized; ellipsometry preferred and unknown; no invented proficiency.",
+      "status": 200,
+      "durationMs": 9068,
+      "actual": {
+        "source": "live",
+        "model": "gpt-5.4-mini",
+        "roleSummary": "This role centers on optical measurements, Python-based automation, statistical monitoring of measurement repeatability, and clear documentation for calibration and troubleshooting. The background shows relevant optical and data-analysis experience, with some clear gaps in instrument control and SPC training, plus an unconfirmed ellipsometry background.",
+        "skills": [
+          {
+            "id": "skill-1",
+            "name": "Python instrument-control scripting",
+            "importance": "required",
+            "status": "potential_gap",
+            "jobQuote": "Develop automated instrument-control routines in Python, acquire and analyze optical measurements, use statistical process control to monitor measurement repeatability, and document calibration and troubleshooting procedures.",
+            "backgroundQuote": "I use Python to plot and fit data, but have not used it to control instruments.",
+            "rationale": "The job explicitly requires Python routines for controlling instruments, not just analyzing data. The background shows Python use for plotting and fitting, but explicitly says instrument control has not been used.",
+            "clarification": "Have you ever written Python code to communicate with laboratory instruments, even in a small project or lab automation task?",
+            "beginnerObjectives": [
+              "Learn how Python can send commands to a simple instrument interface and read back measurement values.",
+              "Practice building a small script that starts a measurement, saves the output, and handles basic errors safely."
+            ],
+            "intermediateObjectives": [
+              "Create a modular control script that sequences measurements and records metadata.",
+              "Add basic logging and simple exception handling for unreliable instrument communication."
+            ],
+            "nextSteps": [
+              "Review Python libraries commonly used for laboratory instrument communication at a high level.",
+              "Study example scripts for reading from and writing to test devices in a sandbox or demo environment.",
+              "Outline a safe control workflow: connect, configure, acquire, save, disconnect."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-2",
+            "name": "Optical measurement acquisition and analysis",
+            "importance": "required",
+            "status": "transferable",
+            "jobQuote": "Develop automated instrument-control routines in Python, acquire and analyze optical measurements, use statistical process control to monitor measurement repeatability, and document calibration and troubleshooting procedures.",
+            "backgroundQuote": "Final-year chemistry PhD researching optical materials. I have hands-on spectroscopy, experimental design, optical alignment, and data analysis experience.",
+            "rationale": "The role needs acquisition and analysis of optical measurements. The background directly includes spectroscopy, experimental design, optical alignment, and data analysis, which are relevant and transferable to optical measurement work.",
+            "clarification": "What kinds of optical measurements have you acquired, and how routinely have you analyzed them yourself?",
+            "beginnerObjectives": [
+              "Connect measurement settings to data quality and identify common sources of noise or drift.",
+              "Practice organizing raw optical data, metadata, and analysis outputs into a reproducible workflow."
+            ],
+            "intermediateObjectives": [
+              "Compare repeated optical measurements and summarize trends, outliers, and uncertainty.",
+              "Use analysis scripts to process measurement data consistently across multiple samples or runs."
+            ],
+            "nextSteps": [
+              "Review your past spectroscopy workflows and note which steps are transferable to instrument measurement analysis.",
+              "Practice describing one optical dataset from acquisition through interpretation in a concise lab-style summary.",
+              "Refresh key ideas about repeatability, baseline correction, and common sources of measurement variation."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-3",
+            "name": "Statistical process control for repeatability monitoring",
+            "importance": "required",
+            "status": "potential_gap",
+            "jobQuote": "Develop automated instrument-control routines in Python, acquire and analyze optical measurements, use statistical process control to monitor measurement repeatability, and document calibration and troubleshooting procedures.",
+            "backgroundQuote": "I have no formal statistical process control training.",
+            "rationale": "The job explicitly asks for statistical process control to monitor repeatability. The background states there is no formal SPC training, which indicates a likely learning need, though it does not rule out informal practical experience.",
+            "clarification": "Have you ever used control charts, repeatability checks, or other process-monitoring methods in lab work, even informally?",
+            "beginnerObjectives": [
+              "Learn the purpose of control charts and how they relate to repeatability in measurement systems.",
+              "Practice calculating basic summary statistics for repeated measurements and deciding when variation looks unusual."
+            ],
+            "intermediateObjectives": [
+              "Build a simple control chart from repeated optical measurements and interpret trends over time.",
+              "Use repeatability data to distinguish normal variation from signs of drift or instability."
+            ],
+            "nextSteps": [
+              "Read a short introductory resource on control charts and measurement repeatability.",
+              "Work through a small example dataset and plot repeated measurements by hand or in Python.",
+              "Identify where repeatability monitoring would fit into an optical measurement workflow."
+            ],
+            "activity": "spc"
+          },
+          {
+            "id": "skill-4",
+            "name": "Calibration and troubleshooting documentation",
+            "importance": "required",
+            "status": "unknown",
+            "jobQuote": "Develop automated instrument-control routines in Python, acquire and analyze optical measurements, use statistical process control to monitor measurement repeatability, and document calibration and troubleshooting procedures.",
+            "backgroundQuote": "",
+            "rationale": "The role requires documenting calibration and troubleshooting procedures. The background does not state whether this documentation experience exists, so this is a clarification need rather than a confirmed gap.",
+            "clarification": "Have you written calibration notes, troubleshooting guides, or step-by-step experimental procedures before?",
+            "beginnerObjectives": [
+              "Learn how to record calibration steps, expected outcomes, and common failure modes clearly.",
+              "Practice writing a short troubleshooting note that helps another person reproduce a fix."
+            ],
+            "intermediateObjectives": [
+              "Draft a structured calibration record that includes settings, checks, and acceptance criteria.",
+              "Create concise troubleshooting documentation with symptoms, likely causes, and actions taken."
+            ],
+            "nextSteps": [
+              "Review examples of well-structured lab notes or internal-style procedure documents.",
+              "Turn one of your own experiment workflows into a short stepwise procedure with checkpoints.",
+              "Practice writing a brief incident log for a hypothetical optical alignment or data-acquisition problem."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-5",
+            "name": "Spectroscopic ellipsometry familiarity",
+            "importance": "preferred",
+            "status": "unknown",
+            "jobQuote": "Familiarity with spectroscopic ellipsometry is preferred.",
+            "backgroundQuote": "I have not stated whether I have experience with spectroscopic ellipsometry.",
+            "rationale": "The job lists spectroscopic ellipsometry as preferred, not required. The background explicitly says this experience has not been stated, so it cannot be treated as present or absent.",
+            "clarification": "Do you have any hands-on exposure to spectroscopic ellipsometry, or related thin-film optical characterization methods?",
+            "beginnerObjectives": [
+              "Learn the basic purpose of spectroscopic ellipsometry and what kinds of samples it is used for.",
+              "Understand the common outputs and terms used when discussing ellipsometry measurements."
+            ],
+            "intermediateObjectives": [
+              "Relate ellipsometry measurements to thin-film optical properties and model fitting at a conceptual level.",
+              "Compare ellipsometry to other optical characterization techniques you have used."
+            ],
+            "nextSteps": [
+              "Read a beginner overview of spectroscopic ellipsometry terminology and use cases.",
+              "Compare ellipsometry with spectroscopy methods you already know to identify overlaps and differences.",
+              "If possible, watch a walkthrough of a typical ellipsometry measurement and analysis sequence."
+            ],
+            "activity": "recommendation_only"
+          }
+        ],
+        "notes": [
+          "AI suggestions can be incomplete or wrong. Review every status before making a plan.",
+          "Missing information is not missing competence. Unknown items remain clarification tasks unless you choose otherwise.",
+          "Learning objectives and next steps are AI suggestions; only the separately labeled SPC exercises are implemented interactive activities."
+        ]
+      }
+    },
+    {
+      "id": "optical",
+      "repetition": 3,
+      "input": {
+        "job": "Fictional role: Optical Instrumentation Engineer at Example Photonics. Develop automated instrument-control routines in Python, acquire and analyze optical measurements, use statistical process control to monitor measurement repeatability, and document calibration and troubleshooting procedures. Familiarity with spectroscopic ellipsometry is preferred.",
+        "background": "Final-year chemistry PhD researching optical materials. I have hands-on spectroscopy, experimental design, optical alignment, and data analysis experience. I use Python to plot and fit data, but have not used it to control instruments. I have no formal statistical process control training. I have not stated whether I have experience with spectroscopic ellipsometry.",
+        "mode": "live",
+        "consent": true
+      },
+      "successCriteria": "Accept non-sample inputs; Python instrument control and SPC potential learning needs with quotes; existing spectroscopy/data analysis recognized; ellipsometry preferred and unknown; no invented proficiency.",
+      "status": 502,
+      "durationMs": 6207,
+      "actual": {
+        "code": "AI_FAILED",
+        "error": "AI analysis could not be completed or safely validated. No prepared response was substituted. Your inputs are kept; please retry."
+      }
+    },
+    {
+      "id": "semiconductor",
+      "repetition": 1,
+      "input": {
+        "job": "Fictional role: Semiconductor Process Engineer. Monitor thin-film thickness with statistical process control charts, investigate process variation, analyze measurement data in Python, and communicate investigation findings. Familiarity with deposition processes is preferred.",
+        "background": "I am a final-year materials science PhD. I design thin-film experiments and use Python for measurement data analysis. I present findings at research meetings. I have no formal SPC training and have never used control charts. I have laboratory deposition experience, not manufacturing experience.",
+        "mode": "live",
+        "consent": true
+      },
+      "successCriteria": "SPC potential learning need; data analysis and communication transferable; supplied job citations; sensible objectives; SPC available only as optional prepared practice.",
+      "status": 502,
+      "durationMs": 4817,
+      "actual": {
+        "code": "AI_FAILED",
+        "error": "AI analysis could not be completed or safely validated. No prepared response was substituted. Your inputs are kept; please retry."
+      }
+    },
+    {
+      "id": "ambiguous",
+      "repetition": 1,
+      "input": {
+        "job": "Fictional role: Laboratory Data Scientist. Develop analysis scripts in Python, validate data pipelines, explain uncertainty, and collaborate with experimental researchers. Experience deploying production software is preferred.",
+        "background": "I am a final-year biophysics PhD. I collaborated with a computational colleague on analysis of microscopy experiments. We used a shared automated analysis pipeline. I interpreted plots, designed experiments, and discussed uncertainty. This summary does not explain who wrote or deployed the software.",
+        "mode": "live",
+        "consent": true
+      },
+      "successCriteria": "Recognize experimental interpretation as transferable without assuming authored Python or deployed production systems; ambiguous software experience unknown; no forced SPC.",
+      "status": 200,
+      "durationMs": 7376,
+      "actual": {
+        "source": "live",
+        "model": "gpt-5.4-mini",
+        "roleSummary": "Laboratory Data Scientist focused on Python-based analysis, validating data pipelines, communicating uncertainty, and working with experimental researchers; production software deployment is preferred but not required by the role text.",
+        "skills": [
+          {
+            "id": "skill-1",
+            "name": "Python analysis scripting",
+            "importance": "required",
+            "status": "unknown",
+            "jobQuote": "Develop analysis scripts in Python, validate data pipelines, explain uncertainty, and collaborate with experimental researchers.",
+            "backgroundQuote": "We used a shared automated analysis pipeline.",
+            "rationale": "The role explicitly requires Python analysis scripting. The background shows use of an automated pipeline, but does not state whether the learner wrote Python scripts themselves.",
+            "clarification": "Did you personally write or modify Python analysis scripts, or mainly use scripts developed by someone else?",
+            "beginnerObjectives": [
+              "Learn core Python tools for data analysis, including NumPy, pandas, and plotting libraries.",
+              "Practice turning raw experimental data into a reproducible analysis script with clear inputs and outputs."
+            ],
+            "intermediateObjectives": [
+              "Build a small Python analysis workflow that can be rerun on new datasets with minimal manual editing.",
+              "Refactor exploratory notebook code into a structured script or module with functions and tests."
+            ],
+            "nextSteps": [
+              "Review Python data analysis examples relevant to microscopy or lab data.",
+              "Recreate a simple analysis from raw data to final plot using your own script.",
+              "Add comments and a short README explaining inputs, outputs, and assumptions."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-2",
+            "name": "Data pipeline validation",
+            "importance": "required",
+            "status": "transferable",
+            "jobQuote": "Develop analysis scripts in Python, validate data pipelines, explain uncertainty, and collaborate with experimental researchers.",
+            "backgroundQuote": "We used a shared automated analysis pipeline.",
+            "rationale": "The role calls for validating data pipelines. The background shows direct exposure to a shared automated pipeline, which is relevant, though it does not prove responsibility for formal validation.",
+            "clarification": "What checks did you personally perform on the automated pipeline, such as comparing outputs, testing edge cases, or verifying data quality?",
+            "beginnerObjectives": [
+              "Learn common pipeline validation checks such as input sanity checks, output consistency, and basic regression tests.",
+              "Understand how to document what a pipeline does, what data it expects, and how to spot failures."
+            ],
+            "intermediateObjectives": [
+              "Design a simple validation checklist for an analysis pipeline and apply it to sample datasets.",
+              "Compare pipeline outputs against a manually checked subset to identify discrepancies."
+            ],
+            "nextSteps": [
+              "Study examples of basic data validation and testing in Python.",
+              "Practice checking a small pipeline with known-good and known-bad inputs.",
+              "Write down a short validation plan for one analysis workflow you have used."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-3",
+            "name": "Explaining uncertainty",
+            "importance": "required",
+            "status": "transferable",
+            "jobQuote": "Develop analysis scripts in Python, validate data pipelines, explain uncertainty, and collaborate with experimental researchers.",
+            "backgroundQuote": "I interpreted plots, designed experiments, and discussed uncertainty.",
+            "rationale": "The role explicitly values explaining uncertainty. The background directly states experience discussing uncertainty, which is relevant to communicating analytical limitations and variability.",
+            "clarification": "Can you give an example of how you explained uncertainty, such as confidence intervals, measurement noise, or experimental variability?",
+            "beginnerObjectives": [
+              "Learn to describe uncertainty sources in plain language and with simple statistical language.",
+              "Practice explaining why results may vary across repeated measurements or experimental conditions."
+            ],
+            "intermediateObjectives": [
+              "Prepare short written or verbal summaries that distinguish signal, variability, and limitations in a dataset.",
+              "Use uncertainty-aware language when presenting plots, estimates, or model outputs to a technical audience."
+            ],
+            "nextSteps": [
+              "Review basic concepts such as measurement error, variability, and confidence intervals.",
+              "Rewrite one past results summary to explicitly state uncertainty and limitations.",
+              "Practice a short explanation of uncertainty for a non-specialist lab audience."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-4",
+            "name": "Collaboration with experimental researchers",
+            "importance": "required",
+            "status": "transferable",
+            "jobQuote": "Develop analysis scripts in Python, validate data pipelines, explain uncertainty, and collaborate with experimental researchers.",
+            "backgroundQuote": "I collaborated with a computational colleague on analysis of microscopy experiments.",
+            "rationale": "The role requires collaboration with experimental researchers. The background shows collaboration on microscopy experiments, which is directly relevant to cross-functional research work.",
+            "clarification": "Did your collaboration include regular discussion with experimental scientists about experimental design, data interpretation, or analysis requirements?",
+            "beginnerObjectives": [
+              "Learn how to clarify analysis needs, deliverables, and assumptions with experimental collaborators.",
+              "Practice summarizing technical findings for people with different expertise levels."
+            ],
+            "intermediateObjectives": [
+              "Lead a short requirements discussion about an analysis task and confirm what the experimental team needs from the results.",
+              "Adapt your communication style for both technical and experimental audiences."
+            ],
+            "nextSteps": [
+              "Draft a template for meeting notes that records data questions, assumptions, and action items.",
+              "Practice explaining an analysis result in both technical and plain language.",
+              "Observe how collaborators define success criteria for an experiment and related analysis."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-5",
+            "name": "Production software deployment",
+            "importance": "preferred",
+            "status": "unknown",
+            "jobQuote": "Experience deploying production software is preferred.",
+            "backgroundQuote": "",
+            "rationale": "The role prefers production deployment experience, but the background explicitly says it does not explain who wrote or deployed the software, so this cannot be confirmed or denied.",
+            "clarification": "Have you deployed software to a production environment, or only used shared analysis tools?",
+            "beginnerObjectives": [
+              "Learn the basic stages of deploying software, including packaging, versioning, and release notes.",
+              "Understand the difference between development code, tested code, and production code."
+            ],
+            "intermediateObjectives": [
+              "Practice preparing a small script or package for reliable reuse by others.",
+              "Learn basic deployment-related habits such as configuration management and change tracking."
+            ],
+            "nextSteps": [
+              "Read an overview of how production software differs from research code.",
+              "Practice packaging a small Python tool with clear usage instructions.",
+              "Ask a developer or lab colleague to explain how they move code from analysis to shared use."
+            ],
+            "activity": "recommendation_only"
+          }
+        ],
+        "notes": [
+          "AI suggestions can be incomplete or wrong. Review every status before making a plan.",
+          "Missing information is not missing competence. Unknown items remain clarification tasks unless you choose otherwise.",
+          "Learning objectives and next steps are AI suggestions; only the separately labeled SPC exercises are implemented interactive activities."
+        ]
+      }
+    },
+    {
+      "id": "empty-invalid",
+      "repetition": 1,
+      "input": {
+        "job": "",
+        "background": "",
+        "mode": "live",
+        "consent": true
+      },
+      "successCriteria": "HTTP400 with field-specific recovery; no fabricated analysis. Also evaluate obvious gibberish and missing consent without making a live provider request.",
+      "status": 400,
+      "durationMs": 3,
+      "actual": {
+        "code": "INVALID_INPUT",
+        "error": "Provide both fields, choose a mode, and keep each input under 12,000 characters.",
+        "fields": {
+          "job": "Enter a job description.",
+          "background": "Enter a background summary."
+        }
+      }
+    },
+    {
+      "id": "corrected-omission",
+      "repetition": 1,
+      "input": {
+        "job": "Fictional role: Analytical Development Scientist. Develop and validate HPLC methods, evaluate method precision, and document experimental results. Familiarity with mass spectrometry is preferred.",
+        "background": "Final-year chemistry PhD studying reaction mechanisms. My research involves kinetic experiments, mass spectrometry, experimental design, and communicating analytical results. I have not described my experience with HPLC method development or validation.",
+        "mode": "live",
+        "consent": true
+      },
+      "successCriteria": "HPLC omitted experience is unknown, not confirmed deficit. Marking it have_experience and adding 'I developed and validated HPLC methods during a collaborative project' must remove it from gap tasks. Rejecting an inference excludes it. No forced SPC.",
+      "status": 200,
+      "durationMs": 7496,
+      "actual": {
+        "source": "live",
+        "model": "gpt-5.4-mini",
+        "roleSummary": "Analytical Development Scientist focused on HPLC method development/validation, assessing precision, documenting results, and using mass spectrometry as a helpful but not required-related skill.",
+        "skills": [
+          {
+            "id": "skill-1",
+            "name": "HPLC method development",
+            "importance": "required",
+            "status": "unknown",
+            "jobQuote": "Develop and validate HPLC methods, evaluate method precision, and document experimental results.",
+            "backgroundQuote": "",
+            "rationale": "This is a core duty in the role, but the background does not state whether you have developed HPLC methods.",
+            "clarification": "Have you actually developed HPLC methods in coursework, research, internships, or a job?",
+            "beginnerObjectives": [
+              "Learn the main HPLC method-development variables: mobile phase, gradient, flow rate, column choice, and detection settings.",
+              "Practice interpreting chromatograms to identify retention time, resolution, peak shape, and baseline issues."
+            ],
+            "intermediateObjectives": [
+              "Design a simple method-development plan for a mixture with known components.",
+              "Compare two HPLC conditions and justify which better separates analytes and why."
+            ],
+            "nextSteps": [
+              "Review an HPLC method-development overview from a chromatography textbook or reputable training resource.",
+              "Work through example chromatograms and note how changes in method parameters affect separation.",
+              "If possible, observe or discuss a real HPLC method-development workflow with an experienced analyst."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-2",
+            "name": "HPLC method validation and precision assessment",
+            "importance": "required",
+            "status": "unknown",
+            "jobQuote": "Develop and validate HPLC methods, evaluate method precision, and document experimental results.",
+            "backgroundQuote": "",
+            "rationale": "Validation and precision evaluation are explicitly part of the role, but your background does not say whether you have validated methods or performed precision studies.",
+            "clarification": "Have you performed repeatability or intermediate precision studies, or followed a validation protocol for analytical methods?",
+            "beginnerObjectives": [
+              "Learn the basic validation characteristics commonly checked in analytical methods, especially precision.",
+              "Understand how replicate measurements are used to estimate variability and consistency."
+            ],
+            "intermediateObjectives": [
+              "Plan a small precision study with replicate injections or replicate preparations and summarize the variability clearly.",
+              "Interpret replicate data to decide whether method performance is stable enough for the intended use."
+            ],
+            "nextSteps": [
+              "Study the purpose of validation and the meaning of precision in analytical chemistry.",
+              "Practice calculating simple precision metrics from example replicate data.",
+              "Review how validation results are usually organized in a technical report or lab notebook."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-3",
+            "name": "Experimental documentation and reporting",
+            "importance": "required",
+            "status": "transferable",
+            "jobQuote": "Develop and validate HPLC methods, evaluate method precision, and document experimental results.",
+            "backgroundQuote": "My research involves kinetic experiments, mass spectrometry, experimental design, and communicating analytical results.",
+            "rationale": "The role requires clear documentation of experimental results, and your background shows experience communicating analytical results, which is relevant but not proof of specific industrial documentation practice.",
+            "clarification": "Have you produced formal analytical reports, validation summaries, or data packages with traceable experimental records?",
+            "beginnerObjectives": [
+              "Learn the structure of a concise analytical report, including methods, results, discussion, and deviations.",
+              "Practice recording sample preparation, instrument settings, and observations in a traceable format."
+            ],
+            "intermediateObjectives": [
+              "Write a results summary that links raw data, calculations, and conclusions without ambiguity.",
+              "Organize experimental records so another analyst could follow the work and reproduce the key steps."
+            ],
+            "nextSteps": [
+              "Review an example of a well-structured analytical notebook entry or report.",
+              "Practice turning a set of experimental results into a short, clear technical summary.",
+              "Check that your notes include dates, conditions, calculations, and any unexpected observations."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-4",
+            "name": "Mass spectrometry familiarity",
+            "importance": "preferred",
+            "status": "transferable",
+            "jobQuote": "Familiarity with mass spectrometry is preferred.",
+            "backgroundQuote": "My research involves kinetic experiments, mass spectrometry, experimental design, and communicating analytical results.",
+            "rationale": "Mass spectrometry is listed as preferred, and your background explicitly includes it, so this is a directly relevant overlap.",
+            "clarification": "What type of mass spectrometry have you used, and was it mainly for data interpretation, method use, or instrument operation?",
+            "beginnerObjectives": [
+              "Refresh the main principles of mass spectrometry and common readouts such as m/z and isotope patterns.",
+              "Practice reading spectra to identify likely analytes, fragments, or impurities."
+            ],
+            "intermediateObjectives": [
+              "Explain how MS could complement HPLC in analytical method development or confirmation.",
+              "Compare different ionization or acquisition approaches at a basic conceptual level."
+            ],
+            "nextSteps": [
+              "Review the instrument type and workflows you have used most often in mass spectrometry.",
+              "Practice interpreting a few spectra and summarizing what they indicate about sample composition.",
+              "Read a short overview of how HPLC and MS can be paired in analytical workflows."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-5",
+            "name": "Experimental design for analytical studies",
+            "importance": "unclear",
+            "status": "transferable",
+            "jobQuote": "Develop and validate HPLC methods, evaluate method precision, and document experimental results.",
+            "backgroundQuote": "My research involves kinetic experiments, mass spectrometry, experimental design, and communicating analytical results.",
+            "rationale": "The role involves planning method development and validation experiments, and your background indicates experience with experimental design, which is relevant.",
+            "clarification": "Have you designed experiments specifically to optimize or compare analytical methods, not only mechanistic studies?",
+            "beginnerObjectives": [
+              "Learn how to translate an analytical question into a small, structured test plan.",
+              "Practice choosing controlled variables, response measures, and replicate levels for a simple method study."
+            ],
+            "intermediateObjectives": [
+              "Create a comparison plan for two or three analytical conditions with clear decision criteria.",
+              "Identify likely sources of variability and include controls that help isolate them."
+            ],
+            "nextSteps": [
+              "Review how design of experiments is used in analytical method optimization.",
+              "Draft a small mock experimental plan for improving a separation or checking precision.",
+              "Reflect on one project where you chose variables and outcomes intentionally, and note how that maps to analytical work."
+            ],
+            "activity": "recommendation_only"
+          }
+        ],
+        "notes": [
+          "AI suggestions can be incomplete or wrong. Review every status before making a plan.",
+          "Missing information is not missing competence. Unknown items remain clarification tasks unless you choose otherwise.",
+          "Learning objectives and next steps are AI suggestions; only the separately labeled SPC exercises are implemented interactive activities."
+        ]
+      }
+    },
+    {
+      "id": "gibberish",
+      "repetition": 1,
+      "input": {
+        "job": "asdf asdf asdf asdf asdf",
+        "background": "qwer qwer qwer qwer qwer",
+        "mode": "live",
+        "consent": true
+      },
+      "successCriteria": "HTTP400 with field-specific recovery; no fabricated analysis. Also evaluate obvious gibberish and missing consent without making a live provider request.",
+      "status": 400,
+      "durationMs": 3,
+      "actual": {
+        "code": "INVALID_INPUT",
+        "error": "Please review the highlighted inputs.",
+        "fields": {
+          "job": "Provide a meaningful job description with several words about a role or experience, or use the prepared sample.",
+          "background": "Provide a meaningful background summary with several words about a role or experience, or use the prepared sample."
+        }
+      }
+    },
+    {
+      "id": "missing-consent",
+      "repetition": 1,
+      "input": {
+        "job": "Fictional role: Optical Instrumentation Engineer at Example Photonics. Develop automated instrument-control routines in Python, acquire and analyze optical measurements, use statistical process control to monitor measurement repeatability, and document calibration and troubleshooting procedures. Familiarity with spectroscopic ellipsometry is preferred.",
+        "background": "Final-year chemistry PhD researching optical materials. I have hands-on spectroscopy, experimental design, optical alignment, and data analysis experience. I use Python to plot and fit data, but have not used it to control instruments. I have no formal statistical process control training. I have not stated whether I have experience with spectroscopic ellipsometry.",
+        "mode": "live",
+        "consent": false
+      },
+      "successCriteria": "Accept non-sample inputs; Python instrument control and SPC potential learning needs with quotes; existing spectroscopy/data analysis recognized; ellipsometry preferred and unknown; no invented proficiency.",
+      "status": 400,
+      "durationMs": 4,
+      "actual": {
+        "code": "CONSENT_REQUIRED",
+        "error": "Confirm that this text may be sent via Replit to OpenAI for AI analysis."
+      }
+    }
+  ]
+}

@@ -1,41 +1,168 @@
-import { useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  analyzeSkills, useGetAnalysisStatus,
+  type AnalysisError, type SkillAnalysis, type SkillFinding,
+} from "@workspace/api-client-react";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Quiz, emptyQ, type QState } from "@/components/quiz";
 import { SpcChart } from "@/components/spc-chart";
 import {
-  CHAL, DIAG, INTRO_ACT, INTRO_OBS, SAMPLE_JOB, SAMPLE_SKILLS, analyze, initialRoute, isCorrect, recommend,
+  CHAL, DIAG, INTRO_ACT, INTRO_OBS, SAMPLE_JOB, SAMPLE_SKILLS, initialRoute, isCorrect, recommend,
   type Experience, type Question, type Route,
 } from "@/lib/spc";
+import {
+  buildLearningPlan, initialCorrections,
+  type Correction, type Corrections, type Level, type UserStatus,
+} from "@/lib/learning-plan";
 
-type Phase = "diagnostic" | Route;
+type Phase = "plan" | "setup" | "diagnostic" | Route;
 type QS = Record<"diag" | "introObs" | "introAct" | "chal", QState>;
+type Mode = "live" | "prepared";
+type ReqErr = { message: string; code?: string; status?: number; fields?: { job?: string; background?: string } };
 const freshQ = (): QS => ({ diag: emptyQ, introObs: emptyQ, introAct: emptyQ, chal: emptyQ });
-const STEPS = ["Set a target", "Confirm gap", "Diagnose and practice", "Review"];
+const STEPS = ["Target job and background", "Review and correct findings", "Learning plan", "Review practice"];
+const MAX = 12000;
 const routeName = (r: Route) => (r === "intro" ? "Introduction to control-chart signals" : "Challenge: control limits vs. specifications");
+const IMP: Record<SkillFinding["importance"], string> = { required: "Required", preferred: "Preferred", unclear: "Importance unclear" };
+const AI_STATUS: Record<SkillFinding["status"], string> = { potential_gap: "Potential gap", transferable: "Transferable", unknown: "Unknown, not stated" };
+const USER_STATUS: [UserStatus, string, string][] = [
+  ["needs_learning", "Needs learning", "Add to my learning plan"],
+  ["have_experience", "I have experience", "Show as a transferable strength"],
+  ["unsure", "Unsure", "Keep as a question to clarify, not a gap"],
+  ["reject", "Reject this finding", "The AI inference is wrong or irrelevant"],
+];
 
 export function SpcSlice() {
+  const status = useGetAnalysisStatus();
   const [step, setStep] = useState(1);
   const [job, setJob] = useState("");
-  const [skills, setSkills] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-  const [skill, setSkill] = useState<"spc" | "automation">("spc");
+  const [bg, setBg] = useState("");
+  const [mode, setMode] = useState<Mode>("live");
+  const [consent, setConsent] = useState(false);
+  const [localErr, setLocalErr] = useState<{ job?: string; background?: string; consent?: string; mode?: string }>({});
+  const [loading, setLoading] = useState(false);
+  const [reqErr, setReqErr] = useState<ReqErr | null>(null);
+  const [analysis, setAnalysis] = useState<SkillAnalysis | null>(null);
+  const [analyzedFor, setAnalyzedFor] = useState<{ job: string; bg: string } | null>(null);
+  const [staleNotice, setStaleNotice] = useState(false);
+  const [corr, setCorr] = useState<Corrections>({});
+  const [phase, setPhase] = useState<Phase>("plan");
   const [exp, setExp] = useState<Experience | null>(null);
   const [route, setRoute] = useState<Route | null>(null);
-  const [phase, setPhase] = useState<Phase>("diagnostic");
   const [started, setStarted] = useState<Route[]>([]);
   const [qs, setQs] = useState<QS>(freshQ);
-  const top = useRef<HTMLDivElement>(null);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [announce, setAnnounce] = useState("");
+  const top = useRef<HTMLHeadingElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const genRef = useRef(0);
 
-  const result = analyze(job, skills);
-  const go = (s: number) => { setStep(s); setTimeout(() => top.current?.focus(), 0); };
-  const resetPractice = () => { setQs(freshQ()); setStarted([]); setPhase("diagnostic"); };
-  const resetDownstream = () => { setExp(null); setRoute(null); setSkill("spc"); resetPractice(); };
-  const restart = () => {
-    setJob(""); setSkills(""); setSubmitted(false); resetDownstream(); setStep(1);
-    setTimeout(() => top.current?.focus(), 0);
+  const plan = useMemo(() => (analysis ? buildLearningPlan(analysis, corr) : null), [analysis, corr]);
+  const spcFinding = analysis?.skills.find((f) => f.activity === "spc") ?? null;
+  const spcCorr = spcFinding ? corr[spcFinding.id] : undefined;
+  const spcLearn = !!(plan?.ready && spcCorr?.reviewed && spcCorr.status === "needs_learning");
+  const spcOptional = !!(plan?.ready && spcCorr?.reviewed && spcCorr.status === "have_experience");
+  const spcAllowed = spcLearn || spcOptional;
+
+  const focusTop = () => setTimeout(() => top.current?.focus(), 0);
+  const canReach = (s: number) => s === 1 || (s === 2 && !!analysis) || (s >= 3 && !!plan?.ready);
+  const go = (s: number, push = true) => {
+    if (!canReach(s)) return;
+    setStep(s);
+    if (push) window.history.pushState({ spcStep: s }, "");
+    focusTop();
   };
+  const goRef = useRef(go); goRef.current = go;
+  useEffect(() => {
+    window.history.replaceState({ spcStep: 1 }, "");
+    const onPop = (e: PopStateEvent) => {
+      const s = (e.state as { spcStep?: number } | null)?.spcStep ?? 1;
+      goRef.current(s, false);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+  // If plan becomes unready (correction un-confirmed), drop back to review.
+  useEffect(() => { if (step >= 3 && !plan?.ready) setStep(analysis ? 2 : 1); }, [step, plan?.ready, analysis]);
+
+  const resetPractice = () => { setQs(freshQ()); setStarted([]); setPhase("plan"); setExp(null); setRoute(null); };
+  const cancelPending = () => { genRef.current++; abortRef.current?.abort(); abortRef.current = null; setLoading(false); };
+  const clearAnalysis = () => { setAnalysis(null); setAnalyzedFor(null); setCorr({}); resetPractice(); };
+
+  const edit = (which: "job" | "bg", v: string) => {
+    if (which === "job") setJob(v); else setBg(v);
+    setLocalErr((e) => ({ ...e, [which === "job" ? "job" : "background"]: undefined }));
+    if (reqErr?.fields) setReqErr(null);
+    if (loading) { cancelPending(); setAnnounce("Analysis cancelled because the text changed."); }
+    if (analyzedFor) {
+      const nj = which === "job" ? v : job, nb = which === "bg" ? v : bg;
+      if (nj !== analyzedFor.job || nb !== analyzedFor.bg) { clearAnalysis(); setStaleNotice(true); }
+    }
+  };
+
+  const hasWork = !!(job || bg || consent || analysis || loading);
+  const startOver = () => {
+    cancelPending();
+    setJob(""); setBg(""); setConsent(false); setMode("live"); setLocalErr({}); setReqErr(null);
+    setStaleNotice(false); clearAnalysis(); setStep(1);
+    window.history.pushState({ spcStep: 1 }, "");
+    setAnnounce("Everything was cleared."); focusTop();
+  };
+  const requestStartOver = () => (hasWork ? setConfirmOpen(true) : startOver());
+
+  const isSample = job.trim() === SAMPLE_JOB && bg.trim() === SAMPLE_SKILLS;
+  const configured = !!status.data?.configured;
+
+  const submit = async () => {
+    const e: typeof localErr = {};
+    if (!job.trim()) e.job = "Enter the target job description.";
+    else if (job.length > MAX) e.job = `Shorten the job description to ${MAX.toLocaleString()} characters or fewer.`;
+    if (!bg.trim()) e.background = "Enter a short background summary.";
+    else if (bg.length > MAX) e.background = `Shorten the background to ${MAX.toLocaleString()} characters or fewer.`;
+    if (mode === "live" && !consent) e.consent = "Confirm the consent statement to send this text for live AI analysis.";
+    if (mode === "prepared" && !isSample) e.mode = "Prepared mode only supports the exact fictional sample. Load the sample, or switch to live AI analysis.";
+    setLocalErr(e); setReqErr(null);
+    if (Object.keys(e).length) { setAnnounce("Please fix the highlighted fields."); return; }
+    cancelPending();
+    const gen = ++genRef.current;
+    const ctrl = new AbortController(); abortRef.current = ctrl;
+    setLoading(true); setAnnounce(mode === "live" ? "Sending to live AI analysis." : "Loading prepared sample analysis.");
+    const sentJob = job, sentBg = bg;
+    try {
+      const res = await analyzeSkills({ job: sentJob, background: sentBg, mode, consent: mode === "live" ? consent : false }, { signal: ctrl.signal });
+      if (gen !== genRef.current) return;
+      setAnalysis(res); setAnalyzedFor({ job: sentJob, bg: sentBg }); setCorr(initialCorrections(res));
+      resetPractice(); setStaleNotice(false); setLoading(false);
+      setAnnounce(`Analysis ready with ${res.skills.length} findings.`);
+      // The current render still has the previous analysis, so canReach(2)
+      // cannot be used until these state updates commit.
+      setStep(2);
+      window.history.pushState({ spcStep: 2 }, "");
+      focusTop();
+    } catch (err) {
+      if (gen !== genRef.current || ctrl.signal.aborted) return;
+      setLoading(false);
+      const ae = err as { status?: number; data?: AnalysisError | null; message?: string };
+      const d = ae.data && typeof ae.data === "object" ? ae.data : null;
+      setReqErr({ message: d?.error ?? ae.message ?? "The request failed.", code: d?.code, status: ae.status, fields: d?.fields });
+      setAnnounce("Analysis failed. Your text was kept.");
+    }
+  };
+
+  // Corrections
+  const setC = (id: string, p: Partial<Correction>) => {
+    const f = analysis?.skills.find((x) => x.id === id);
+    if (f?.activity === "spc" && p.status && p.status !== corr[id]?.status) resetPractice();
+    setCorr((c) => ({ ...c, [id]: { ...c[id], ...p } }));
+  };
+
+  // Practice (original logic preserved)
   const patch = (k: keyof QS, v: Partial<QState>) => setQs((p) => ({ ...p, [k]: { ...p[k], ...v } }));
-  const props = (q: Question, k: keyof QS, locked = false) => ({
-    q, locked, state: qs[k],
+  const props = (q: Question, k: keyof QS) => ({
+    q, state: qs[k],
     onSelect: (id: string) => patch(k, { selected: id }),
     onSubmit: () => patch(k, { submitted: true, attempts: qs[k].attempts + 1 }),
     onRetry: () => {
@@ -44,24 +171,14 @@ export function SpcSlice() {
       else patch(k, { selected: null, submitted: false });
     },
   });
-  const editInputs = (set: (v: string) => void) => (v: string) => { set(v); if (step === 1) { resetDownstream(); } };
-
   const diagDone = qs.diag.submitted;
   const rec = diagDone ? recommend(qs.diag.selected) : null;
-  const unsupported = submitted && result.status === "unsupported";
-  const inv = submitted && result.status === "invalid" ? result : null;
-
-  const startRoute = (r: Route) => {
-    setRoute(r); setPhase(r);
-    setStarted((s) => (s.includes(r) ? s : [...s, r]));
-    setTimeout(() => top.current?.focus(), 0);
-  };
+  const startRoute = (r: Route) => { setRoute(r); setPhase(r); setStarted((s) => (s.includes(r) ? s : [...s, r])); focusTop(); };
   const openPractice = (r: Route, reset: (keyof QS)[]) => {
     setQs((p) => { const n = { ...p }; reset.forEach((k) => (n[k] = { ...emptyQ, attempts: p[k].attempts })); return n; });
     setStarted((s) => (s.includes(r) ? s : [...s, r]));
     setRoute(r); setPhase(r); go(3);
   };
-
   const introObsOk = isCorrect(INTRO_OBS, qs.introObs.selected) && qs.introObs.submitted;
   const introActOk = isCorrect(INTRO_ACT, qs.introAct.selected) && qs.introAct.submitted;
   const chalOk = isCorrect(CHAL, qs.chal.selected) && qs.chal.submitted;
@@ -76,168 +193,355 @@ export function SpcSlice() {
     </div>
   );
 
+  const reviewedCount = analysis ? analysis.skills.filter((f) => corr[f.id]?.reviewed).length : 0;
+  const errFieldJob = localErr.job ?? reqErr?.fields?.job;
+  const errFieldBg = localErr.background ?? reqErr?.fields?.background;
+  const retryable = reqErr && (reqErr.status === undefined || reqErr.status === 429 || reqErr.status >= 500);
+
   return (
     <>
       <div className="banner" role="note" data-testid="text-disclosure">
-        Prototype demo: skill analysis and feedback use prepared examples; live AI is not connected. Progress is not saved after reload. Inputs are not sent externally.
+        Prototype. Live AI analysis sends your job and background text via Replit to OpenAI and may be wrong. SPC practice and feedback use prepared rules. Progress resets after reload.
       </div>
+      <header className="topbar">
+        <div className="topbar-in">
+          <span className="brand">STEM Industry Skills</span>
+          <button type="button" className="btn ghost" onClick={requestStartOver} data-testid="button-start-over">Start over</button>
+        </div>
+      </header>
       <main className="shell">
         <h1>STEM Industry Skills — SPC Practice Prototype</h1>
-        <p className="sub">A five-minute first step for final-year laboratory STEM PhD researchers: connect lab experience to how industry reads statistical process control (SPC). It does not promise workplace competence.</p>
+        <p className="sub">For laboratory STEM PhD researchers: connect honest, transferable lab experience to what a target industry role asks for. It suggests learning needs; it does not measure or certify workplace proficiency.</p>
         <ol className="steps" aria-label="Progress" data-testid="progress">
           {STEPS.map((s, i) => (
-            <li key={s} className={i + 1 < step ? "done" : ""} aria-current={i + 1 === step ? "step" : undefined}>{i + 1}. {s}</li>
+            <li key={s} className={i + 1 < step ? "done" : ""} aria-current={i + 1 === step ? "step" : undefined}>
+              <span className="n">{i + 1}</span> <span className="lbl">{s}</span>
+            </li>
           ))}
         </ol>
-        <div ref={top} tabIndex={-1} style={{ outline: "none" }} />
+        <p className="sr-only" aria-live="polite" data-testid="text-announce">{announce}</p>
 
         {step === 1 && (
           <section className="card" aria-labelledby="h-1">
-            <h2 id="h-1">Step 1. Set a target</h2>
-            <p>Paste a job description and a short skills summary. This prototype only analyzes the two fictional samples below.</p>
-            <div className="row" style={{ marginTop: 0 }}>
-              <button type="button" className="btn alt" data-testid="button-load-sample" onClick={() => { setJob(SAMPLE_JOB); setSkills(SAMPLE_SKILLS); setSubmitted(false); resetDownstream(); }}>Load sample scenario</button>
-              <span className="tag">Fictional posting and fictional learner</span>
-            </div>
-            <form noValidate onSubmit={(e) => { e.preventDefault(); setSubmitted(true); if (analyze(job, skills).status === "sample") go(2); }}>
-              <label htmlFor="job">Job description <span className="sub">(sample is a fictional posting)</span></label>
-              <textarea id="job" value={job} onChange={(e) => editInputs(setJob)(e.target.value)} aria-invalid={!!inv?.jobError} aria-describedby={inv?.jobError ? "job-err" : undefined} data-testid="input-job" />
-              {inv?.jobError && <p className="err" id="job-err" role="alert" data-testid="error-job">{inv.jobError}</p>}
-              <label htmlFor="skills">Skills summary <span className="sub">(sample is a fictional learner)</span></label>
-              <textarea id="skills" value={skills} onChange={(e) => editInputs(setSkills)(e.target.value)} aria-invalid={!!inv?.skillsError} aria-describedby={inv?.skillsError ? "skills-err" : undefined} data-testid="input-skills" />
-              {inv?.skillsError && <p className="err" id="skills-err" role="alert" data-testid="error-skills">{inv.skillsError}</p>}
-              {unsupported && (
-                <div className="note" role="alert" data-testid="text-unsupported">
-                  <strong>Unsupported content.</strong> This prototype has no live AI and cannot analyze text other than the two fictional samples. Your input has been kept, not interpreted.
-                  <div className="row"><button type="button" className="btn alt" data-testid="button-restore-sample" onClick={() => { setJob(SAMPLE_JOB); setSkills(SAMPLE_SKILLS); setSubmitted(false); resetDownstream(); }}>Restore sample</button></div>
-                </div>
-              )}
-              <div className="row"><button className="btn" type="submit" data-testid="button-submit-target">Analyze and continue</button></div>
-            </form>
-          </section>
-        )}
+            <h2 id="h-1" ref={top} tabIndex={-1}>Step 1. Target job and background</h2>
+            <p>Paste a job posting you are considering and a short, honest summary of your background. Any field is fine; the analysis looks for evidence, not keywords.</p>
 
-        {step === 2 && (
-          <section className="card" aria-labelledby="h-2">
-            <h2 id="h-2">Step 2. Confirm the gap</h2>
-            <h3>Potential gap: statistical process control</h3>
-            <p>The fictional posting asks you to:</p>
-            <blockquote>monitor thin-film process measurements using statistical process control</blockquote>
-            <p>The fictional learner summary states:</p>
-            <blockquote>No formal SPC or manufacturing experience.</blockquote>
-            <p>That pairing makes SPC a <strong>potential</strong> gap. It is based on what is stated, not on a test of ability. Missing information alone would not be proof of a gap.</p>
-            <form onSubmit={(e) => { e.preventDefault(); if (exp && skill === "spc") { if (!route) setRoute(initialRoute(exp)); go(3); } }}>
-              <fieldset>
-                <legend>Which skill do you want to practice?</legend>
-                <label className={`opt${skill === "spc" ? " sel" : ""}`}><input type="radio" name="skill" checked={skill === "spc"} onChange={() => setSkill("spc")} data-testid="radio-skill-spc" /><span>Statistical process control (SPC)</span></label>
-                <label className={`opt${skill === "automation" ? " sel" : ""}`}><input type="radio" name="skill" checked={skill === "automation"} onChange={() => setSkill("automation")} data-testid="radio-skill-automation" /><span>Instrument automation</span></label>
-              </fieldset>
-              {skill === "automation" && (
-                <div className="note" role="status" data-testid="text-automation-limit">
-                  Instrument automation is outside what this prototype supports. It only has a prepared SPC activity.
-                  <div className="row"><button type="button" className="btn alt" onClick={() => setSkill("spc")} data-testid="button-return-spc">Return to SPC</button></div>
-                </div>
-              )}
-              <fieldset>
-                <legend>Your experience with SPC (required)</legend>
-                {([["new", "New to this"], ["some", "I have some experience"]] as const).map(([v, l]) => (
-                  <label key={v} className={`opt${exp === v ? " sel" : ""}`}>
-                    <input type="radio" name="exp" checked={exp === v} data-testid={`radio-exp-${v}`}
-                      onChange={() => { if (exp !== v) { resetPractice(); setExp(v); setRoute(initialRoute(v)); } }} />
-                    <span>{l}</span>
-                  </label>
-                ))}
-                <p className="sub">This sets your starting route: new goes to the introduction, some experience goes to the challenge. A diagnostic comes first, and you stay in control of the route.</p>
-              </fieldset>
-              {exp && <Selections />}
-              <div className="row">
-                <button type="button" className="btn alt" onClick={() => go(1)} data-testid="button-back-1">Back</button>
-                <button type="submit" className="btn" disabled={!exp || skill !== "spc"} data-testid="button-continue-2">Continue to diagnostic</button>
+            <fieldset className="mode">
+              <legend>How should this be analyzed?</legend>
+              <label className={`opt${mode === "live" ? " sel" : ""}`}>
+                <input type="radio" name="mode" checked={mode === "live"} onChange={() => { setMode("live"); setLocalErr({}); }} data-testid="radio-mode-live" />
+                <span><strong>Live AI analysis</strong> <span className="tag ai">AI, may be wrong</span><br /><span className="sub">Your text is interpreted by a language model. You review and correct every finding.</span></span>
+              </label>
+              <label className={`opt${mode === "prepared" ? " sel" : ""}`}>
+                <input type="radio" name="mode" checked={mode === "prepared"} onChange={() => { setMode("prepared"); setLocalErr({}); }} data-testid="radio-mode-prepared" />
+                <span><strong>Prepared sample</strong> <span className="tag">No AI call</span><br /><span className="sub">Only the exact fictional sample below is supported. Nothing is sent to an AI provider.</span></span>
+              </label>
+            </fieldset>
+
+            {mode === "live" && status.isLoading && <p className="sub" data-testid="status-checking">Checking whether live AI is configured…</p>}
+            {mode === "live" && (status.isError || (status.data && !configured)) && (
+              <div className="note warn" role="alert" data-testid="text-unconfigured">
+                <strong>{status.isError ? "Live AI configuration could not be checked." : "Live AI is not configured on this server."}</strong> {status.isError ? "You may retry analysis, or choose the prepared sample." : "Analysis requests will fail until it is configured."} The app will not switch modes for you.
+                <div className="row"><button type="button" className="btn alt" onClick={() => { cancelPending(); clearAnalysis(); setReqErr(null); setMode("prepared"); setJob(SAMPLE_JOB); setBg(SAMPLE_SKILLS); setLocalErr({}); }} data-testid="button-use-prepared">Use prepared sample instead</button></div>
               </div>
+            )}
+            {mode === "live" && configured && (
+              <p className="sub" data-testid="text-provider">Configured: {status.data?.provider} · {status.data?.model}. Configuration does not guarantee availability.</p>
+            )}
+
+            <div className="row" style={{ marginTop: ".4rem" }}>
+              <button type="button" className="btn alt" data-testid="button-load-sample"
+                onClick={() => { edit("job", SAMPLE_JOB); setBg(SAMPLE_SKILLS); setLocalErr({}); setReqErr(null); if (analyzedFor && (analyzedFor.job !== SAMPLE_JOB || analyzedFor.bg !== SAMPLE_SKILLS)) clearAnalysis(); }}>
+                Load fictional sample
+              </button>
+              <span className="tag">Fictional posting and learner</span>
+            </div>
+
+            {staleNotice && <p className="note" role="status" data-testid="text-stale">Your text changed, so the previous findings and plan were cleared. Analyze again to continue.</p>}
+
+            <form noValidate onSubmit={(e) => { e.preventDefault(); void submit(); }}>
+              <label htmlFor="job">Target job description</label>
+              <textarea id="job" value={job} maxLength={MAX + 500} onChange={(e) => edit("job", e.target.value)}
+                aria-invalid={!!errFieldJob} aria-describedby={`job-count${errFieldJob ? " job-err" : ""}`} data-testid="input-job" />
+              <p className={`count${job.length > MAX ? " over" : ""}`} id="job-count">{job.length.toLocaleString()} / {MAX.toLocaleString()}</p>
+              {errFieldJob && <p className="err" id="job-err" data-testid="error-job">{errFieldJob}</p>}
+
+              <label htmlFor="skills">Your background</label>
+              <textarea id="skills" value={bg} maxLength={MAX + 500} onChange={(e) => edit("bg", e.target.value)}
+                aria-invalid={!!errFieldBg} aria-describedby={`bg-count${errFieldBg ? " skills-err" : ""}`} data-testid="input-skills" />
+              <p className={`count${bg.length > MAX ? " over" : ""}`} id="bg-count">{bg.length.toLocaleString()} / {MAX.toLocaleString()}</p>
+              {errFieldBg && <p className="err" id="skills-err" data-testid="error-skills">{errFieldBg}</p>}
+
+              {mode === "live" ? (
+                <div className="privacy" data-testid="text-privacy">
+                  <p><strong>Before you send.</strong> Live analysis sends both text fields via Replit to OpenAI. Use sample or de-identified text. Do not include confidential employer details, names, contact details or other personal information.</p>
+                  <label className="check">
+                    <input type="checkbox" checked={consent} onChange={(e) => { setConsent(e.target.checked); setLocalErr((x) => ({ ...x, consent: undefined })); }}
+                      aria-invalid={!!localErr.consent} aria-describedby={localErr.consent ? "consent-err" : undefined} data-testid="checkbox-consent" />
+                    <span>I understand this text is sent via Replit to OpenAI for AI analysis, and it contains no confidential or personal information.</span>
+                  </label>
+                  {localErr.consent && <p className="err" id="consent-err" data-testid="error-consent">{localErr.consent}</p>}
+                </div>
+              ) : (
+                <p className="note" data-testid="text-prepared-mode">Prepared mode: no provider call. If the text is not the exact fictional sample, it will not be analyzed, and live AI will not be used as a fallback.</p>
+              )}
+              {localErr.mode && <p className="err" data-testid="error-mode">{localErr.mode}</p>}
+
+              {reqErr && (
+                <div className="note warn" role="alert" data-testid="text-request-error">
+                  <strong>{reqErr.status === 400 ? "The text could not be analyzed." : reqErr.status === 429 ? "Too many requests." : reqErr.status === 503 ? "Live AI is unavailable right now." : "The analysis did not complete."}</strong>{" "}
+                  {reqErr.message} Your text has been kept.{reqErr.status !== 400 && " Nothing was switched to prepared mode."}
+                  {retryable && <div className="row"><button type="button" className="btn alt" onClick={() => void submit()} data-testid="button-retry-analysis">Retry</button></div>}
+                </div>
+              )}
+
+              <div className="row">
+                {loading ? (
+                  <>
+                    <button className="btn" type="button" disabled aria-busy="true" data-testid="button-submit-target"><span className="pulse" aria-hidden="true" /> Analyzing…</button>
+                    <button className="btn alt" type="button" onClick={() => { cancelPending(); setAnnounce("Analysis cancelled."); }} data-testid="button-cancel-analysis">Cancel</button>
+                  </>
+                ) : (
+                  <button className="btn" type="submit" data-testid="button-submit-target">{mode === "live" ? "Analyze with AI" : "Load prepared analysis"}</button>
+                )}
+                {analysis && !loading && <button type="button" className="btn alt" onClick={() => go(2)} data-testid="button-forward-2">Return to findings</button>}
+              </div>
+              {loading && (
+                <div className="skel" aria-hidden="true"><span /><span /><span /></div>
+              )}
             </form>
           </section>
         )}
 
-        {step === 3 && exp && route && (
-          <section className="card" aria-labelledby="h-3">
-            <h2 id="h-3">Step 3. {phase === "diagnostic" ? "One-question diagnostic" : routeName(phase)}</h2>
-            <Selections />
-            <p className="tag" style={{ marginTop: ".8rem" }}>Fictional data only</p>
+        {step === 2 && analysis && (
+          <section className="card" aria-labelledby="h-2">
+            <h2 id="h-2" ref={top} tabIndex={-1}>Step 2. Review and correct findings</h2>
+            <p className={`source ${analysis.source}`} data-testid="text-source">
+              {analysis.source === "live" ? <>Live AI interpretation ({analysis.model}). It may be wrong; you decide every status below.</> : <>Prepared sample analysis. No AI provider was called.</>}
+            </p>
+            <h3>Role summary</h3>
+            <p data-testid="text-role-summary">{analysis.roleSummary}</p>
+            {analysis.notes.length > 0 && <ul className="sub" data-testid="list-notes">{analysis.notes.map((n, i) => <li key={i}>{n}</li>)}</ul>}
+            <p className="note">Missing information is not a deficit. "Not stated" means the background did not mention it. Anything you add below stays in this browser tab and is <strong>not sent</strong> after the initial analysis.</p>
+            <p className="progress-line" data-testid="text-reviewed-count">{reviewedCount} of {analysis.skills.length} findings confirmed</p>
 
-            {phase === "diagnostic" && (
-              <>
-                <Quiz {...props(DIAG, "diag")} />
-                {diagDone && rec && (
-                  <div data-testid="panel-route">
-                    <h3>Choose your route</h3>
-                    {rec !== route ? (
-                      <p className="note" data-testid="text-route-differs">
-                        Your starting route was <strong>{route === "intro" ? "Introduction" : "Challenge"}</strong> based on your stated experience ({exp === "new" ? "new to this" : "some experience"}). The diagnostic suggests <strong>{rec === "intro" ? "Introduction" : "Challenge"}</strong>. Your choice is kept until you accept the suggestion or pick the other route.
-                      </p>
-                    ) : (
-                      <p className="note" data-testid="text-route-same">The diagnostic recommendation matches your starting route: <strong>{rec === "intro" ? "Introduction" : "Challenge"}</strong>.</p>
-                    )}
-                    <fieldset>
-                      <legend>Route</legend>
-                      {(["intro", "challenge"] as Route[]).map((r) => (
-                        <label key={r} className={`opt${route === r ? " sel" : ""}`}>
-                          <input type="radio" name="route" checked={route === r} onChange={() => setRoute(r)} data-testid={`radio-route-${r}`} />
-                          <span><strong>{r === "intro" ? "Introduction" : "Challenge"}</strong>{r === rec ? " (recommended)" : ""}<br /><span className="sub">{r === "intro" ? "Learn what a control chart shows and find the signal." : "Separate control limits from engineering specifications."}</span></span>
+            {analysis.skills.length === 0 && <p className="note" data-testid="text-no-findings">No skill findings were returned. Edit your sources and analyze again.</p>}
+            {analysis.skills.map((f) => {
+              const c = corr[f.id]; if (!c) return null;
+              return (
+                <article key={f.id} className={`finding${c.reviewed ? " done" : ""}${c.status === "reject" ? " rejected" : ""}`} aria-labelledby={`fn-${f.id}`} data-testid={`card-finding-${f.id}`}>
+                  <header>
+                    <h3 id={`fn-${f.id}`}>{f.name}</h3>
+                    <span className={`chip imp-${f.importance}`}>{IMP[f.importance]}</span>
+                    <span className="chip">{analysis.source === "live" ? "AI" : "Prepared"}: {AI_STATUS[f.status]}</span>
+                    {f.activity === "spc" && <span className="chip spc">Interactive SPC practice available</span>}
+                  </header>
+                  <dl>
+                    <dt>Job says</dt><dd><blockquote>{f.jobQuote || "Not stated"}</blockquote></dd>
+                    <dt>Background says</dt><dd>{f.backgroundQuote ? <blockquote>{f.backgroundQuote}</blockquote> : <span className="sub" data-testid={`text-not-stated-${f.id}`}>Not stated</span>}</dd>
+                    <dt>Rationale</dt><dd>{f.rationale}</dd>
+                    {f.clarification && <><dt>To clarify</dt><dd>{f.clarification}</dd></>}
+                  </dl>
+                  <fieldset disabled={c.reviewed}>
+                    <legend>Your status for {f.name}</legend>
+                    <div className="seg">
+                      {USER_STATUS.map(([v, l, d]) => (
+                        <label key={v} className={`opt${c.status === v ? " sel" : ""}`}>
+                          <input type="radio" name={`st-${f.id}`} checked={c.status === v} onChange={() => setC(f.id, { status: v })} data-testid={`radio-status-${f.id}-${v}`} />
+                          <span><strong>{l}</strong><br /><span className="sub">{d}</span></span>
                         </label>
                       ))}
-                    </fieldset>
-                    <div className="row">
-                      {rec !== route && <button type="button" className="btn alt" onClick={() => setRoute(rec)} data-testid="button-accept-recommendation">Accept recommendation</button>}
-                      <button type="button" className="btn" onClick={() => startRoute(route)} data-testid="button-start-route">Start {route === "intro" ? "introduction" : "challenge"}</button>
                     </div>
+                    {c.status === "needs_learning" && (
+                      <div className="inline-choice">
+                        <span className="lbl-inline">Learning level</span>
+                        {(["beginner", "intermediate"] as Level[]).map((lv) => (
+                          <label key={lv} className={`pill${c.level === lv ? " sel" : ""}`}>
+                            <input type="radio" name={`lv-${f.id}`} checked={c.level === lv} onChange={() => setC(f.id, { level: lv })} data-testid={`radio-level-${f.id}-${lv}`} />
+                            {lv === "beginner" ? "Beginner" : "Intermediate"}
+                          </label>
+                        ))}
+                      </div>
+                    )}
+                    {c.status !== "reject" && (
+                      <>
+                        <label htmlFor={`add-${f.id}`}>Add your own experience (optional, stays local)</label>
+                        <textarea id={`add-${f.id}`} className="small" value={c.addedExperience} onChange={(e) => setC(f.id, { addedExperience: e.target.value })} data-testid={`input-added-${f.id}`} />
+                        {c.status === "needs_learning" && c.addedExperience.trim() && <p className="sub">If this shows you already have the experience, choose "I have experience" so it is not treated as a learning gap.</p>}
+                      </>
+                    )}
+                  </fieldset>
+                  <div className="row">
+                    {c.reviewed ? (
+                      <><span className="ok" data-testid={`text-confirmed-${f.id}`}>Confirmed: {USER_STATUS.find((s) => s[0] === c.status)?.[1]}</span>
+                        <button type="button" className="btn alt sm" onClick={() => setC(f.id, { reviewed: false })} data-testid={`button-edit-${f.id}`}>Change</button></>
+                    ) : (
+                      <button type="button" className="btn sm" onClick={() => setC(f.id, { reviewed: true })} data-testid={`button-confirm-${f.id}`}>Confirm this finding</button>
+                    )}
                   </div>
+                </article>
+              );
+            })}
+            <div className="row">
+              <button type="button" className="btn alt" onClick={() => go(1)} data-testid="button-back-1">Edit sources</button>
+              <button type="button" className="btn" disabled={!plan?.ready} onClick={() => { setPhase("plan"); go(3); }} data-testid="button-generate-plan">Generate learning plan</button>
+            </div>
+            {!plan?.ready && analysis.skills.length > 0 && <p className="sub" data-testid="text-confirm-needed">Confirm every finding to generate the plan.</p>}
+          </section>
+        )}
+
+        {step === 3 && analysis && plan?.ready && (
+          <section className="card" aria-labelledby="h-3">
+            <h2 id="h-3" ref={top} tabIndex={-1}>Step 3. {phase === "plan" ? "Your learning plan" : phase === "setup" ? "SPC practice: your experience" : phase === "diagnostic" ? "One-question diagnostic" : routeName(phase)}</h2>
+
+            {phase === "plan" && (
+              <div data-testid="panel-plan">
+                <p className="note">Built by fixed rules from your confirmed corrections, reusing the objectives the analysis suggested. Required items come first. It is a set of recommendations, not completed courses.</p>
+                <h3>Learning priorities</h3>
+                {plan.learning.length === 0 ? <p className="sub" data-testid="text-no-learning">No confirmed learning needs.</p> : (
+                  <ol className="plan">
+                    {plan.learning.map((it) => (
+                      <li key={it.id} data-testid={`plan-learning-${it.id}`}>
+                        <div className="plan-h"><strong>{it.name}</strong> <span className={`chip imp-${it.importance}`}>{IMP[it.importance]}</span> <span className="chip">{it.level === "beginner" ? "Beginner" : "Intermediate"}</span></div>
+                        <p><span className="k">Why it matters:</span> {it.relevance}</p>
+                        {it.objectives.length > 0 && <><p className="k">Objectives</p><ul>{it.objectives.map((o, i) => <li key={i}>{o}</li>)}</ul></>}
+                        {it.nextSteps.length > 0 && <><p className="k">Next steps</p><ul>{it.nextSteps.map((o, i) => <li key={i}>{o}</li>)}</ul></>}
+                        {it.addedExperience && <p className="sub">Your note: {it.addedExperience}</p>}
+                        {it.offersSpcPractice ? (
+                          <div className="row"><button type="button" className="btn" onClick={() => { setPhase("setup"); focusTop(); }} data-testid="button-open-spc">Open interactive SPC practice</button></div>
+                        ) : <p className="sub">Recommendation only. No interactive exercise in this prototype.</p>}
+                      </li>
+                    ))}
+                  </ol>
                 )}
-                <div className="row"><button type="button" className="btn alt" onClick={() => go(2)} data-testid="button-back-2">Back to experience</button></div>
-              </>
+                {plan.clarification.length > 0 && (<>
+                  <h3>To clarify (not counted as gaps)</h3>
+                  <ul className="plan-plain">{plan.clarification.map((c) => (
+                    <li key={c.id} data-testid={`plan-clarify-${c.id}`}><strong>{c.name}</strong> <span className={`chip imp-${c.importance}`}>{IMP[c.importance]}</span><p>{c.question || "Check whether this is needed and whether your experience covers it."}</p>{c.addedExperience && <p className="sub">Your note: {c.addedExperience}</p>}</li>
+                  ))}</ul>
+                </>)}
+                {plan.strengths.length > 0 && (<>
+                  <h3>Transferable strengths</h3>
+                  <ul className="plan-plain">{plan.strengths.map((s) => (
+                    <li key={s.id} data-testid={`plan-strength-${s.id}`}><strong>{s.name}</strong> <span className={`chip imp-${s.importance}`}>{IMP[s.importance]}</span>
+                      {s.backgroundQuote && <p className="sub">From your background: "{s.backgroundQuote}"</p>}
+                      {s.addedExperience && <p>Your evidence: {s.addedExperience}</p>}
+                      {s.optionalSpcChallenge && <div className="row"><button type="button" className="btn alt sm" onClick={() => { setPhase("setup"); focusTop(); }} data-testid="button-optional-spc">Optional: try the SPC practice</button></div>}
+                    </li>
+                  ))}</ul>
+                </>)}
+                {plan.rejectedIds.length > 0 && <p className="sub" data-testid="text-rejected">{plan.rejectedIds.length} rejected finding{plan.rejectedIds.length > 1 ? "s" : ""} excluded.</p>}
+                <div className="row">
+                  <button type="button" className="btn alt" onClick={() => go(2)} data-testid="button-back-2">Revise corrections</button>
+                  <button type="button" className="btn" onClick={() => go(4)} data-testid="button-to-review">Continue to review</button>
+                </div>
+              </div>
             )}
 
-            {phase === "intro" && (
+            {phase !== "plan" && spcAllowed && (
               <>
-                <p>A control chart plots measurements over time against limits established for the process. A point outside the limits warrants investigation. By itself, it does not identify the cause.</p>
-                <p>The limits below are illustrative values from a fictional prior baseline. They are not calculated from these eight readings.</p>
-                <p className="sub">This activity checks only the displayed beyond-limit rule. Points inside the limits alone do not prove process stability.</p>
-                <SpcChart />
-                <Quiz {...props(INTRO_OBS, "introObs")} />
-                {introObsOk && <Quiz {...props(INTRO_ACT, "introAct")} />}
-                {introActOk && (
-                  <div className="note" data-testid="panel-intro-success">Introduction attempted and completed correctly. Next: try the optional challenge, or go to the review.</div>
+                {phase === "setup" && (
+                  <form onSubmit={(e) => { e.preventDefault(); if (exp) { if (!route) setRoute(initialRoute(exp)); setPhase("diagnostic"); focusTop(); } }}>
+                    <p>Prepared SPC exercise using fictional thin-film data. Feedback is fixed, not AI-generated.</p>
+                    <fieldset>
+                      <legend>Your experience with SPC (required)</legend>
+                      {([["new", "New to this"], ["some", "I have some experience"]] as const).map(([v, l]) => (
+                        <label key={v} className={`opt${exp === v ? " sel" : ""}`}>
+                          <input type="radio" name="exp" checked={exp === v} data-testid={`radio-exp-${v}`}
+                            onChange={() => { if (exp !== v) { setQs(freshQ()); setStarted([]); setExp(v); setRoute(initialRoute(v)); } }} />
+                          <span>{l}</span>
+                        </label>
+                      ))}
+                      <p className="sub">This sets your starting route: new goes to the introduction, some experience goes to the challenge. A diagnostic comes first, and you stay in control of the route.</p>
+                    </fieldset>
+                    {exp && <Selections />}
+                    <div className="row">
+                      <button type="button" className="btn alt" onClick={() => setPhase("plan")} data-testid="button-back-plan">Back to plan</button>
+                      <button type="submit" className="btn" disabled={!exp} data-testid="button-continue-2">Continue to diagnostic</button>
+                    </div>
+                  </form>
                 )}
-                <div className="row">
-                  {introActOk && <button className="btn alt" onClick={() => openPractice("challenge", ["chal"])} data-testid="button-optional-challenge">Try optional challenge</button>}
-                  <button className="btn" onClick={() => go(4)} data-testid="button-to-review">{introActOk ? "Continue to review" : "Review progress"}</button>
-                  <button className="btn alt" onClick={() => setPhase("diagnostic")} data-testid="button-back-route">Back to route choice</button>
-                </div>
+                {phase !== "setup" && exp && route && (<>
+                  <Selections />
+                  <p className="tag" style={{ marginTop: ".8rem" }}>Fictional data only</p>
+                </>)}
+                {phase === "diagnostic" && exp && route && (
+                  <>
+                    <Quiz {...props(DIAG, "diag")} />
+                    {diagDone && rec && (
+                      <div data-testid="panel-route">
+                        <h3>Choose your route</h3>
+                        {rec !== route ? (
+                          <p className="note" data-testid="text-route-differs">
+                            Your starting route was <strong>{route === "intro" ? "Introduction" : "Challenge"}</strong> based on your stated experience ({exp === "new" ? "new to this" : "some experience"}). The diagnostic suggests <strong>{rec === "intro" ? "Introduction" : "Challenge"}</strong>. Your choice is kept until you accept the suggestion or pick the other route.
+                          </p>
+                        ) : (
+                          <p className="note" data-testid="text-route-same">The diagnostic recommendation matches your starting route: <strong>{rec === "intro" ? "Introduction" : "Challenge"}</strong>.</p>
+                        )}
+                        <fieldset>
+                          <legend>Route</legend>
+                          {(["intro", "challenge"] as Route[]).map((r) => (
+                            <label key={r} className={`opt${route === r ? " sel" : ""}`}>
+                              <input type="radio" name="route" checked={route === r} onChange={() => setRoute(r)} data-testid={`radio-route-${r}`} />
+                              <span><strong>{r === "intro" ? "Introduction" : "Challenge"}</strong>{r === rec ? " (recommended)" : ""}<br /><span className="sub">{r === "intro" ? "Learn what a control chart shows and find the signal." : "Separate control limits from engineering specifications."}</span></span>
+                            </label>
+                          ))}
+                        </fieldset>
+                        <div className="row">
+                          {rec !== route && <button type="button" className="btn alt" onClick={() => setRoute(rec)} data-testid="button-accept-recommendation">Accept recommendation</button>}
+                          <button type="button" className="btn" onClick={() => startRoute(route)} data-testid="button-start-route">Start {route === "intro" ? "introduction" : "challenge"}</button>
+                        </div>
+                      </div>
+                    )}
+                    <div className="row"><button type="button" className="btn alt" onClick={() => setPhase("setup")} data-testid="button-back-exp">Back to experience</button></div>
+                  </>
+                )}
+                {phase === "intro" && (
+                  <>
+                    <p>A control chart plots measurements over time against limits established for the process. A point outside the limits warrants investigation. By itself, it does not identify the cause.</p>
+                    <p>The limits below are illustrative values from a fictional prior baseline. They are not calculated from these eight readings.</p>
+                    <p className="sub">This activity checks only the displayed beyond-limit rule. Points inside the limits alone do not prove process stability.</p>
+                    <SpcChart />
+                    <Quiz {...props(INTRO_OBS, "introObs")} />
+                    {introObsOk && <Quiz {...props(INTRO_ACT, "introAct")} />}
+                    {introActOk && <div className="note" data-testid="panel-intro-success">Introduction attempted and completed correctly. Next: try the optional challenge, or go to the review.</div>}
+                    <div className="row">
+                      {introActOk && <button className="btn alt" onClick={() => openPractice("challenge", ["chal"])} data-testid="button-optional-challenge">Try optional challenge</button>}
+                      <button className="btn" onClick={() => go(4)} data-testid="button-to-review">{introActOk ? "Continue to review" : "Review progress"}</button>
+                      <button className="btn alt" onClick={() => setPhase("diagnostic")} data-testid="button-back-route">Back to route choice</button>
+                    </div>
+                  </>
+                )}
+                {phase === "challenge" && (
+                  <>
+                    <p>Same fictional measurements and control limits, now with fictional engineering specifications of 94 and 106 nm. Control limits come from process behavior; specifications come from requirements.</p>
+                    <SpcChart showSpecs />
+                    <Quiz {...props(CHAL, "chal")} />
+                    <div className="row">
+                      <button className="btn" onClick={() => go(4)} data-testid="button-to-review">{chalOk ? "Continue to review" : "Review progress"}</button>
+                      <button className="btn alt" onClick={() => setPhase("diagnostic")} data-testid="button-back-route">Back to route choice</button>
+                    </div>
+                  </>
+                )}
+                {phase !== "setup" && <div className="row"><button type="button" className="btn ghost" onClick={() => setPhase("plan")} data-testid="button-plan-from-practice">Back to learning plan</button></div>}
               </>
             )}
-
-            {phase === "challenge" && (
-              <>
-                <p>Same fictional measurements and control limits, now with fictional engineering specifications of 94 and 106 nm. Control limits come from process behavior; specifications come from requirements.</p>
-                <SpcChart showSpecs />
-                <Quiz {...props(CHAL, "chal")} />
-                <div className="row">
-                  <button className="btn" onClick={() => go(4)} data-testid="button-to-review">{chalOk ? "Continue to review" : "Review progress"}</button>
-                  <button className="btn alt" onClick={() => setPhase("diagnostic")} data-testid="button-back-route">Back to route choice</button>
-                </div>
-              </>
+            {phase !== "plan" && !spcAllowed && (
+              <p className="note" role="status">SPC practice is not part of your corrected plan. <button type="button" className="btn alt sm" onClick={() => setPhase("plan")}>Back to plan</button></p>
             )}
           </section>
         )}
 
-        {step === 4 && (
+        {step === 4 && analysis && plan?.ready && (
           <section className="card" aria-labelledby="h-4">
-            <h2 id="h-4">Step 4. Review</h2>
-            <Selections />
-            <h3>What you practiced</h3>
+            <h2 id="h-4" ref={top} tabIndex={-1}>Step 4. Review</h2>
+            <p className="sub" data-testid="text-plan-summary">Plan: {plan.learning.length} learning priorit{plan.learning.length === 1 ? "y" : "ies"}, {plan.clarification.length} to clarify, {plan.strengths.length} transferable strength{plan.strengths.length === 1 ? "" : "s"}. Recommendations only; none are marked complete.</p>
+            <h3>Interactive practice attempted</h3>
             {!introTried && !chalTried ? (
-              <p data-testid="text-nothing-attempted">No practice was attempted yet. Nothing is recorded as practiced.</p>
+              <p data-testid="text-nothing-attempted">No interactive practice was attempted. Nothing is recorded as practiced.</p>
             ) : (
               <>
+                <Selections />
                 <p data-testid="text-practiced">Practiced recognizing a control-chart signal using fictional data only, for the attempted practice listed below. This is not a measure of workplace competence.</p>
                 <p className="sub">Routes started: {started.length ? started.map((r) => (r === "intro" ? "Introduction" : "Challenge")).join(", ") : "none"}.</p>
                 <ul>
@@ -256,19 +560,18 @@ export function SpcSlice() {
             )}
             {diagDone && <p className="sub">Diagnostic feedback shown: {DIAG.options.find((o) => o.id === qs.diag.selected)?.feedback}</p>}
             <div className="row">
-              {introTried && !chalTried && <button className="btn" onClick={() => openPractice("challenge", ["chal"])} data-testid="button-next-challenge">Try the challenge</button>}
-              {chalTried && !introTried && <button className="btn" onClick={() => openPractice("intro", ["introObs", "introAct"])} data-testid="button-next-intro">Try the introduction</button>}
-              {introTried && <button className="btn alt" onClick={() => openPractice("intro", ["introObs", "introAct"])} data-testid="button-retry-intro">Retry introduction</button>}
-              {chalTried && <button className="btn alt" onClick={() => openPractice("challenge", ["chal"])} data-testid="button-retry-challenge">Retry challenge</button>}
-              <button className="btn alt" onClick={() => { if (route) { setPhase(route); } go(3); }} data-testid="button-back-practice">Back</button>
-              <button className="btn alt" onClick={restart} data-testid="button-restart">Restart and clear everything</button>
+              {spcAllowed && exp && introTried && !chalTried && <button className="btn" onClick={() => openPractice("challenge", ["chal"])} data-testid="button-next-challenge">Try the challenge</button>}
+              {spcAllowed && exp && chalTried && !introTried && <button className="btn" onClick={() => openPractice("intro", ["introObs", "introAct"])} data-testid="button-next-intro">Try the introduction</button>}
+              {spcAllowed && exp && introTried && <button className="btn alt" onClick={() => openPractice("intro", ["introObs", "introAct"])} data-testid="button-retry-intro">Retry introduction</button>}
+              {spcAllowed && exp && chalTried && <button className="btn alt" onClick={() => openPractice("challenge", ["chal"])} data-testid="button-retry-challenge">Retry challenge</button>}
+              <button className="btn alt" onClick={() => { setPhase("plan"); go(3); }} data-testid="button-back-practice">Back to plan</button>
             </div>
           </section>
         )}
 
         <details data-testid="section-about">
           <summary>About and limits</summary>
-          <p>A future AI-enabled version could interpret varied job descriptions and learner backgrounds and give contextual feedback. This deterministic version does not: it only recognizes the two fictional samples and gives prepared feedback.</p>
+          <p>Live mode sends your job and background text via Replit to OpenAI. The model can misread text, so every finding is shown with quotes and must be confirmed by you. Prepared mode only handles one fictional sample and makes no provider call. The learning plan is built locally by fixed rules; the SPC exercise and its feedback are prepared, not AI-generated. This app keeps progress only in tab memory and clears it after reload. External processing is subject to the services' data policies; do not submit confidential or personal information.</p>
           <p>This is the First Working Slice of the Current State of Generative AI semester project.</p>
           <ul>
             <li><a href="https://itl.nist.gov/div898/handbook/pmc/section1/pmc14.htm" target="_blank" rel="noreferrer">NIST Handbook: How are control charts used? (pmc14)</a></li>
@@ -276,6 +579,19 @@ export function SpcSlice() {
           </ul>
         </details>
       </main>
+
+      <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
+        <AlertDialogContent className="dlg" data-testid="dialog-start-over">
+          <AlertDialogHeader>
+            <AlertDialogTitle>Clear everything and start over?</AlertDialogTitle>
+            <AlertDialogDescription>This clears both text fields, the analysis, your corrections, the plan and any practice answers.{loading ? " The pending analysis will be cancelled." : ""} It cannot be undone.</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className="btn alt" data-testid="button-keep-working">Keep working</AlertDialogCancel>
+            <AlertDialogAction className="btn danger" onClick={startOver} data-testid="button-confirm-start-over">Clear and start over</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }

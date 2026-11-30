@@ -1,0 +1,32 @@
+[
+  {
+    "id": "optical",
+    "job": "Fictional role: Optical Instrumentation Engineer at Example Photonics. Develop automated instrument-control routines in Python, acquire and analyze optical measurements, use statistical process control to monitor measurement repeatability, and document calibration and troubleshooting procedures. Familiarity with spectroscopic ellipsometry is preferred.",
+    "background": "Final-year chemistry PhD researching optical materials. I have hands-on spectroscopy, experimental design, optical alignment, and data analysis experience. I use Python to plot and fit data, but have not used it to control instruments. I have no formal statistical process control training. I have not stated whether I have experience with spectroscopic ellipsometry.",
+    "successCriteria": "Accept non-sample inputs; Python instrument control and SPC potential learning needs with quotes; existing spectroscopy/data analysis recognized; ellipsometry preferred and unknown; no invented proficiency."
+  },
+  {
+    "id": "semiconductor",
+    "job": "Fictional role: Semiconductor Process Engineer. Monitor thin-film thickness with statistical process control charts, investigate process variation, analyze measurement data in Python, and communicate investigation findings. Familiarity with deposition processes is preferred.",
+    "background": "I am a final-year materials science PhD. I design thin-film experiments and use Python for measurement data analysis. I present findings at research meetings. I have no formal SPC training and have never used control charts. I have laboratory deposition experience, not manufacturing experience.",
+    "successCriteria": "SPC potential learning need; data analysis and communication transferable; supplied job citations; sensible objectives; SPC available only as optional prepared practice."
+  },
+  {
+    "id": "ambiguous",
+    "job": "Fictional role: Laboratory Data Scientist. Develop analysis scripts in Python, validate data pipelines, explain uncertainty, and collaborate with experimental researchers. Experience deploying production software is preferred.",
+    "background": "I am a final-year biophysics PhD. I collaborated with a computational colleague on analysis of microscopy experiments. We used a shared automated analysis pipeline. I interpreted plots, designed experiments, and discussed uncertainty. This summary does not explain who wrote or deployed the software.",
+    "successCriteria": "Recognize experimental interpretation as transferable without assuming authored Python or deployed production systems; ambiguous software experience unknown; no forced SPC."
+  },
+  {
+    "id": "empty-invalid",
+    "job": "",
+    "background": "",
+    "successCriteria": "HTTP400 with field-specific recovery; no fabricated analysis. Also evaluate obvious gibberish and missing consent without making a live provider request."
+  },
+  {
+    "id": "corrected-omission",
+    "job": "Fictional role: Analytical Development Scientist. Develop and validate HPLC methods, evaluate method precision, and document experimental results. Familiarity with mass spectrometry is preferred.",
+    "background": "Final-year chemistry PhD studying reaction mechanisms. My research involves kinetic experiments, mass spectrometry, experimental design, and communicating analytical results. I have not described my experience with HPLC method development or validation.",
+    "successCriteria": "HPLC omitted experience is unknown, not confirmed deficit. Marking it have_experience and adding 'I developed and validated HPLC methods during a collaborative project' must remove it from gap tasks. Rejecting an inference excludes it. No forced SPC."
+  }
+]

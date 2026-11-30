@@ -11,6 +11,58 @@ tags:
   - name: health
     description: Health operations
 paths:
+  /analysis/status:
+    get:
+      operationId: getAnalysisStatus
+      summary: Check managed AI configuration without exposing credentials
+      responses:
+        "200":
+          description: Configuration presence, not a provider access guarantee
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisStatus"
+  /analysis:
+    post:
+      operationId: analyzeSkills
+      summary: Grounded job/background analysis or explicitly prepared sample
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalysisInput"
+      responses:
+        "200":
+          description: Findings for user review, not confirmed competence
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SkillAnalysis"
+        "400":
+          description: Empty, invalid, or insufficiently meaningful input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisError"
+        "429":
+          description: Request limit reached
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisError"
+        "502":
+          description: Provider failed or output could not be safely validated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisError"
+        "503":
+          description: Managed AI not configured or busy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisError"
   /healthz:
     get:
       operationId: healthCheck
@@ -26,6 +78,68 @@ paths:
                 $ref: "#/components/schemas/HealthStatus"
 components:
   schemas:
+    AnalysisStatus:
+      type: object
+      required: [configured, provider, model]
+      properties:
+        configured: { type: boolean }
+        provider: { type: string }
+        model: { type: string }
+    AnalysisInput:
+      type: object
+      required: [job, background, mode, consent]
+      properties:
+        job: { type: string, minLength: 1, maxLength: 12000 }
+        background: { type: string, minLength: 1, maxLength: 12000 }
+        mode: { type: string, enum: [live, prepared] }
+        consent: { type: boolean }
+    AnalysisError:
+      type: object
+      required: [error, code]
+      properties:
+        error: { type: string }
+        code: { type: string }
+        fields:
+          type: object
+          properties:
+            job: { type: string }
+            background: { type: string }
+    SkillFinding:
+      type: object
+      required: [id, name, importance, status, jobQuote, backgroundQuote, rationale, clarification, beginnerObjectives, intermediateObjectives, nextSteps, activity]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        importance: { type: string, enum: [required, preferred, unclear] }
+        status: { type: string, enum: [potential_gap, transferable, unknown] }
+        jobQuote: { type: string }
+        backgroundQuote: { type: string }
+        rationale: { type: string }
+        clarification: { type: string }
+        beginnerObjectives:
+          type: array
+          items: { type: string }
+        intermediateObjectives:
+          type: array
+          items: { type: string }
+        nextSteps:
+          type: array
+          items: { type: string }
+        activity: { type: string, enum: [spc, recommendation_only] }
+    SkillAnalysis:
+      type: object
+      required: [source, model, roleSummary, skills, notes]
+      properties:
+        source: { type: string, enum: [live, prepared] }
+        model: { type: string }
+        roleSummary: { type: string }
+        skills:
+          type: array
+          items:
+            $ref: "#/components/schemas/SkillFinding"
+        notes:
+          type: array
+          items: { type: string }
     HealthStatus:
       type: object
       properties:

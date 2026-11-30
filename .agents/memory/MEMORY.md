@@ -1,0 +1,1 @@
+- [Grounded AI suggestions](grounded-ai-suggestions.md) — schema-valid output can still have bad citations; validate evidence without disguising failures as prepared analysis.

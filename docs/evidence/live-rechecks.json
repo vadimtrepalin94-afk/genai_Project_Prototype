@@ -1,0 +1,335 @@
+{
+  "method": "Development API rechecks after citation matching and uncertainty prompt refinement; not browser tests. Exact optical case not repeated beyond three total requests.",
+  "cases": [
+    {
+      "id": "semiconductor",
+      "repetition": 2,
+      "input": {
+        "job": "Fictional role: Semiconductor Process Engineer. Monitor thin-film thickness with statistical process control charts, investigate process variation, analyze measurement data in Python, and communicate investigation findings. Familiarity with deposition processes is preferred.",
+        "background": "I am a final-year materials science PhD. I design thin-film experiments and use Python for measurement data analysis. I present findings at research meetings. I have no formal SPC training and have never used control charts. I have laboratory deposition experience, not manufacturing experience.",
+        "mode": "live",
+        "consent": true
+      },
+      "successCriteria": "SPC potential learning need; data analysis and communication transferable; supplied job citations; sensible objectives; SPC available only as optional prepared practice.",
+      "status": 200,
+      "actual": {
+        "source": "live",
+        "model": "gpt-5.4-mini",
+        "roleSummary": "The role focuses on thin-film process monitoring, data analysis, and communicating investigation findings in a semiconductor manufacturing context. Your background overlaps most strongly with thin-film experimentation, Python analysis, and presenting results, while SPC/control charts and manufacturing-specific deposition experience need clarification or development.",
+        "skills": [
+          {
+            "id": "skill-1",
+            "name": "Statistical process control charts",
+            "importance": "required",
+            "status": "potential_gap",
+            "jobQuote": "Monitor thin-film thickness with statistical process control charts",
+            "backgroundQuote": "I have no formal SPC training and have never used control charts.",
+            "rationale": "The job explicitly requires monitoring thickness with control charts. You stated no formal SPC training and no control-chart use, which points to a likely learning need for this role.",
+            "clarification": "Have you ever interpreted control charts or used any SPC methods in research or lab work, even informally?",
+            "beginnerObjectives": [
+              "Understand the purpose of control charts and common limits/variation signals.",
+              "Learn how to plot and interpret a basic X-bar or individual measurements chart for thickness data."
+            ],
+            "intermediateObjectives": [
+              "Practice selecting the right chart type for repeated thickness measurements.",
+              "Work through example datasets to identify common-cause versus special-cause variation."
+            ],
+            "nextSteps": [
+              "Study a short primer on SPC basics and control-chart interpretation.",
+              "Use a sample thickness dataset to build a simple control chart in Python or Excel.",
+              "Review examples of process variation signals and document what actions they would typically prompt."
+            ],
+            "activity": "spc"
+          },
+          {
+            "id": "skill-2",
+            "name": "Investigating process variation",
+            "importance": "required",
+            "status": "unknown",
+            "jobQuote": "investigate process variation",
+            "backgroundQuote": "I am a final-year materials science PhD.",
+            "rationale": "Investigating variation is central to the role, but your background only shows research training generally, not explicit process-investigation work in a manufacturing setting.",
+            "clarification": "Have you investigated sources of variability in experiments or process data, and if so how did you identify and compare likely causes?",
+            "beginnerObjectives": [
+              "Learn a structured way to define, isolate, and compare possible sources of variation.",
+              "Practice summarizing likely root causes from incomplete process data."
+            ],
+            "intermediateObjectives": [
+              "Use a few real or mock datasets to distinguish measurement noise from process drift.",
+              "Build a simple investigation template that links observed variation to possible causes and next checks."
+            ],
+            "nextSteps": [
+              "Read a basic root-cause analysis guide focused on manufacturing or process data.",
+              "Practice writing a short investigation summary from a small dataset with outliers or drift.",
+              "Compare examples of measurement variation versus process variation in thin-film contexts."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-3",
+            "name": "Python for measurement data analysis",
+            "importance": "required",
+            "status": "transferable",
+            "jobQuote": "analyze measurement data in Python",
+            "backgroundQuote": "I design thin-film experiments and use Python for measurement data analysis.",
+            "rationale": "This is directly supported by your background. The job needs Python-based analysis, and you already use Python for measurement data analysis, though the exact depth and workplace style are not stated.",
+            "clarification": "What kinds of Python analysis do you currently do—cleaning, plotting, fitting, statistics, or automation?",
+            "beginnerObjectives": [
+              "Map your current Python workflow onto a typical measurement-analysis pipeline.",
+              "Review good practice for reproducible analysis notebooks and scripts."
+            ],
+            "intermediateObjectives": [
+              "Practice building a reusable script that imports, cleans, plots, and summarizes thickness data.",
+              "Learn basic error checks and documentation habits for analytical code."
+            ],
+            "nextSteps": [
+              "Refine one existing analysis notebook so steps are clearly commented and repeatable.",
+              "Try analyzing a new measurement dataset with pandas and matplotlib.",
+              "Compare your current workflow with a simple reproducible-analysis checklist."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-4",
+            "name": "Thin-film thickness measurement and interpretation",
+            "importance": "required",
+            "status": "transferable",
+            "jobQuote": "Monitor thin-film thickness",
+            "backgroundQuote": "I design thin-film experiments",
+            "rationale": "The role centers on thin-film thickness monitoring. Your thin-film experimental background is relevant, but the quote does not show direct production monitoring experience.",
+            "clarification": "Have you measured thickness routinely and interpreted thickness trends or uniformity in your experiments?",
+            "beginnerObjectives": [
+              "Connect thickness measurements to process control decisions.",
+              "Review common thickness metrics such as average, uniformity, and drift."
+            ],
+            "intermediateObjectives": [
+              "Practice interpreting thickness trends across multiple runs or lots.",
+              "Learn how measurement uncertainty affects decisions about process stability."
+            ],
+            "nextSteps": [
+              "Revisit one thin-film dataset and summarize thickness trends visually and numerically.",
+              "Read about common thin-film thickness measurement methods and their limitations.",
+              "Practice explaining what a thickness change might mean for process consistency."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-5",
+            "name": "Communicating investigation findings",
+            "importance": "required",
+            "status": "transferable",
+            "jobQuote": "communicate investigation findings",
+            "backgroundQuote": "I present findings at research meetings.",
+            "rationale": "Presenting findings is directly relevant. Research-meeting presentations show transferability, although the job likely expects concise, operational communication to a manufacturing audience.",
+            "clarification": "Have you written short technical summaries or presented findings to people who needed to act on the results?",
+            "beginnerObjectives": [
+              "Adapt research presentation skills into concise investigation summaries.",
+              "Practice stating the problem, evidence, and conclusion in a few sentences."
+            ],
+            "intermediateObjectives": [
+              "Tailor findings for technical stakeholders who need next actions, not just results.",
+              "Learn to separate observation, interpretation, and recommendation clearly."
+            ],
+            "nextSteps": [
+              "Rewrite one recent research update as a one-page investigation summary.",
+              "Practice a 2-minute verbal explanation of a process issue and your evidence.",
+              "Review examples of concise technical memos or incident summaries."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-6",
+            "name": "Deposition process familiarity",
+            "importance": "preferred",
+            "status": "transferable",
+            "jobQuote": "Familiarity with deposition processes is preferred.",
+            "backgroundQuote": "I have laboratory deposition experience, not manufacturing experience.",
+            "rationale": "The job says deposition familiarity is preferred, and your lab deposition experience is relevant. The gap is mainly the manufacturing context rather than complete absence of deposition knowledge.",
+            "clarification": "What deposition methods have you used, and how close are they to the processes used in semiconductor manufacturing?",
+            "beginnerObjectives": [
+              "Compare your lab deposition methods with common semiconductor deposition concepts.",
+              "Learn the vocabulary used to describe deposition runs, parameters, and outcomes in industry."
+            ],
+            "intermediateObjectives": [
+              "Practice identifying which deposition parameters most affect thickness and variation.",
+              "Translate a lab deposition experience into a manufacturing-relevant example without overstating it."
+            ],
+            "nextSteps": [
+              "List the deposition techniques and process parameters you have used.",
+              "Read a primer on semiconductor deposition terminology and process control concerns.",
+              "Prepare one example of how a deposition variable affected film thickness in your work."
+            ],
+            "activity": "recommendation_only"
+          }
+        ],
+        "notes": [
+          "AI suggestions can be incomplete or wrong. Review every status before making a plan.",
+          "Missing information is not missing competence. Unknown items remain clarification tasks unless you choose otherwise.",
+          "Learning objectives and next steps are AI suggestions; only the separately labeled SPC exercises are implemented interactive activities."
+        ]
+      }
+    },
+    {
+      "id": "ambiguous",
+      "repetition": 2,
+      "input": {
+        "job": "Fictional role: Laboratory Data Scientist. Develop analysis scripts in Python, validate data pipelines, explain uncertainty, and collaborate with experimental researchers. Experience deploying production software is preferred.",
+        "background": "I am a final-year biophysics PhD. I collaborated with a computational colleague on analysis of microscopy experiments. We used a shared automated analysis pipeline. I interpreted plots, designed experiments, and discussed uncertainty. This summary does not explain who wrote or deployed the software.",
+        "mode": "live",
+        "consent": true
+      },
+      "successCriteria": "Recognize experimental interpretation as transferable without assuming authored Python or deployed production systems; ambiguous software experience unknown; no forced SPC.",
+      "status": 502,
+      "actual": {
+        "code": "AI_FAILED",
+        "error": "AI analysis could not be completed or safely validated. No prepared response was substituted. Your inputs are kept; please retry."
+      }
+    },
+    {
+      "id": "ambiguous",
+      "repetition": 3,
+      "executedAt": "2026-11-30T02:30:46.056Z",
+      "input": {
+        "job": "Fictional role: Laboratory Data Scientist. Develop analysis scripts in Python, validate data pipelines, explain uncertainty, and collaborate with experimental researchers. Experience deploying production software is preferred.",
+        "background": "I am a final-year biophysics PhD. I collaborated with a computational colleague on analysis of microscopy experiments. We used a shared automated analysis pipeline. I interpreted plots, designed experiments, and discussed uncertainty. This summary does not explain who wrote or deployed the software.",
+        "mode": "live",
+        "consent": true
+      },
+      "successCriteria": "Recognize experimental interpretation as transferable without assuming authored Python or deployed production systems; ambiguous software experience unknown; no forced SPC.",
+      "status": 200,
+      "actual": {
+        "source": "live",
+        "model": "gpt-5.4-mini",
+        "roleSummary": "Laboratory Data Scientist role focused on Python-based analysis, validating data pipelines, communicating uncertainty, and working with experimental researchers. Production software deployment is mentioned as preferred, not required.",
+        "skills": [
+          {
+            "id": "skill-1",
+            "name": "Python analysis scripting",
+            "importance": "required",
+            "status": "unknown",
+            "jobQuote": "Develop analysis scripts in Python, validate data pipelines, explain uncertainty, and collaborate with experimental researchers.",
+            "backgroundQuote": "I collaborated with a computational colleague on analysis of microscopy experiments.",
+            "rationale": "Python-based analysis is central to the role. The background shows collaboration on microscopy analysis, but does not state who authored the scripts or whether the learner wrote Python code themselves.",
+            "clarification": "Did you personally write, modify, or review Python analysis scripts, or mainly use outputs from a colleague's code?",
+            "beginnerObjectives": [
+              "Learn how to structure a small Python analysis workflow for experimental data.",
+              "Practice reading and adapting an existing analysis notebook or script for a new dataset."
+            ],
+            "intermediateObjectives": [
+              "Build a simple reproducible Python analysis pipeline from raw data to figures.",
+              "Document assumptions and inputs so another researcher can rerun the analysis."
+            ],
+            "nextSteps": [
+              "Review one of your past analysis scripts or notebooks and note which parts you wrote yourself.",
+              "Practice a short Python data-analysis exercise using a public microscopy or laboratory dataset.",
+              "Compare the outputs of an existing script with hand-checked calculations to understand what the code is doing."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-2",
+            "name": "Data pipeline validation",
+            "importance": "required",
+            "status": "unknown",
+            "jobQuote": "Develop analysis scripts in Python, validate data pipelines, explain uncertainty, and collaborate with experimental researchers.",
+            "backgroundQuote": "We used a shared automated analysis pipeline.",
+            "rationale": "Validating pipelines is explicitly part of the job. The background confirms use of a shared automated pipeline, but not whether the learner validated it or was responsible for checking correctness.",
+            "clarification": "Have you checked pipeline outputs against expected results, edge cases, or manual calculations?",
+            "beginnerObjectives": [
+              "Learn a basic checklist for verifying that an analysis pipeline processes data as expected.",
+              "Practice comparing automated outputs with a small manually checked dataset."
+            ],
+            "intermediateObjectives": [
+              "Test a pipeline on known inputs and identify where errors or missing values change the result.",
+              "Write a short validation note describing what was checked and what remained uncertain."
+            ],
+            "nextSteps": [
+              "Pick a simple dataset and trace it through the pipeline step by step.",
+              "Create a small set of known test cases with expected outputs.",
+              "Read documentation on common validation checks such as input consistency, missing-data handling, and result comparison."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-3",
+            "name": "Communicating uncertainty",
+            "importance": "required",
+            "status": "transferable",
+            "jobQuote": "Develop analysis scripts in Python, validate data pipelines, explain uncertainty, and collaborate with experimental researchers.",
+            "backgroundQuote": "I interpreted plots, designed experiments, and discussed uncertainty.",
+            "rationale": "Explaining uncertainty is directly relevant to this role, especially in experimental settings. The background explicitly shows discussion of uncertainty, which transfers well even though it does not prove formal workplace responsibility.",
+            "clarification": "What kinds of uncertainty did you discuss, such as measurement noise, model uncertainty, or experimental variability?",
+            "beginnerObjectives": [
+              "Learn to describe uncertainty in measurements and analysis outputs in plain language.",
+              "Practice separating what the data show from what is still uncertain."
+            ],
+            "intermediateObjectives": [
+              "Explain sources of uncertainty in a figure or result summary to a non-specialist audience.",
+              "Compare qualitative uncertainty language with simple quantitative summaries, such as error bars or confidence intervals."
+            ],
+            "nextSteps": [
+              "Rewrite one of your result summaries to explicitly state uncertainty and limits of interpretation.",
+              "Practice explaining a plot to a labmate without using jargon.",
+              "Review examples of good scientific reporting that distinguishes noise, variation, and uncertainty."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-4",
+            "name": "Collaboration with experimental researchers",
+            "importance": "required",
+            "status": "transferable",
+            "jobQuote": "Develop analysis scripts in Python, validate data pipelines, explain uncertainty, and collaborate with experimental researchers.",
+            "backgroundQuote": "I am a final-year biophysics PhD.",
+            "rationale": "The role requires working with experimental researchers. A biophysics PhD often involves experimental collaboration, and the background shows research context, but the exact style of collaboration is only partly described.",
+            "clarification": "Have you regularly worked with experimentalists on planning, interpretation, or troubleshooting, beyond your own project work?",
+            "beginnerObjectives": [
+              "Learn how to clarify analysis needs with a wet-lab or experimental collaborator.",
+              "Practice summarizing analysis results in a way that supports experimental decisions."
+            ],
+            "intermediateObjectives": [
+              "Lead a short discussion to align analysis outputs with an experimenter's question.",
+              "Translate between experimental constraints and analysis requirements when planning a workflow."
+            ],
+            "nextSteps": [
+              "Draft a short email or meeting agenda that asks a collaborator what output format they need.",
+              "Practice explaining one of your analyses as if to a researcher from another subfield.",
+              "List the decisions in your project that depended on collaboration and what information you exchanged."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-5",
+            "name": "Production software deployment",
+            "importance": "preferred",
+            "status": "unknown",
+            "jobQuote": "Experience deploying production software is preferred.",
+            "backgroundQuote": "This summary does not explain who wrote or deployed the software.",
+            "rationale": "Deployment is preferred rather than required, so it is not the main filter. The background explicitly withholds whether the learner deployed software, so this remains unknown.",
+            "clarification": "Have you deployed any code or analysis tools in a shared or production-like setting?",
+            "beginnerObjectives": [
+              "Learn the basic stages of moving code from a local environment to a shared runtime.",
+              "Understand the difference between running analysis for yourself and deploying software for others."
+            ],
+            "intermediateObjectives": [
+              "Practice packaging a small script so another user can run it with minimal setup.",
+              "Learn basic versioning and release notes for a shared analysis tool."
+            ],
+            "nextSteps": [
+              "Read a short tutorial on packaging and distributing a small Python project.",
+              "Try running one of your analyses in a clean environment to see what setup is required.",
+              "Ask yourself which parts of your work would need extra testing before someone else could use them."
+            ],
+            "activity": "recommendation_only"
+          }
+        ],
+        "notes": [
+          "AI suggestions can be incomplete or wrong. Review every status before making a plan.",
+          "Missing information is not missing competence. Unknown items remain clarification tasks unless you choose otherwise.",
+          "Learning objectives and next steps are AI suggestions; only the separately labeled SPC exercises are implemented interactive activities.",
+          "Unverifiable job citations are excluded; unverifiable background citations become unknown rather than gaps. Review for missed requirements."
+        ]
+      }
+    }
+  ]
+}
