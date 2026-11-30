@@ -1,0 +1,30 @@
+{
+  "method": "Actual development import API requests to real public sites; not browser tests",
+  "executedAt": "2026-11-30T03:23:15.074Z",
+  "cases": [
+    {
+      "input": "https://job-boards.greenhouse.io/anthropic/jobs/5390811008",
+      "expected": "Readable job content or honest fallback; never login/navigation as success",
+      "actual": {
+        "status": 200,
+        "title": "Applied AI, Research Engineer",
+        "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5390811008",
+        "length": 9363,
+        "textExcerpt": "Back to jobs\nApplied AI, Research Engineer \nSan Francisco, CA | New York City, NY\nApply\nAbout Anthropic\nAnthropic’s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole. Our team is a quickly growing group of committed researchers, engineers, policy experts, and business leaders working together to build beneficial AI systems.\nAbout the role:\nAs an Ap",
+        "textSHA256": "ebfd80446b3299b3d069aea8805a7a9419ca72691439e8b7b5a117f26cc08f50",
+        "warnings": [
+          "Extracted public page text using a heuristic. Review carefully for missing sections or navigation before using it."
+        ]
+      }
+    },
+    {
+      "input": "https://www.linkedin.com/jobs/view/0/",
+      "expected": "Readable job content or honest fallback; never login/navigation as success",
+      "actual": {
+        "status": 422,
+        "code": "EXPIRED_LINK",
+        "error": "This posting was not found or may have expired. Paste the job text or upload a PDF, DOCX or TXT instead; your other inputs are kept."
+      }
+    }
+  ]
+}

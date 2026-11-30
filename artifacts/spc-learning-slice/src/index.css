@@ -510,3 +510,43 @@ fieldset:disabled .opt,fieldset:disabled .pill{cursor:default;opacity:.75}
 .plan-plain{list-style:none;padding:0}.plan-plain>li{border:1px solid hsl(var(--border));border-radius:.4rem;padding:.6rem .8rem;margin:.5rem 0}
 .dlg{background:hsl(var(--card));border:1px solid hsl(var(--card-border));font-family:var(--app-font-sans)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.btn:hover:not(:disabled){transform:none}}
+/* Source inputs */
+.srcgroup{border-top:1px solid hsl(var(--border));margin-top:1.2rem;padding-top:.4rem}
+.srcgroup.optional h3 .tag{vertical-align:middle;margin-left:.35rem}
+.method legend{margin-bottom:.4rem}
+.method-seg{display:flex;flex-wrap:wrap;gap:.4rem}
+.method-seg label{display:flex;align-items:center;gap:.45rem;margin:0;font-weight:500;border:1px solid hsl(var(--border));border-radius:.4rem;padding:.55rem .8rem;min-height:2.75rem;cursor:pointer;background:hsl(var(--card));flex:1 1 10rem}
+.method-seg label:hover{border-color:hsl(var(--primary))}
+.method-seg label.sel{border-color:hsl(var(--primary));background:hsl(var(--primary)/.07);font-weight:600}
+.method-seg label:focus-within{outline:3px solid hsl(var(--ring));outline-offset:2px}
+.src-panel{margin-top:.6rem}
+.limits{font-size:.82rem;color:hsl(var(--muted-foreground));margin:.3rem 0 .6rem}
+.file-row{display:flex;flex-direction:column;gap:.2rem}.file-row .file-lbl{margin:.2rem 0}
+input[type=file]{font:inherit;font-size:.92rem;max-width:100%}
+input[type=file]::file-selector-button{font:inherit;font-weight:600;padding:.55rem .9rem;margin-right:.7rem;border-radius:.4rem;border:1px solid hsl(var(--primary));background:transparent;color:hsl(var(--primary));cursor:pointer;min-height:2.75rem}
+.url-row{display:flex;gap:.5rem;flex-wrap:wrap}
+.url-row input{flex:1 1 14rem;min-width:0;font:inherit;padding:.6rem;border:1px solid hsl(var(--input));border-radius:.4rem;background:#fff9;min-height:2.75rem}
+.upl{border:1px solid hsl(var(--border));border-radius:.4rem;padding:.6rem .8rem;background:hsl(var(--secondary)/.5)}
+.upl p{margin:.1rem 0 .4rem}
+.bar{height:.4rem;border-radius:1rem;background:hsl(var(--muted));overflow:hidden;position:relative}
+.bar span{display:block;height:100%;background:hsl(var(--primary));transform-origin:left;transition:transform .2s}
+.bar.ind span{width:35%;animation:slide 1.2s ease-in-out infinite}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(290%)}}
+.extract{border:1px solid hsl(var(--border));border-left:4px solid hsl(var(--primary));border-radius:.4rem;padding:.7rem .9rem;margin:.8rem 0;background:hsl(var(--card))}
+.extract.retained{border-left-color:hsl(var(--accent-foreground));background:hsl(var(--accent)/.35)}
+.extract-h{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:.92rem;word-break:break-word}
+.warns{font-size:.85rem;color:hsl(var(--accent-foreground));margin:.4rem 0;padding-left:1.1rem}
+textarea.tall{min-height:11rem}
+.srcsum{background:hsl(var(--secondary)/.6);border-radius:.4rem;padding:.6rem .9rem;margin:1.2rem 0 .6rem;font-size:.92rem}
+.srcsum ul{list-style:none;padding:0;margin:.2rem 0 .5rem}.srcsum li{display:flex;gap:.45rem;align-items:baseline;flex-wrap:wrap;margin:.15rem 0;word-break:break-word}
+.srcsum .k{margin:.2rem 0;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:hsl(var(--muted-foreground))}
+.dot{width:.55rem;height:.55rem;border-radius:50%;border:1.5px solid hsl(var(--input));flex:none;align-self:center}.dot.on{background:hsl(var(--primary));border-color:hsl(var(--primary))}
+.srcsum .excl li{color:hsl(var(--muted-foreground));text-decoration:line-through;text-decoration-color:hsl(var(--muted-foreground)/.5)}
+/* Cover letter review */
+.cl{border:1px solid hsl(var(--accent-foreground)/.3);border-radius:.5rem;padding:.4rem 1rem .8rem;margin:1rem 0;background:hsl(var(--accent)/.25)}
+.cl-note{border-top:1px solid hsl(var(--border));padding:.6rem 0}
+.cl-kind{margin:.2rem 0;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:hsl(var(--primary))}
+.cl-note.k-contradiction .cl-kind{color:hsl(var(--destructive))}
+.cl-note.k-aspiration .cl-kind{color:hsl(var(--muted-foreground))}
+.cl dl{display:grid;grid-template-columns:8.5rem 1fr;gap:.3rem .8rem;margin:.5rem 0;font-size:.93rem}.cl dt{font-weight:600;color:hsl(var(--muted-foreground))}.cl dd{margin:0}.cl dd blockquote{margin:0}
+@media (max-width:640px){.cl dl{grid-template-columns:1fr}.method-seg label{flex-basis:100%}.row .btn{min-height:2.75rem}}

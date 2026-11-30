@@ -1,0 +1,30 @@
+{
+  "executedAt": "2026-11-30T03:25:13.885Z",
+  "method": "Actual Chromium 155.0.8059.79 interaction with the running app; mock responses explicitly labeled per case",
+  "cases": [
+    {
+      "test": "Text-only prepared SPC regression in a real browser",
+      "successCriteria": "No file/cover required; complete intro with wrong-answer recovery, optional challenge and review.",
+      "actual": "locator.waitFor: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('input-job') to be visible\u001b[22m\n",
+      "result": "Fail"
+    },
+    {
+      "test": "Real browser document extraction and failure retention",
+      "successCriteria": "PDF/DOCX/TXT work; invalid/oversized/image-only replacement preserves previous extraction and unrelated job.",
+      "actual": "locator.waitFor: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('input-job') to be visible\u001b[22m\n",
+      "result": "Fail"
+    },
+    {
+      "test": "Reviewed file text and optional cover reach live AI separately",
+      "successCriteria": "Edited job/background and reviewed cover sent once each; aspiration/contradiction reviewed; corrected plan and edit invalidation remain functional.",
+      "actual": "locator.waitFor: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('input-job') to be visible\u001b[22m\n",
+      "result": "Fail"
+    },
+    {
+      "test": "Public job import, switching, edited text and blocked-link recovery",
+      "successCriteria": "Actual public job imports; inactive typed/upload/link drafts retained; link edits propagate; blocked/expired link gives paste/upload recovery.",
+      "actual": "locator.waitFor: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('input-job') to be visible\u001b[22m\n",
+      "result": "Fail"
+    }
+  ]
+}

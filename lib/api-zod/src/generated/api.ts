@@ -9,6 +9,41 @@ import * as zod from 'zod';
 
 
 /**
+ * @summary Extract a bounded PDF, DOCX or UTF-8 TXT in transient server memory
+ */
+export const ExtractDocumentBody = zod.object({
+  "file": zod.instanceof(Blob)
+})
+
+export const ExtractDocumentResponse = zod.object({
+  "text": zod.string(),
+  "filename": zod.string(),
+  "kind": zod.enum(['pdf', 'docx', 'txt']),
+  "pages": zod.number().int().optional(),
+  "warnings": zod.array(zod.string())
+})
+
+
+/**
+ * @summary Import readable public job content without bypassing access controls
+ */
+export const importJobLinkBodyUrlMax = 2048;
+
+
+
+export const ImportJobLinkBody = zod.object({
+  "url": zod.string().min(1).max(importJobLinkBodyUrlMax)
+})
+
+export const ImportJobLinkResponse = zod.object({
+  "text": zod.string(),
+  "sourceUrl": zod.string(),
+  "title": zod.string(),
+  "warnings": zod.array(zod.string())
+})
+
+
+/**
  * @summary Check managed AI configuration without exposing credentials
  */
 export const GetAnalysisStatusResponse = zod.object({
@@ -25,11 +60,14 @@ export const analyzeSkillsBodyJobMax = 12000;
 
 export const analyzeSkillsBodyBackgroundMax = 12000;
 
+export const analyzeSkillsBodyCoverLetterMax = 12000;
+
 
 
 export const AnalyzeSkillsBody = zod.object({
   "job": zod.string().min(1).max(analyzeSkillsBodyJobMax),
   "background": zod.string().min(1).max(analyzeSkillsBodyBackgroundMax),
+  "coverLetter": zod.string().max(analyzeSkillsBodyCoverLetterMax).optional(),
   "mode": zod.enum(['live', 'prepared']),
   "consent": zod.boolean()
 })
@@ -52,7 +90,13 @@ export const AnalyzeSkillsResponse = zod.object({
   "nextSteps": zod.array(zod.string()),
   "activity": zod.enum(['spc', 'recommendation_only'])
 })),
-  "notes": zod.array(zod.string())
+  "notes": zod.array(zod.string()),
+  "coverLetterReview": zod.array(zod.object({
+  "kind": zod.enum(['aspiration', 'experience_claim', 'contradiction', 'context']),
+  "coverLetterQuote": zod.string(),
+  "backgroundQuote": zod.string(),
+  "explanation": zod.string()
+})).optional()
 })
 
 

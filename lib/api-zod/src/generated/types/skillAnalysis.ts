@@ -5,6 +5,7 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { CoverLetterNote } from './coverLetterNote';
 import type { SkillAnalysisSource } from './skillAnalysisSource';
 import type { SkillFinding } from './skillFinding';
 
@@ -14,4 +15,5 @@ export interface SkillAnalysis {
   roleSummary: string;
   skills: SkillFinding[];
   notes: string[];
+  coverLetterReview?: CoverLetterNote[];
 }

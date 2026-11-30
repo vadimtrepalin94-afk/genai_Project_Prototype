@@ -11,6 +11,76 @@ tags:
   - name: health
     description: Health operations
 paths:
+  /imports/document:
+    post:
+      operationId: extractDocument
+      summary: Extract a bounded PDF, DOCX or UTF-8 TXT in transient server memory
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/DocumentInput"
+      responses:
+        "200":
+          description: Editable extracted text, not sent to AI
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DocumentExtraction"
+        "400":
+          description: Empty, malformed, encrypted or unreadable document
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisError"
+        "413":
+          description: File or extracted content exceeds limits
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisError"
+        "415":
+          description: Unsupported file format
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisError"
+  /imports/job-link:
+    post:
+      operationId: importJobLink
+      summary: Import readable public job content without bypassing access controls
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JobLinkInput"
+      responses:
+        "200":
+          description: Editable posting text, never a login page or generic navigation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImportedJob"
+        "400":
+          description: Unsafe or invalid URL
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisError"
+        "422":
+          description: Blocked, expired, login-only or unreadable posting; paste or upload instead
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisError"
+        "503":
+          description: Import service is temporarily busy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisError"
   /analysis/status:
     get:
       operationId: getAnalysisStatus
@@ -78,6 +148,45 @@ paths:
                 $ref: "#/components/schemas/HealthStatus"
 components:
   schemas:
+    DocumentInput:
+      type: object
+      required: [file]
+      properties:
+        file: { type: string, format: binary }
+    DocumentExtraction:
+      type: object
+      required: [text, filename, kind, warnings]
+      properties:
+        text: { type: string }
+        filename: { type: string }
+        kind: { type: string, enum: [pdf, docx, txt] }
+        pages: { type: integer }
+        warnings:
+          type: array
+          items: { type: string }
+    JobLinkInput:
+      type: object
+      required: [url]
+      properties:
+        url: { type: string, minLength: 1, maxLength: 2048 }
+    ImportedJob:
+      type: object
+      required: [text, sourceUrl, title, warnings]
+      properties:
+        text: { type: string }
+        sourceUrl: { type: string }
+        title: { type: string }
+        warnings:
+          type: array
+          items: { type: string }
+    CoverLetterNote:
+      type: object
+      required: [kind, coverLetterQuote, backgroundQuote, explanation]
+      properties:
+        kind: { type: string, enum: [aspiration, experience_claim, contradiction, context] }
+        coverLetterQuote: { type: string }
+        backgroundQuote: { type: string }
+        explanation: { type: string }
     AnalysisStatus:
       type: object
       required: [configured, provider, model]
@@ -91,6 +200,7 @@ components:
       properties:
         job: { type: string, minLength: 1, maxLength: 12000 }
         background: { type: string, minLength: 1, maxLength: 12000 }
+        coverLetter: { type: string, maxLength: 12000 }
         mode: { type: string, enum: [live, prepared] }
         consent: { type: boolean }
     AnalysisError:
@@ -104,6 +214,7 @@ components:
           properties:
             job: { type: string }
             background: { type: string }
+            coverLetter: { type: string }
     SkillFinding:
       type: object
       required: [id, name, importance, status, jobQuote, backgroundQuote, rationale, clarification, beginnerObjectives, intermediateObjectives, nextSteps, activity]
@@ -140,6 +251,10 @@ components:
         notes:
           type: array
           items: { type: string }
+        coverLetterReview:
+          type: array
+          items:
+            $ref: "#/components/schemas/CoverLetterNote"
     HealthStatus:
       type: object
       properties:

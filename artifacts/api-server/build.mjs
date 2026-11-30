@@ -99,6 +99,7 @@ async function buildAll() {
       "playwright",
       "puppeteer",
       "puppeteer-core",
+      "pdfjs-dist/*",
       "electron",
     ],
     sourcemap: "linked",
@@ -117,6 +118,12 @@ globalThis.__filename = __bannerUrl.fileURLToPath(import.meta.url);
 globalThis.__dirname = __bannerPath.dirname(globalThis.__filename);
     `,
     },
+  });
+  await esbuild({
+    entryPoints: [path.resolve(artifactDir, "src/lib/imports/document-worker.ts")],
+    outfile: path.resolve(distDir, "document-worker.mjs"),
+    bundle: true, platform: "node", format: "esm", external: ["pdfjs-dist/*"],
+    banner: { js: `import { createRequire } from "node:module"; const require = createRequire(import.meta.url);` },
   });
 }
 

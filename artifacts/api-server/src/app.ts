@@ -1,4 +1,4 @@
-import express, { type Express } from "express";
+import express, { type Express, type ErrorRequestHandler } from "express";
 import cors from "cors";
 import pinoHttp from "pino-http";
 import router from "./routes";
@@ -26,9 +26,20 @@ app.use(
   }),
 );
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: "200kb" }));
 app.use(express.urlencoded({ extended: true }));
 
 app.use("/api", router);
+// Avoid Express's default parser-error logging, which can include submitted text.
+const safeError: ErrorRequestHandler = (error, req, res, _next) => {
+  if (res.headersSent) { res.end(); return; }
+  req.log.warn({ event: "request_rejected", category: error instanceof Error ? error.name : "UnknownFailure" }, "Request could not be processed");
+  const status = error?.status === 413 ? 413 : error instanceof SyntaxError ? 400 : 500;
+  res.status(status).json({
+    code: status === 413 ? "BODY_LIMIT" : "INVALID_REQUEST",
+    error: status === 413 ? "This request is too large. Use shorter text or a file of at most 5 MiB." : "This request could not be processed. Check the input and retry; other entries are kept.",
+  });
+};
+app.use(safeError);
 
 export default app;

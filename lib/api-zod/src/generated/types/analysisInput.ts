@@ -18,6 +18,8 @@ export interface AnalysisInput {
      * @maxLength 12000
      */
   background: string;
+  /** @maxLength 12000 */
+  coverLetter?: string;
   mode: AnalysisInputMode;
   consent: boolean;
 }

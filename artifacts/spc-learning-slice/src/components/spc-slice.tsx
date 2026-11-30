@@ -1,8 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   analyzeSkills, useGetAnalysisStatus,
-  type AnalysisError, type SkillAnalysis, type SkillFinding,
+  type AnalysisError, type AnalysisInput, type SkillAnalysis, type SkillFinding,
 } from "@workspace/api-client-react";
+import { useAnalysisSources } from "@/hooks/use-analysis-sources";
+import { SourceInputs } from "@/components/sources/source-inputs";
+import { SourceSummary } from "@/components/sources/source-summary";
+import { CoverLetterReview } from "@/components/cover-letter-review";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
@@ -21,10 +25,9 @@ import {
 type Phase = "plan" | "setup" | "diagnostic" | Route;
 type QS = Record<"diag" | "introObs" | "introAct" | "chal", QState>;
 type Mode = "live" | "prepared";
-type ReqErr = { message: string; code?: string; status?: number; fields?: { job?: string; background?: string } };
+type ReqErr = { message: string; code?: string; status?: number; fields?: { job?: string; background?: string; coverLetter?: string } };
 const freshQ = (): QS => ({ diag: emptyQ, introObs: emptyQ, introAct: emptyQ, chal: emptyQ });
 const STEPS = ["Target job and background", "Review and correct findings", "Learning plan", "Review practice"];
-const MAX = 12000;
 const routeName = (r: Route) => (r === "intro" ? "Introduction to control-chart signals" : "Challenge: control limits vs. specifications");
 const IMP: Record<SkillFinding["importance"], string> = { required: "Required", preferred: "Preferred", unclear: "Importance unclear" };
 const AI_STATUS: Record<SkillFinding["status"], string> = { potential_gap: "Potential gap", transferable: "Transferable", unknown: "Unknown, not stated" };
@@ -37,16 +40,17 @@ const USER_STATUS: [UserStatus, string, string][] = [
 
 export function SpcSlice() {
   const status = useGetAnalysisStatus();
+  const src = useAnalysisSources();
   const [step, setStep] = useState(1);
-  const [job, setJob] = useState("");
-  const [bg, setBg] = useState("");
   const [mode, setMode] = useState<Mode>("live");
   const [consent, setConsent] = useState(false);
-  const [localErr, setLocalErr] = useState<{ job?: string; background?: string; consent?: string; mode?: string }>({});
+  const [localErr, setLocalErr] = useState<{ job?: string; background?: string; coverLetter?: string; consent?: string; mode?: string }>({});
   const [loading, setLoading] = useState(false);
   const [reqErr, setReqErr] = useState<ReqErr | null>(null);
   const [analysis, setAnalysis] = useState<SkillAnalysis | null>(null);
-  const [analyzedFor, setAnalyzedFor] = useState<{ job: string; bg: string } | null>(null);
+  const [analyzedKey, setAnalyzedKey] = useState<string | null>(null);
+  const [analyzedLabels, setAnalyzedLabels] = useState<{ job: string; bg: string; cover: string | null } | null>(null);
+  const [reconciled, setReconciled] = useState<Record<number, boolean>>({});
   const [staleNotice, setStaleNotice] = useState(false);
   const [corr, setCorr] = useState<Corrections>({});
   const [phase, setPhase] = useState<Phase>("plan");
@@ -59,6 +63,7 @@ export function SpcSlice() {
   const top = useRef<HTMLHeadingElement>(null);
   const abortRef = useRef<AbortController | null>(null);
   const genRef = useRef(0);
+  const sentKeyRef = useRef<string | null>(null);
 
   const plan = useMemo(() => (analysis ? buildLearningPlan(analysis, corr) : null), [analysis, corr]);
   const spcFinding = analysis?.skills.find((f) => f.activity === "spc") ?? null;
@@ -66,6 +71,8 @@ export function SpcSlice() {
   const spcLearn = !!(plan?.ready && spcCorr?.reviewed && spcCorr.status === "needs_learning");
   const spcOptional = !!(plan?.ready && spcCorr?.reviewed && spcCorr.status === "have_experience");
   const spcAllowed = spcLearn || spcOptional;
+  const coverNotes = analysis?.coverLetterReview ?? [];
+  const unreconciled = coverNotes.filter((n, i) => n.kind === "contradiction" && !reconciled[i]).length;
 
   const focusTop = () => setTimeout(() => top.current?.focus(), 0);
   const canReach = (s: number) => s === 1 || (s === 2 && !!analysis) || (s >= 3 && !!plan?.ready);
@@ -89,52 +96,55 @@ export function SpcSlice() {
   useEffect(() => { if (step >= 3 && !plan?.ready) setStep(analysis ? 2 : 1); }, [step, plan?.ready, analysis]);
 
   const resetPractice = () => { setQs(freshQ()); setStarted([]); setPhase("plan"); setExp(null); setRoute(null); };
-  const cancelPending = () => { genRef.current++; abortRef.current?.abort(); abortRef.current = null; setLoading(false); };
-  const clearAnalysis = () => { setAnalysis(null); setAnalyzedFor(null); setCorr({}); resetPractice(); };
+  const cancelPending = () => { genRef.current++; abortRef.current?.abort(); abortRef.current = null; sentKeyRef.current = null; setLoading(false); };
+  const clearAnalysis = () => { setAnalysis(null); setAnalyzedKey(null); setAnalyzedLabels(null); setReconciled({}); setCorr({}); resetPractice(); };
 
-  const edit = (which: "job" | "bg", v: string) => {
-    if (which === "job") setJob(v); else setBg(v);
-    setLocalErr((e) => ({ ...e, [which === "job" ? "job" : "background"]: undefined }));
-    if (reqErr?.fields) setReqErr(null);
-    if (loading) { cancelPending(); setAnnounce("Analysis cancelled because the text changed."); }
-    if (analyzedFor) {
-      const nj = which === "job" ? v : job, nb = which === "bg" ? v : bg;
-      if (nj !== analyzedFor.job || nb !== analyzedFor.bg) { clearAnalysis(); setStaleNotice(true); }
-    }
-  };
+  // Any change to what would be sent (method switch, edit, review untick, cover include)
+  // cancels a pending request and clears results built from the old sources.
+  const lastKey = useRef(src.key);
+  useEffect(() => {
+    if (lastKey.current === src.key) return;
+    lastKey.current = src.key;
+    setLocalErr((e) => ({ ...e, job: undefined, background: undefined, coverLetter: undefined, mode: undefined }));
+    setReqErr((r) => (r?.fields ? null : r));
+    if (sentKeyRef.current !== null && src.key !== sentKeyRef.current) { cancelPending(); setAnnounce("Analysis cancelled because a source changed."); }
+    if (analyzedKey !== null && src.key !== analyzedKey) { clearAnalysis(); setStaleNotice(true); }
+  });
 
-  const hasWork = !!(job || bg || consent || analysis || loading);
+  const hasWork = !!(src.hasWork || consent || analysis || loading);
   const startOver = () => {
     cancelPending();
-    setJob(""); setBg(""); setConsent(false); setMode("live"); setLocalErr({}); setReqErr(null);
+    src.reset();
+    setConsent(false); setMode("live"); setLocalErr({}); setReqErr(null);
     setStaleNotice(false); clearAnalysis(); setStep(1);
     window.history.pushState({ spcStep: 1 }, "");
     setAnnounce("Everything was cleared."); focusTop();
   };
   const requestStartOver = () => (hasWork ? setConfirmOpen(true) : startOver());
 
-  const isSample = job.trim() === SAMPLE_JOB && bg.trim() === SAMPLE_SKILLS;
+  const isSample = src.isSample(SAMPLE_JOB, SAMPLE_SKILLS);
   const configured = !!status.data?.configured;
+  const loadSample = () => { src.loadSample(SAMPLE_JOB, SAMPLE_SKILLS); setLocalErr({}); setReqErr(null); };
 
   const submit = async () => {
-    const e: typeof localErr = {};
-    if (!job.trim()) e.job = "Enter the target job description.";
-    else if (job.length > MAX) e.job = `Shorten the job description to ${MAX.toLocaleString()} characters or fewer.`;
-    if (!bg.trim()) e.background = "Enter a short background summary.";
-    else if (bg.length > MAX) e.background = `Shorten the background to ${MAX.toLocaleString()} characters or fewer.`;
+    const e: typeof localErr = { ...src.validate(mode === "prepared") };
     if (mode === "live" && !consent) e.consent = "Confirm the consent statement to send this text for live AI analysis.";
-    if (mode === "prepared" && !isSample) e.mode = "Prepared mode only supports the exact fictional sample. Load the sample, or switch to live AI analysis.";
+    if (mode === "prepared" && !isSample && !e.job && !e.background) e.mode = "Prepared mode only supports the exact fictional sample as typed text. Load the sample, or switch to live AI analysis.";
     setLocalErr(e); setReqErr(null);
     if (Object.keys(e).length) { setAnnounce("Please fix the highlighted fields."); return; }
     cancelPending();
     const gen = ++genRef.current;
     const ctrl = new AbortController(); abortRef.current = ctrl;
+    const sentKey = src.key, labels = src.labels;
+    sentKeyRef.current = sentKey;
     setLoading(true); setAnnounce(mode === "live" ? "Sending to live AI analysis." : "Loading prepared sample analysis.");
-    const sentJob = job, sentBg = bg;
+    const input: AnalysisInput = { job: src.effJob ?? "", background: src.effBg ?? "", mode, consent: mode === "live" ? consent : false };
+    if (src.effCover !== null) input.coverLetter = src.effCover;
     try {
-      const res = await analyzeSkills({ job: sentJob, background: sentBg, mode, consent: mode === "live" ? consent : false }, { signal: ctrl.signal });
+      const res = await analyzeSkills(input, { signal: ctrl.signal });
       if (gen !== genRef.current) return;
-      setAnalysis(res); setAnalyzedFor({ job: sentJob, bg: sentBg }); setCorr(initialCorrections(res));
+      sentKeyRef.current = null;
+      setAnalysis(res); setAnalyzedKey(sentKey); setAnalyzedLabels(labels); setReconciled({}); setCorr(initialCorrections(res));
       resetPractice(); setStaleNotice(false); setLoading(false);
       setAnnounce(`Analysis ready with ${res.skills.length} findings.`);
       // The current render still has the previous analysis, so canReach(2)
@@ -144,6 +154,7 @@ export function SpcSlice() {
       focusTop();
     } catch (err) {
       if (gen !== genRef.current || ctrl.signal.aborted) return;
+      sentKeyRef.current = null;
       setLoading(false);
       const ae = err as { status?: number; data?: AnalysisError | null; message?: string };
       const d = ae.data && typeof ae.data === "object" ? ae.data : null;
@@ -196,12 +207,13 @@ export function SpcSlice() {
   const reviewedCount = analysis ? analysis.skills.filter((f) => corr[f.id]?.reviewed).length : 0;
   const errFieldJob = localErr.job ?? reqErr?.fields?.job;
   const errFieldBg = localErr.background ?? reqErr?.fields?.background;
+  const errFieldCover = localErr.coverLetter ?? reqErr?.fields?.coverLetter;
   const retryable = reqErr && (reqErr.status === undefined || reqErr.status === 429 || reqErr.status >= 500);
 
   return (
     <>
       <div className="banner" role="note" data-testid="text-disclosure">
-        Prototype. Live AI analysis sends your job and background text via Replit to OpenAI and may be wrong. SPC practice and feedback use prepared rules. Progress resets after reload.
+        Prototype. Live AI analysis sends your reviewed job, background and any included cover-letter text via Replit to OpenAI and may be wrong. SPC practice and feedback use prepared rules. Progress resets after reload.
       </div>
       <header className="topbar">
         <div className="topbar-in">
@@ -224,7 +236,8 @@ export function SpcSlice() {
         {step === 1 && (
           <section className="card" aria-labelledby="h-1">
             <h2 id="h-1" ref={top} tabIndex={-1}>Step 1. Target job and background</h2>
-            <p>Paste a job posting you are considering and a short, honest summary of your background. Any field is fine; the analysis looks for evidence, not keywords.</p>
+            <p>Give one job posting you are considering and one honest account of your background. Any field is fine; the analysis looks for evidence, not keywords.</p>
+            <p className="note" data-testid="text-import-privacy"><strong>About files and links.</strong> Uploaded files go to this app's server, are held in memory only long enough to extract text, are not stored, and are never sent to the AI. Links are fetched by the server as public pages. Only the text you review below is sent via Replit to OpenAI, and only after you consent. Use sample or de-identified documents; remove names, contact details and confidential employer information.</p>
 
             <fieldset className="mode">
               <legend>How should this be analyzed?</legend>
@@ -242,7 +255,7 @@ export function SpcSlice() {
             {mode === "live" && (status.isError || (status.data && !configured)) && (
               <div className="note warn" role="alert" data-testid="text-unconfigured">
                 <strong>{status.isError ? "Live AI configuration could not be checked." : "Live AI is not configured on this server."}</strong> {status.isError ? "You may retry analysis, or choose the prepared sample." : "Analysis requests will fail until it is configured."} The app will not switch modes for you.
-                <div className="row"><button type="button" className="btn alt" onClick={() => { cancelPending(); clearAnalysis(); setReqErr(null); setMode("prepared"); setJob(SAMPLE_JOB); setBg(SAMPLE_SKILLS); setLocalErr({}); }} data-testid="button-use-prepared">Use prepared sample instead</button></div>
+                <div className="row"><button type="button" className="btn alt" onClick={() => { cancelPending(); clearAnalysis(); setMode("prepared"); loadSample(); }} data-testid="button-use-prepared">Use prepared sample instead</button></div>
               </div>
             )}
             {mode === "live" && configured && (
@@ -251,39 +264,31 @@ export function SpcSlice() {
 
             <div className="row" style={{ marginTop: ".4rem" }}>
               <button type="button" className="btn alt" data-testid="button-load-sample"
-                onClick={() => { edit("job", SAMPLE_JOB); setBg(SAMPLE_SKILLS); setLocalErr({}); setReqErr(null); if (analyzedFor && (analyzedFor.job !== SAMPLE_JOB || analyzedFor.bg !== SAMPLE_SKILLS)) clearAnalysis(); }}>
+                onClick={loadSample}>
                 Load fictional sample
               </button>
               <span className="tag">Fictional posting and learner</span>
+              <span className="sub">Switches both sources to typed text. Your files, link and cover letter are kept, and the cover letter is excluded.</span>
             </div>
 
-            {staleNotice && <p className="note" role="status" data-testid="text-stale">Your text changed, so the previous findings and plan were cleared. Analyze again to continue.</p>}
+            {staleNotice && <p className="note" role="status" data-testid="text-stale">Your sources changed, so the previous findings and plan were cleared. Analyze again to continue.</p>}
 
             <form noValidate onSubmit={(e) => { e.preventDefault(); void submit(); }}>
-              <label htmlFor="job">Target job description</label>
-              <textarea id="job" value={job} maxLength={MAX + 500} onChange={(e) => edit("job", e.target.value)}
-                aria-invalid={!!errFieldJob} aria-describedby={`job-count${errFieldJob ? " job-err" : ""}`} data-testid="input-job" />
-              <p className={`count${job.length > MAX ? " over" : ""}`} id="job-count">{job.length.toLocaleString()} / {MAX.toLocaleString()}</p>
-              {errFieldJob && <p className="err" id="job-err" data-testid="error-job">{errFieldJob}</p>}
-
-              <label htmlFor="skills">Your background</label>
-              <textarea id="skills" value={bg} maxLength={MAX + 500} onChange={(e) => edit("bg", e.target.value)}
-                aria-invalid={!!errFieldBg} aria-describedby={`bg-count${errFieldBg ? " skills-err" : ""}`} data-testid="input-skills" />
-              <p className={`count${bg.length > MAX ? " over" : ""}`} id="bg-count">{bg.length.toLocaleString()} / {MAX.toLocaleString()}</p>
-              {errFieldBg && <p className="err" id="skills-err" data-testid="error-skills">{errFieldBg}</p>}
+              <SourceInputs src={src} prepared={mode === "prepared"} errJob={errFieldJob} errBg={errFieldBg} errCover={errFieldCover} />
+              <SourceSummary active={src.active} excluded={src.excluded} />
 
               {mode === "live" ? (
                 <div className="privacy" data-testid="text-privacy">
-                  <p><strong>Before you send.</strong> Live analysis sends both text fields via Replit to OpenAI. Use sample or de-identified text. Do not include confidential employer details, names, contact details or other personal information.</p>
+                  <p><strong>Before you send.</strong> Live analysis sends only the reviewed text listed above (job, background and any included cover letter) via Replit to OpenAI. File bytes and links are not sent to the AI. Use sample or de-identified text. Do not include confidential employer details, names, contact details or other personal information.</p>
                   <label className="check">
                     <input type="checkbox" checked={consent} onChange={(e) => { setConsent(e.target.checked); setLocalErr((x) => ({ ...x, consent: undefined })); }}
                       aria-invalid={!!localErr.consent} aria-describedby={localErr.consent ? "consent-err" : undefined} data-testid="checkbox-consent" />
-                    <span>I understand this text is sent via Replit to OpenAI for AI analysis, and it contains no confidential or personal information.</span>
+                    <span>I understand the reviewed text is sent via Replit to OpenAI for AI analysis, and it contains no confidential or personal information.</span>
                   </label>
                   {localErr.consent && <p className="err" id="consent-err" data-testid="error-consent">{localErr.consent}</p>}
                 </div>
               ) : (
-                <p className="note" data-testid="text-prepared-mode">Prepared mode: no provider call. If the text is not the exact fictional sample, it will not be analyzed, and live AI will not be used as a fallback.</p>
+                <p className="note" data-testid="text-prepared-mode">Prepared mode: no provider call, and no cover letter. If the text is not the exact fictional sample, it will not be analyzed, and live AI will not be used as a fallback.</p>
               )}
               {localErr.mode && <p className="err" data-testid="error-mode">{localErr.mode}</p>}
 
@@ -302,8 +307,9 @@ export function SpcSlice() {
                     <button className="btn alt" type="button" onClick={() => { cancelPending(); setAnnounce("Analysis cancelled."); }} data-testid="button-cancel-analysis">Cancel</button>
                   </>
                 ) : (
-                  <button className="btn" type="submit" data-testid="button-submit-target">{mode === "live" ? "Analyze with AI" : "Load prepared analysis"}</button>
+                  <button className="btn" type="submit" disabled={src.importing} data-testid="button-submit-target">{mode === "live" ? "Analyze with AI" : "Load prepared analysis"}</button>
                 )}
+                {src.importing && !loading && <span className="sub" data-testid="text-wait-import">Waiting for an import to finish.</span>}
                 {analysis && !loading && <button type="button" className="btn alt" onClick={() => go(2)} data-testid="button-forward-2">Return to findings</button>}
               </div>
               {loading && (
@@ -319,10 +325,17 @@ export function SpcSlice() {
             <p className={`source ${analysis.source}`} data-testid="text-source">
               {analysis.source === "live" ? <>Live AI interpretation ({analysis.model}). It may be wrong; you decide every status below.</> : <>Prepared sample analysis. No AI provider was called.</>}
             </p>
+            {analyzedLabels && (
+              <p className="sub" data-testid="text-analyzed-sources">Analyzed: job from {analyzedLabels.job.replace(/, reviewed$/, "")}; background from {analyzedLabels.bg.replace(/, reviewed$/, "")}{analyzedLabels.cover ? `; cover letter ${analyzedLabels.cover.replace(/, reviewed$/, "")} (supplemental)` : ""}.</p>
+            )}
             <h3>Role summary</h3>
             <p data-testid="text-role-summary">{analysis.roleSummary}</p>
             {analysis.notes.length > 0 && <ul className="sub" data-testid="list-notes">{analysis.notes.map((n, i) => <li key={i}>{n}</li>)}</ul>}
             <p className="note">Missing information is not a deficit. "Not stated" means the background did not mention it. Anything you add below stays in this browser tab and is <strong>not sent</strong> after the initial analysis.</p>
+            {(coverNotes.length > 0 || analyzedLabels?.cover) && (
+              <CoverLetterReview notes={coverNotes} sent={!!analyzedLabels?.cover} reconciled={reconciled} onReconcile={(i, v) => setReconciled((r) => ({ ...r, [i]: v }))} />
+            )}
+            {unreconciled > 0 && <p className="note warn" role="status" data-testid="text-reconcile-needed">{unreconciled} cover-letter contradiction{unreconciled > 1 ? "s" : ""} to reconcile before you confirm findings.</p>}
             <p className="progress-line" data-testid="text-reviewed-count">{reviewedCount} of {analysis.skills.length} findings confirmed</p>
 
             {analysis.skills.length === 0 && <p className="note" data-testid="text-no-findings">No skill findings were returned. Edit your sources and analyze again.</p>}
@@ -376,7 +389,7 @@ export function SpcSlice() {
                       <><span className="ok" data-testid={`text-confirmed-${f.id}`}>Confirmed: {USER_STATUS.find((s) => s[0] === c.status)?.[1]}</span>
                         <button type="button" className="btn alt sm" onClick={() => setC(f.id, { reviewed: false })} data-testid={`button-edit-${f.id}`}>Change</button></>
                     ) : (
-                      <button type="button" className="btn sm" onClick={() => setC(f.id, { reviewed: true })} data-testid={`button-confirm-${f.id}`}>Confirm this finding</button>
+                      <button type="button" className="btn sm" disabled={unreconciled > 0} onClick={() => setC(f.id, { reviewed: true })} data-testid={`button-confirm-${f.id}`}>Confirm this finding</button>
                     )}
                   </div>
                 </article>
@@ -571,7 +584,7 @@ export function SpcSlice() {
 
         <details data-testid="section-about">
           <summary>About and limits</summary>
-          <p>Live mode sends your job and background text via Replit to OpenAI. The model can misread text, so every finding is shown with quotes and must be confirmed by you. Prepared mode only handles one fictional sample and makes no provider call. The learning plan is built locally by fixed rules; the SPC exercise and its feedback are prepared, not AI-generated. This app keeps progress only in tab memory and clears it after reload. External processing is subject to the services' data policies; do not submit confidential or personal information.</p>
+          <p>Live mode sends your reviewed job, background and any included cover-letter text via Replit to OpenAI. Uploaded files and links are processed by this app's server only to extract text, kept in memory transiently, not stored, and not sent to the AI. The model can misread text, so every finding is shown with quotes and must be confirmed by you. Prepared mode only handles one fictional sample and makes no provider call. The learning plan is built locally by fixed rules; the SPC exercise and its feedback are prepared, not AI-generated. This app keeps progress only in tab memory and clears it after reload. External processing is subject to the services' data policies; do not submit confidential or personal information.</p>
           <p>This is the First Working Slice of the Current State of Generative AI semester project.</p>
           <ul>
             <li><a href="https://itl.nist.gov/div898/handbook/pmc/section1/pmc14.htm" target="_blank" rel="noreferrer">NIST Handbook: How are control charts used? (pmc14)</a></li>
@@ -584,7 +597,7 @@ export function SpcSlice() {
         <AlertDialogContent className="dlg" data-testid="dialog-start-over">
           <AlertDialogHeader>
             <AlertDialogTitle>Clear everything and start over?</AlertDialogTitle>
-            <AlertDialogDescription>This clears both text fields, the analysis, your corrections, the plan and any practice answers.{loading ? " The pending analysis will be cancelled." : ""} It cannot be undone.</AlertDialogDescription>
+            <AlertDialogDescription>This clears every source, including inactive drafts, uploaded files, extracted text, the job link and the cover letter, plus the analysis, your corrections, the plan and any practice answers.{loading ? " The pending analysis will be cancelled." : ""}{src.importing ? " Imports in progress will be cancelled." : ""} It cannot be undone.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel className="btn alt" data-testid="button-keep-working">Keep working</AlertDialogCancel>

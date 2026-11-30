@@ -9,4 +9,5 @@
 export type AnalysisErrorFields = {
   job?: string;
   background?: string;
+  coverLetter?: string;
 };

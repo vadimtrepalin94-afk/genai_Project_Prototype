@@ -1,0 +1,218 @@
+{
+  "method": "Real browser submission, real reviewed extraction and managed AI; no mock",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": 200,
+      "sent": {
+        "job": "Synthetic role: Optical Process Engineer. Responsibilities include developing Python instrument-control routines, measuring optical film properties, using statistical process control to monitor repeatability, and communicating investigation findings. Requirements include experimental design and data analysis. Spectroscopic ellipsometry familiarity is preferred. Reviewed job note: communicate clearly with laboratory colleagues.",
+        "background": "Synthetic learner: final-year materials chemistry PhD with hands-on spectroscopy, experimental design, optical alignment and Python data analysis experience. I use Python for plotting and fitting, but have not controlled instruments with Python. I have no formal statistical process control training. I have not described ellipsometry experience. Reviewed background note: I document measurement conditions.",
+        "mode": "live",
+        "consent": true,
+        "coverLetter": "Synthetic supplemental cover letter. I aspire to learn Python instrument control. I have formal statistical process control training and have used control charts. I am interested in applying spectroscopy and data analysis to industry. This letter is fictional evaluation material."
+      },
+      "actual": {
+        "source": "live",
+        "model": "gpt-5.4-mini",
+        "roleSummary": "This role centers on optical process engineering: controlling instruments with Python, measuring optical film properties, using statistical process control to track repeatability, and communicating investigation results. Experimental design and data analysis are required, while spectroscopic ellipsometry is a preferred familiarity.",
+        "skills": [
+          {
+            "id": "skill-1",
+            "name": "Python instrument-control routines",
+            "importance": "required",
+            "status": "potential_gap",
+            "jobQuote": "developing Python instrument-control routines",
+            "backgroundQuote": "I use Python for plotting and fitting, but have not controlled instruments with Python.",
+            "rationale": "The job explicitly requires instrument control with Python. The background states no such hands-on instrument-control experience, so this is a likely learning need rather than a proven skill.",
+            "clarification": "Have you ever written Python code to send commands to laboratory hardware, even in a limited or supervised setting?",
+            "beginnerObjectives": [
+              "Learn the basic structure of a Python hardware-control script.",
+              "Practice sending simple commands to a dummy or training device and reading responses."
+            ],
+            "intermediateObjectives": [
+              "Build a small script that sequences a few instrument actions safely.",
+              "Add error handling and logging for failed connections or unexpected responses."
+            ],
+            "nextSteps": [
+              "Review common Python libraries used for instrument communication.",
+              "Read examples of safe start/stop and connection-check patterns before working on real hardware.",
+              "Practice on a simulator, demo instrument, or mock interface first."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-2",
+            "name": "Optical film property measurement",
+            "importance": "required",
+            "status": "unknown",
+            "jobQuote": "measuring optical film properties",
+            "backgroundQuote": "",
+            "rationale": "The role requires measuring optical film properties, but the background does not state whether you have performed this specific type of measurement. Your spectroscopy and alignment experience may be related, but it does not confirm film-property work.",
+            "clarification": "Have you measured thin films or extracted film properties such as thickness, refractive index, or absorption?",
+            "beginnerObjectives": [
+              "Learn the common optical quantities reported for thin films.",
+              "Review how measurement conditions affect film-property results."
+            ],
+            "intermediateObjectives": [
+              "Practice interpreting film-property data from a small set of example measurements.",
+              "Compare repeated measurements to check consistency across samples."
+            ],
+            "nextSteps": [
+              "Read a primer on thin-film optical characterization.",
+              "Map your existing spectroscopy experience to specific film-property outputs.",
+              "List any film-related measurements you have done, even if they were part of another project."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-3",
+            "name": "Statistical process control",
+            "importance": "required",
+            "status": "potential_gap",
+            "jobQuote": "using statistical process control to monitor repeatability",
+            "backgroundQuote": "I have no formal statistical process control training.",
+            "rationale": "The job explicitly requires statistical process control, and the background says there is no formal SPC training. That indicates a learning need, though it does not rule out informal or practical experience unless you say so.",
+            "clarification": "Have you used control charts or repeatability checks in practice, even without formal SPC training?",
+            "beginnerObjectives": [
+              "Understand the purpose of control charts for monitoring repeatability.",
+              "Learn how to distinguish common-cause variation from unusual shifts."
+            ],
+            "intermediateObjectives": [
+              "Create a simple control chart from repeated measurements.",
+              "Use SPC to decide whether variation looks stable or needs investigation."
+            ],
+            "nextSteps": [
+              "Review a basic guide to control charts and process variation.",
+              "Work through a small example dataset and plot a simple control chart.",
+              "Practice explaining what repeatability means in your own measurement context."
+            ],
+            "activity": "spc"
+          },
+          {
+            "id": "skill-4",
+            "name": "Experimental design",
+            "importance": "required",
+            "status": "transferable",
+            "jobQuote": "Requirements include experimental design and data analysis.",
+            "backgroundQuote": "final-year materials chemistry PhD with hands-on spectroscopy, experimental design, optical alignment and Python data analysis experience.",
+            "rationale": "The background explicitly states experimental design experience, and this matches a required part of the job. The exact workplace level is still something to judge cautiously, but the skill is clearly relevant.",
+            "clarification": "What kinds of experiments have you designed, and how independently did you plan them?",
+            "beginnerObjectives": [
+              "Translate a scientific question into a testable experiment plan.",
+              "Identify variables, controls, and replicate measurements for a simple optical study."
+            ],
+            "intermediateObjectives": [
+              "Design a small experiment that can distinguish between competing explanations.",
+              "Plan measurements to balance precision, time, and sample use."
+            ],
+            "nextSteps": [
+              "Summarize one project where you chose conditions and controls yourself.",
+              "Review how to define hypotheses, variables, and replicates for optical measurements.",
+              "Prepare an example of how you handled experimental trade-offs."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-5",
+            "name": "Data analysis",
+            "importance": "required",
+            "status": "transferable",
+            "jobQuote": "Requirements include experimental design and data analysis.",
+            "backgroundQuote": "hands-on spectroscopy, experimental design, optical alignment and Python data analysis experience.",
+            "rationale": "The background explicitly mentions Python data analysis experience, which is directly relevant to the role’s analysis requirement. This supports transferability, while still leaving workplace-specific expectations open.",
+            "clarification": "Which data-analysis tasks have you done yourself: cleaning, fitting, uncertainty estimates, or trend interpretation?",
+            "beginnerObjectives": [
+              "Review a reproducible workflow for organizing and plotting measurement data.",
+              "Practice checking residuals and basic uncertainty in a small dataset."
+            ],
+            "intermediateObjectives": [
+              "Fit a simple model to optical data and evaluate whether the fit is reasonable.",
+              "Compare multiple datasets and summarize the main trends clearly."
+            ],
+            "nextSteps": [
+              "Prepare one concise example of your Python analysis workflow.",
+              "Revisit basic plotting, fitting, and residual-checking habits.",
+              "Write a short interpretation of a dataset as if explaining it to a lab colleague."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-6",
+            "name": "Communicating investigation findings to colleagues",
+            "importance": "required",
+            "status": "unknown",
+            "jobQuote": "communicating investigation findings",
+            "backgroundQuote": "Reviewed background note: I document measurement conditions.",
+            "rationale": "The job requires communication of findings, but the background only confirms documentation of measurement conditions. That is related, but it does not fully establish how you present conclusions or investigations to colleagues.",
+            "clarification": "Have you presented findings verbally or in writing to lab colleagues, supervisors, or collaborators?",
+            "beginnerObjectives": [
+              "Practice summarizing a result, method, and conclusion in a few sentences.",
+              "Learn to tailor technical language to a laboratory audience."
+            ],
+            "intermediateObjectives": [
+              "Draft a short investigation summary that highlights cause, evidence, and next action.",
+              "Present a measurement outcome and answer follow-up questions clearly."
+            ],
+            "nextSteps": [
+              "Turn one past project into a short oral update or written summary.",
+              "Ask a colleague to review whether your explanation is clear to non-specialists.",
+              "Note the key evidence you used when drawing a conclusion from data."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "skill-7",
+            "name": "Spectroscopic ellipsometry familiarity",
+            "importance": "preferred",
+            "status": "unknown",
+            "jobQuote": "Spectroscopic ellipsometry familiarity is preferred.",
+            "backgroundQuote": "I have not described ellipsometry experience.",
+            "rationale": "Ellipsometry is marked preferred rather than required, and the background does not state any experience with it. This is a possible development area, but not a confirmed gap.",
+            "clarification": "Have you seen or used spectroscopic ellipsometry, even briefly, in coursework or research?",
+            "beginnerObjectives": [
+              "Learn what spectroscopic ellipsometry measures and why it is used.",
+              "Recognize the main outputs such as thickness and optical constants."
+            ],
+            "intermediateObjectives": [
+              "Interpret a simple ellipsometry result at a high level.",
+              "Compare ellipsometry to other optical characterization methods you know."
+            ],
+            "nextSteps": [
+              "Read a short overview of ellipsometry principles and outputs.",
+              "Watch an example workflow to understand what the instrument measures.",
+              "List any related optical methods you have used that could support learning ellipsometry."
+            ],
+            "activity": "recommendation_only"
+          }
+        ],
+        "notes": [
+          "AI suggestions can be incomplete or wrong. Review every status before making a plan.",
+          "Missing information is not missing competence. Unknown items remain clarification tasks unless you choose otherwise.",
+          "Learning objectives and next steps are AI suggestions; only the separately labeled SPC exercises are implemented interactive activities.",
+          "Unverifiable job citations are excluded; unverifiable background citations become unknown rather than gaps. Review for missed requirements.",
+          "Cover letter is supplemental self-reported context. Aspirations are not skill evidence; review conflicts and correct findings before generating a plan."
+        ],
+        "coverLetterReview": [
+          {
+            "kind": "aspiration",
+            "coverLetterQuote": "I aspire to learn Python instrument control.",
+            "backgroundQuote": "",
+            "explanation": "This is an aspiration, not evidence of current capability. It shows interest in learning the required skill but does not establish experience."
+          },
+          {
+            "kind": "experience_claim",
+            "coverLetterQuote": "I have formal statistical process control training and have used control charts.",
+            "backgroundQuote": "I have no formal statistical process control training.",
+            "explanation": "This directly conflicts with the background. Please reconcile whether you do or do not have formal SPC training and control-chart experience; the skill status should remain uncertain until clarified."
+          },
+          {
+            "kind": "context",
+            "coverLetterQuote": "I am interested in applying spectroscopy and data analysis to industry.",
+            "backgroundQuote": "final-year materials chemistry PhD with hands-on spectroscopy, experimental design, optical alignment and Python data analysis experience.",
+            "explanation": "This provides career context and aligns generally with the background, but it does not add a new skill beyond the background evidence."
+          }
+        ]
+      }
+    }
+  ]
+}

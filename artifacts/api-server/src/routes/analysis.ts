@@ -26,17 +26,21 @@ router.post("/analysis", async (req, res): Promise<void> => {
       fields: {
         job: typeof req.body?.job !== "string" || !req.body.job.trim() ? "Enter a job description." : undefined,
         background: typeof req.body?.background !== "string" || !req.body.background.trim() ? "Enter a background summary." : undefined,
+        coverLetter: typeof req.body?.coverLetter === "string" && req.body.coverLetter.length > 12000 ? "Shorten the optional cover letter to 12,000 characters." : undefined,
       },
     });
     return;
   }
-  const { job, background, mode, consent } = parsed.data;
+  const { job, background, mode, consent, coverLetter } = parsed.data;
   const fields = { job: inputProblem(job, "job description"), background: inputProblem(background, "background summary") };
   if (fields.job || fields.background) {
     res.status(400).json({ code: "INVALID_INPUT", error: "Please review the highlighted inputs.", fields });
     return;
   }
   if (mode === "prepared") {
+    if (coverLetter?.trim()) {
+      res.status(400).json({ code: "PREPARED_COVER", error: "Prepared sample mode cannot interpret a cover letter. Exclude it explicitly or select live AI; your draft is kept." }); return;
+    }
     if (job.trim() !== PREPARED_JOB || background.trim() !== PREPARED_BACKGROUND) {
       res.status(400).json({ code: "PREPARED_ONLY", error: "Prepared mode supports only the supplied fictional sample. Restore it, or explicitly select Live AI for other text." });
     } else res.json(preparedAnalysis());
@@ -61,7 +65,7 @@ router.post("/analysis", async (req, res): Promise<void> => {
   }
   active++; liveCalls++;
   try {
-    res.json(await analyzeLive(job, background));
+    res.json(await analyzeLive(job, background, coverLetter));
   } catch (error) {
     if (error instanceof UnsuitableInput) {
       res.status(400).json({ code: "UNSUITABLE_INPUT", error: error.message });

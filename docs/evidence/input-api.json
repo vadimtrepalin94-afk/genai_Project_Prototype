@@ -1,0 +1,313 @@
+{
+  "method": "Actual development HTTP API requests; no browser interactions in this file",
+  "executedAt": "2026-11-30T03:30:23.652Z",
+  "cases": [
+    {
+      "test": "synthetic-background.pdf",
+      "expected": {
+        "status": 200,
+        "originalTextMatchOnSuccess": true
+      },
+      "actual": {
+        "status": 200,
+        "text": "Synthetic learner: final-year materials chemistry PhD with hands-on spectroscopy,\nexperimental design, optical alignment and Python data analysis experience. I use\nPython for plotting and fitting, but have not controlled instruments with Python. I\nhave no formal statistical process control training. I have not described\nellipsometry experience.",
+        "filename": "synthetic-background.pdf",
+        "kind": "pdf",
+        "pages": 1,
+        "warnings": [
+          "Check the extracted text before analysis: document layout, headers and formatting may not be preserved."
+        ]
+      },
+      "result": "Pass"
+    },
+    {
+      "test": "synthetic-background.docx",
+      "expected": {
+        "status": 200,
+        "originalTextMatchOnSuccess": true
+      },
+      "actual": {
+        "status": 200,
+        "text": "Synthetic learner: final-year materials chemistry PhD with hands-on spectroscopy, experimental design, optical alignment and Python data analysis experience. I use Python for plotting and fitting, but have not controlled instruments with Python. I have no formal statistical process control training. I have not described ellipsometry experience.",
+        "filename": "synthetic-background.docx",
+        "kind": "docx",
+        "warnings": [
+          "Check the extracted text before analysis: document layout, headers and formatting may not be preserved."
+        ]
+      },
+      "result": "Pass"
+    },
+    {
+      "test": "synthetic-background.txt",
+      "expected": {
+        "status": 200,
+        "originalTextMatchOnSuccess": true
+      },
+      "actual": {
+        "status": 200,
+        "text": "Synthetic learner: final-year materials chemistry PhD with hands-on spectroscopy, experimental design, optical alignment and Python data analysis experience. I use Python for plotting and fitting, but have not controlled instruments with Python. I have no formal statistical process control training. I have not described ellipsometry experience.",
+        "filename": "synthetic-background.txt",
+        "kind": "txt",
+        "warnings": [
+          "Check the extracted text before analysis: document layout, headers and formatting may not be preserved."
+        ]
+      },
+      "result": "Pass"
+    },
+    {
+      "test": "synthetic-job.txt",
+      "expected": {
+        "status": 200,
+        "originalTextMatchOnSuccess": true
+      },
+      "actual": {
+        "status": 200,
+        "text": "Synthetic role: Optical Process Engineer. Responsibilities include developing Python instrument-control routines, measuring optical film properties, using statistical process control to monitor repeatability, and communicating investigation findings. Requirements include experimental design and data analysis. Spectroscopic ellipsometry familiarity is preferred.",
+        "filename": "synthetic-job.txt",
+        "kind": "txt",
+        "warnings": [
+          "Check the extracted text before analysis: document layout, headers and formatting may not be preserved."
+        ]
+      },
+      "result": "Pass"
+    },
+    {
+      "test": "synthetic-cover.txt",
+      "expected": {
+        "status": 200,
+        "originalTextMatchOnSuccess": true
+      },
+      "actual": {
+        "status": 200,
+        "text": "Synthetic supplemental cover letter. I aspire to learn Python instrument control. I have formal statistical process control training and have used control charts. I am interested in applying spectroscopy and data analysis to industry. This letter is fictional evaluation material.",
+        "filename": "synthetic-cover.txt",
+        "kind": "txt",
+        "warnings": [
+          "Check the extracted text before analysis: document layout, headers and formatting may not be preserved."
+        ]
+      },
+      "result": "Pass"
+    },
+    {
+      "test": "empty.txt",
+      "expected": {
+        "status": 400,
+        "code": "EMPTY_FILE",
+        "originalTextMatchOnSuccess": true
+      },
+      "actual": {
+        "status": 400,
+        "code": "EMPTY_FILE",
+        "error": "The file is empty. Choose a non-empty PDF, DOCX or TXT, or type your text."
+      },
+      "result": "Pass"
+    },
+    {
+      "test": "oversized.txt",
+      "expected": {
+        "status": 413,
+        "code": "FILE_LIMIT",
+        "originalTextMatchOnSuccess": true
+      },
+      "actual": {
+        "status": 413,
+        "code": "FILE_LIMIT",
+        "error": "Files must be 5 MiB or smaller. Choose a smaller file or paste relevant text."
+      },
+      "result": "Pass"
+    },
+    {
+      "test": "malformed.pdf",
+      "expected": {
+        "status": 400,
+        "code": "MALFORMED_PDF",
+        "originalTextMatchOnSuccess": true
+      },
+      "actual": {
+        "status": 400,
+        "code": "MALFORMED_PDF",
+        "error": "The PDF could not be read safely. Save a fresh, unencrypted PDF or paste its text."
+      },
+      "result": "Pass"
+    },
+    {
+      "test": "malformed.docx",
+      "expected": {
+        "status": 400,
+        "code": "MALFORMED_DOCX",
+        "originalTextMatchOnSuccess": true
+      },
+      "actual": {
+        "status": 400,
+        "code": "MALFORMED_DOCX",
+        "error": "This is not a readable DOCX archive. Save a fresh DOCX or paste its text."
+      },
+      "result": "Pass"
+    },
+    {
+      "test": "unsupported.doc",
+      "expected": {
+        "status": 415,
+        "code": "UNSUPPORTED_FILE",
+        "originalTextMatchOnSuccess": true
+      },
+      "actual": {
+        "status": 415,
+        "code": "UNSUPPORTED_FILE",
+        "error": "Only .pdf, .docx and .txt files are supported. Convert your document or paste its text."
+      },
+      "result": "Pass"
+    },
+    {
+      "test": "binary.txt",
+      "expected": {
+        "status": 400,
+        "code": "INVALID_TEXT",
+        "originalTextMatchOnSuccess": true
+      },
+      "actual": {
+        "status": 400,
+        "code": "INVALID_TEXT",
+        "error": "TXT must contain readable UTF-8 or BOM-marked UTF-16 text, not binary data. Save as UTF-8 TXT or paste the text."
+      },
+      "result": "Pass"
+    },
+    {
+      "test": "synthetic-image-only.pdf",
+      "expected": {
+        "status": 400,
+        "code": "NO_PDF_TEXT",
+        "originalTextMatchOnSuccess": true
+      },
+      "actual": {
+        "status": 400,
+        "code": "NO_PDF_TEXT",
+        "error": "This PDF has no usable text layer (it may be scanned or image-only). OCR is not implemented. Paste text, or upload a text-based PDF, DOCX or TXT."
+      },
+      "result": "Pass"
+    },
+    {
+      "test": "empty-text.pdf",
+      "expected": {
+        "status": 400,
+        "code": "NO_PDF_TEXT",
+        "originalTextMatchOnSuccess": true
+      },
+      "actual": {
+        "status": 400,
+        "code": "NO_PDF_TEXT",
+        "error": "This PDF has no usable text layer (it may be scanned or image-only). OCR is not implemented. Paste text, or upload a text-based PDF, DOCX or TXT."
+      },
+      "result": "Pass"
+    },
+    {
+      "test": "synthetic-encrypted.pdf",
+      "expected": {
+        "status": 400,
+        "code": "ENCRYPTED",
+        "originalTextMatchOnSuccess": true
+      },
+      "actual": {
+        "status": 400,
+        "code": "ENCRYPTED",
+        "error": "This PDF is password-protected. Upload an unencrypted copy you may use, or paste the text."
+      },
+      "result": "Pass"
+    },
+    {
+      "test": "synthetic-21-pages.pdf",
+      "expected": {
+        "status": 413,
+        "code": "PAGE_LIMIT",
+        "originalTextMatchOnSuccess": true
+      },
+      "actual": {
+        "status": 413,
+        "code": "PAGE_LIMIT",
+        "error": "PDFs may have at most 20 pages. Upload fewer pages or paste relevant sections."
+      },
+      "result": "Pass"
+    },
+    {
+      "test": "Unsafe URL rejection",
+      "input": "http://127.0.0.1/",
+      "expected": "400 UNSAFE_URL without private-network connection",
+      "actual": {
+        "status": 400,
+        "code": "UNSAFE_URL",
+        "error": "This link resolves to a private, local or reserved network address and cannot be imported. Paste the job text or upload a PDF, DOCX or TXT instead; your other inputs are kept."
+      },
+      "result": "Pass"
+    },
+    {
+      "test": "Unsafe URL rejection",
+      "input": "http://169.254.169.254/",
+      "expected": "400 UNSAFE_URL without private-network connection",
+      "actual": {
+        "status": 400,
+        "code": "UNSAFE_URL",
+        "error": "This link resolves to a private, local or reserved network address and cannot be imported. Paste the job text or upload a PDF, DOCX or TXT instead; your other inputs are kept."
+      },
+      "result": "Pass"
+    },
+    {
+      "test": "Unsafe URL rejection",
+      "input": "http://[::1]/",
+      "expected": "400 UNSAFE_URL without private-network connection",
+      "actual": {
+        "status": 400,
+        "code": "UNSAFE_URL",
+        "error": "This link resolves to a private, local or reserved network address and cannot be imported. Paste the job text or upload a PDF, DOCX or TXT instead; your other inputs are kept."
+      },
+      "result": "Pass"
+    },
+    {
+      "test": "Unsafe URL rejection",
+      "input": "file:///etc/passwd",
+      "expected": "400 UNSAFE_URL without private-network connection",
+      "actual": {
+        "status": 400,
+        "code": "UNSAFE_URL",
+        "error": "Only public HTTP/HTTPS links on standard ports, without embedded credentials, are supported. Paste the job text or upload a PDF, DOCX or TXT instead; your other inputs are kept."
+      },
+      "result": "Pass"
+    },
+    {
+      "test": "Cover cannot replace primary background",
+      "input": {
+        "job": "Synthetic role: Optical Process Engineer. Responsibilities include developing Python instrument-control routines, measuring optical film properties, using statistical process control to monitor repeatability, and communicating investigation findings. Requirements include experimental design and data analysis. Spectroscopic ellipsometry familiarity is preferred.",
+        "background": "",
+        "coverLetter": "Synthetic supplemental cover letter. I aspire to learn Python instrument control. I have formal statistical process control training and have used control charts. I am interested in applying spectroscopy and data analysis to industry. This letter is fictional evaluation material.",
+        "mode": "live",
+        "consent": true
+      },
+      "expected": "400 INVALID_INPUT",
+      "actual": {
+        "status": 400,
+        "code": "INVALID_INPUT",
+        "error": "Provide both fields, choose a mode, and keep each input under 12,000 characters.",
+        "fields": {
+          "background": "Enter a background summary."
+        }
+      },
+      "result": "Pass"
+    },
+    {
+      "test": "No silent cover interpretation in prepared mode",
+      "input": {
+        "job": "Synthetic role: Optical Process Engineer. Responsibilities include developing Python instrument-control routines, measuring optical film properties, using statistical process control to monitor repeatability, and communicating investigation findings. Requirements include experimental design and data analysis. Spectroscopic ellipsometry familiarity is preferred.",
+        "background": "Synthetic learner: final-year materials chemistry PhD with hands-on spectroscopy, experimental design, optical alignment and Python data analysis experience. I use Python for plotting and fitting, but have not controlled instruments with Python. I have no formal statistical process control training. I have not described ellipsometry experience.",
+        "coverLetter": "Synthetic supplemental cover letter. I aspire to learn Python instrument control. I have formal statistical process control training and have used control charts. I am interested in applying spectroscopy and data analysis to industry. This letter is fictional evaluation material.",
+        "mode": "prepared",
+        "consent": false
+      },
+      "expected": "400 PREPARED_COVER",
+      "actual": {
+        "status": 400,
+        "code": "PREPARED_COVER",
+        "error": "Prepared sample mode cannot interpret a cover letter. Exclude it explicitly or select live AI; your draft is kept."
+      },
+      "result": "Pass"
+    }
+  ]
+}

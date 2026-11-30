@@ -5,6 +5,59 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+export interface DocumentInput {
+  file: Blob;
+}
+
+export type DocumentExtractionKind = typeof DocumentExtractionKind[keyof typeof DocumentExtractionKind];
+
+
+export const DocumentExtractionKind = {
+  pdf: 'pdf',
+  docx: 'docx',
+  txt: 'txt',
+} as const;
+
+export interface DocumentExtraction {
+  text: string;
+  filename: string;
+  kind: DocumentExtractionKind;
+  pages?: number;
+  warnings: string[];
+}
+
+export interface JobLinkInput {
+  /**
+     * @minLength 1
+     * @maxLength 2048
+     */
+  url: string;
+}
+
+export interface ImportedJob {
+  text: string;
+  sourceUrl: string;
+  title: string;
+  warnings: string[];
+}
+
+export type CoverLetterNoteKind = typeof CoverLetterNoteKind[keyof typeof CoverLetterNoteKind];
+
+
+export const CoverLetterNoteKind = {
+  aspiration: 'aspiration',
+  experience_claim: 'experience_claim',
+  contradiction: 'contradiction',
+  context: 'context',
+} as const;
+
+export interface CoverLetterNote {
+  kind: CoverLetterNoteKind;
+  coverLetterQuote: string;
+  backgroundQuote: string;
+  explanation: string;
+}
+
 export interface AnalysisStatus {
   configured: boolean;
   provider: string;
@@ -30,6 +83,8 @@ export interface AnalysisInput {
      * @maxLength 12000
      */
   background: string;
+  /** @maxLength 12000 */
+  coverLetter?: string;
   mode: AnalysisInputMode;
   consent: boolean;
 }
@@ -37,6 +92,7 @@ export interface AnalysisInput {
 export type AnalysisErrorFields = {
   job?: string;
   background?: string;
+  coverLetter?: string;
 };
 
 export interface AnalysisError {
@@ -100,6 +156,7 @@ export interface SkillAnalysis {
   roleSummary: string;
   skills: SkillFinding[];
   notes: string[];
+  coverLetterReview?: CoverLetterNote[];
 }
 
 export interface HealthStatus {

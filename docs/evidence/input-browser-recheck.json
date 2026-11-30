@@ -1,0 +1,93 @@
+{
+  "executedAt": "2026-11-30T03:27:02.824Z",
+  "method": "Actual Chromium 155.0.8059.79 interaction with the running app; mock responses explicitly labeled per case",
+  "cases": [
+    {
+      "test": "Text-only prepared SPC regression in a real browser",
+      "successCriteria": "No file/cover required; complete intro with wrong-answer recovery, optional challenge and review.",
+      "actual": "locator.click: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid^=\"button-confirm-\"]').nth(2)\u001b[22m\n",
+      "result": "Fail"
+    },
+    {
+      "test": "Real browser document extraction and failure retention",
+      "successCriteria": "PDF/DOCX/TXT work; invalid/oversized/image-only replacement preserves previous extraction and unrelated job.",
+      "actual": {
+        "method": "Actual browser uploads + actual extraction API",
+        "formats": [
+          "PDF",
+          "DOCX",
+          "TXT"
+        ],
+        "retainedTypedAndExtractedAlternatives": true,
+        "errorObservations": [
+          {
+            "name": "empty.txt",
+            "message": "empty.txt could not be used. \"empty.txt\" is empty. The earlier extraction from synthetic-background.txt is kept below, labelled as retained. It is not from the new file."
+          },
+          {
+            "name": "oversized.txt",
+            "message": "oversized.txt could not be used. \"oversized.txt\" is 5.0 MiB; the limit is 5 MiB per file. The earlier extraction from synthetic-background.txt is kept below, labelled as retained. It is not from the new file."
+          },
+          {
+            "name": "synthetic-image-only.pdf",
+            "message": "synthetic-image-only.pdf could not be used. This PDF has no usable text layer (it may be scanned or image-only). OCR is not implemented. Paste text, or upload a text-based PDF, DOCX or TXT. The earlier extraction from synthetic-background.txt is kept below, labelled as retained. It is not from the new file."
+          }
+        ]
+      },
+      "result": "Pass"
+    },
+    {
+      "test": "Reviewed file text and optional cover reach live AI separately",
+      "successCriteria": "Edited job/background and reviewed cover sent once each; aspiration/contradiction reviewed; corrected plan and edit invalidation remain functional.",
+      "actual": "The expression evaluated to a falsy value:\n\n  assert.ok(liveResponse.coverLetterReview.some(n => n.kind === \"contradiction\"))\n",
+      "result": "Fail"
+    },
+    {
+      "test": "Public job import, switching, edited text and blocked-link recovery",
+      "successCriteria": "Actual public job imports; inactive typed/upload/link drafts retained; link edits propagate; blocked/expired link gives paste/upload recovery.",
+      "actual": {
+        "method": "Actual browser and real job-link requests; analysis request capture uses explicitly mocked 502, no AI call",
+        "publicPosting": {
+          "title": "Applied AI, Research Engineer",
+          "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5390811008",
+          "textLength": 9363
+        },
+        "editedLinkTextTransmittedExactly": true,
+        "inactiveAlternativesRetained": true,
+        "failureStatus": 422,
+        "failureMessage": "The link could not be imported. This posting was not found or may have expired. Paste the job text or upload a PDF, DOCX or TXT instead; your other inputs are kept. The earlier import from https://job-boards.greenhouse.io/anthropic/jobs/5390811008 is kept below, labelled as retained.\nPaste the text instead\nUpload a file instead",
+        "immediateRecoveryWorked": true
+      },
+      "result": "Pass"
+    },
+    {
+      "test": "Optional cover failure can be excluded without blocking primary text",
+      "successCriteria": "Failed optional upload is not silently included; primary background remains mandatory; explicit exclusion sends text-only payload.",
+      "actual": {
+        "method": "Browser with actual cover extraction/client validation; mocked analysis response for payload capture only",
+        "primaryStillRequired": true,
+        "failedCoverNotSilentlyUsed": true,
+        "explicitExclusionWorked": true,
+        "sent": {
+          "job": "Synthetic role: Optical Process Engineer. Responsibilities include developing Python instrument-control routines, measuring optical film properties, using statistical process control to monitor repeatability, and communicating investigation findings. Requirements include experimental design and data analysis. Spectroscopic ellipsometry familiarity is preferred.",
+          "background": "Synthetic learner: final-year materials chemistry PhD with hands-on spectroscopy, experimental design, optical alignment and Python data analysis experience. I use Python for plotting and fitting, but have not controlled instruments with Python. I have no formal statistical process control training. I have not described ellipsometry experience.",
+          "mode": "live",
+          "consent": true
+        }
+      },
+      "result": "Pass"
+    },
+    {
+      "test": "Mobile layout and keyboard file/restart controls",
+      "successCriteria": "390px layout fits; keyboard activates file choice/review; protected reset keeps work until confirmed.",
+      "actual": {
+        "method": "Actual Chromium at 390×844 with real DOCX extraction",
+        "nativeFileChooserActivatedByKeyboard": true,
+        "reviewCheckboxActivatedByKeyboard": true,
+        "horizontalOverflow": false,
+        "protectedAndConfirmedResetWorked": true
+      },
+      "result": "Pass"
+    }
+  ]
+}
