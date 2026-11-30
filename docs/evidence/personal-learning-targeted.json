@@ -1,0 +1,73 @@
+{
+  "executedAt": "2026-11-30T04:34:22.432Z",
+  "method": "Actual Chromium, real Clerk Backend-API-issued sign-in ticket exchanged by Clerk JS and cookie-authenticated app requests; real PostgreSQL and managed AI. Specific HTTP failure mocks labeled.",
+  "baselineInput": {
+    "job": "Fictional role: Optical Instrumentation Engineer at Example Photonics. Develop automated instrument-control routines in Python, acquire and analyze optical measurements, use statistical process control to monitor measurement repeatability, and document calibration and troubleshooting procedures. Familiarity with spectroscopic ellipsometry is preferred.",
+    "background": "Final-year chemistry PhD researching optical materials. I have hands-on spectroscopy, experimental design, optical alignment, and data analysis experience. I use Python to plot and fit data, but have not used it to control instruments. I have no formal statistical process control training. I have not stated whether I have experience with spectroscopic ellipsometry.",
+    "mode": "live",
+    "consent": true
+  },
+  "priorBaselineCommit": "783aff47e44f5937606659f1f3367897806bc819",
+  "cases": [
+    {
+      "test": "Real-service setup for remaining recovery checks",
+      "successCriterion": "Create a new synthetic owned job, genuine AI plan/lesson, and server-assessed completion.",
+      "result": "Pass",
+      "actual": {
+        "method": "Actual Clerk and owned job save; previously observed synthetic public AI lesson/completion seeded ONLY for targeted report/CRUD checks",
+        "restoredReviewedSnapshotFrom": "docs/evidence/personal-learning-browser-verified.json"
+      }
+    },
+    {
+      "test": "Owned report/rejection interface",
+      "successCriterion": "A real owner can report/reject the observed lesson; rejected content cannot count as completed or receive further attempts.",
+      "result": "Pass",
+      "actual": {
+        "method": "Actual browser report and actual authenticated database mutation; initial lesson/progress are the explicitly seeded previously observed fixture, not a fresh AI run",
+        "rejected": true,
+        "blockedAttemptStatus": 409
+      }
+    },
+    {
+      "test": "Multiple jobs, deletion, source corrections and no fabricated gaps",
+      "successCriterion": "A new job does not erase old data; confirmed deletion removes nested data; all-known corrected state yields zero modules.",
+      "result": "Pass",
+      "actual": {
+        "method": "Actual browser unfinished draft/file SPA retention, prepared SPC intro, wrong-answer retry, challenge, saved Step-4 reload, second job creation/deletion/mobile viewport; actual API source edit, conflict and no-gap plan rules (no AI call for zero needs)",
+        "otherSavedJobRetained": true,
+        "unfinishedDraftRetained": true,
+        "preparedSpcStepRestored": 4,
+        "conflictStatus": 409,
+        "finalPlanModules": 0
+      }
+    },
+    {
+      "test": "Logout and sign-in account boundary",
+      "successCriterion": "Signing out clears private UI and staged work; another account receives none of it.",
+      "result": "Pass",
+      "actual": {
+        "method": "Actual Clerk signOut and different-user ticket sign-in in the same browser context",
+        "postLogoutStatus": 401,
+        "noGuestAttachment": true
+      }
+    }
+  ],
+  "reusedChecks": {
+    "file": "docs/evidence/personal-learning-browser-verified.json",
+    "passed": [
+      "Guest import and exact non-sample live analysis",
+      "Real sign-in, explicit save and failure recovery",
+      "Actual personalized AI plan and on-demand module",
+      "Interactive attempts, hints, support and assessed completion",
+      "Reload, independent session and stable content",
+      "Different-account and signed-out isolation"
+    ],
+    "note": "Unchanged checks are not rerun. Continuation setup below uses real services, not mocked auth or fabricated completion."
+  },
+  "seededFixture": {
+    "source": "docs/evidence/personal-learning-browser-verified.json",
+    "note": "Only targeted report/CRUD setup uses the previously observed public lesson and actual progress as a synthetic database fixture; no new AI or assessment is claimed."
+  },
+  "finishedAt": "2026-11-30T04:34:38.674Z",
+  "syntheticAccountsRemoved": 2
+}

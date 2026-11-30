@@ -1,0 +1,491 @@
+{
+  "executedAt": "2026-11-30T04:49:59.082Z",
+  "method": "Actual Chromium, real Clerk Backend-API-issued sign-in ticket exchanged by Clerk JS and cookie-authenticated app requests; real PostgreSQL and managed AI. Specific HTTP failure mocks labeled.",
+  "baselineInput": {
+    "job": "Fictional role: Optical Instrumentation Engineer at Example Photonics. Develop automated instrument-control routines in Python, acquire and analyze optical measurements, use statistical process control to monitor measurement repeatability, and document calibration and troubleshooting procedures. Familiarity with spectroscopic ellipsometry is preferred.",
+    "background": "Final-year chemistry PhD researching optical materials. I have hands-on spectroscopy, experimental design, optical alignment, and data analysis experience. I use Python to plot and fit data, but have not used it to control instruments. I have no formal statistical process control training. I have not stated whether I have experience with spectroscopic ellipsometry.",
+    "mode": "live",
+    "consent": true
+  },
+  "priorBaselineCommit": "783aff47e44f5937606659f1f3367897806bc819",
+  "cases": [
+    {
+      "test": "Guest import and exact non-sample live analysis",
+      "successCriterion": "Actual reviewed imported baseline inputs accepted; ellipsometry unknown/preferred and transferable experience recognized.",
+      "result": "Pass",
+      "actual": {
+        "status": 200,
+        "source": "live",
+        "reviewedSkillCount": 6,
+        "method": "Actual browser uploads/extraction; initial analysis response explicitly replayed from previous genuine managed-AI evaluation"
+      }
+    },
+    {
+      "test": "Real sign-in, explicit save and failure recovery",
+      "successCriterion": "Guest reviewed draft survives real sign-in; injected save failure retains it; retry durably saves.",
+      "result": "Pass",
+      "actual": {
+        "method": "Real Clerk ticket exchange and actual cookie-authenticated PostgreSQL save; FIRST save response deliberately mocked 503",
+        "revision": 1,
+        "inputRetainedExactly": true
+      }
+    },
+    {
+      "test": "Actual personalized AI plan and on-demand module",
+      "successCriterion": "Only corrected learning needs appear; real lesson covers objectives and includes a required practical scenario.",
+      "result": "Not run",
+      "actual": {
+        "notRunReason": "Explicit focused-run MAX_CASES limit; no outcome inferred"
+      }
+    },
+    {
+      "test": "Interactive attempts, hints, support and assessed completion",
+      "successCriterion": "Wrong choice is not completion; hint/simpler/retry work; required objectives determine completion.",
+      "result": "Not run",
+      "actual": {
+        "notRunReason": "Explicit focused-run MAX_CASES limit; no outcome inferred"
+      }
+    },
+    {
+      "test": "Reload, independent session and stable content",
+      "successCriterion": "Cookie-authenticated independent session restores exact module, attempts, hints, selection and content.",
+      "result": "Not run",
+      "actual": {
+        "notRunReason": "Explicit focused-run MAX_CASES limit; no outcome inferred"
+      }
+    },
+    {
+      "test": "Different-account and signed-out isolation",
+      "successCriterion": "Every private operation denies other owners and signed-out callers, including generation/deletion.",
+      "result": "Not run",
+      "actual": {
+        "notRunReason": "Explicit focused-run MAX_CASES limit; no outcome inferred"
+      }
+    },
+    {
+      "test": "Generation failure, explicit regeneration and history",
+      "successCriterion": "Controlled failed generation preserves completion/content; actual explicit regeneration archives prior work.",
+      "result": "Not run",
+      "actual": {
+        "notRunReason": "Explicit focused-run MAX_CASES limit; no outcome inferred"
+      }
+    },
+    {
+      "test": "Multiple jobs, deletion, source corrections and no fabricated gaps",
+      "successCriterion": "A new job does not erase old data; confirmed deletion removes nested data; all-known corrected state yields zero modules.",
+      "result": "Not run",
+      "actual": {
+        "notRunReason": "Explicit focused-run MAX_CASES limit; no outcome inferred"
+      }
+    },
+    {
+      "test": "Logout and sign-in account boundary",
+      "successCriterion": "Signing out clears private UI and staged work; another account receives none of it.",
+      "result": "Not run",
+      "actual": {
+        "notRunReason": "Explicit focused-run MAX_CASES limit; no outcome inferred"
+      }
+    }
+  ],
+  "analysisReplay": {
+    "file": "docs/evidence/personal-learning-browser-final.json",
+    "note": "Only initial analysis response is replayed from a previous actual managed-AI browser run. Authentication, persistence, plan/module generation and assessment remain real."
+  },
+  "analysis": {
+    "source": "live",
+    "model": "gpt-5.4-mini",
+    "roleSummary": "This role focuses on building Python-based optical measurement workflows, analyzing optical data, monitoring repeatability with statistical process control, and writing calibration/troubleshooting documentation. Spectroscopic ellipsometry is preferred familiarity rather than a stated requirement.",
+    "skills": [
+      {
+        "id": "skill-1",
+        "name": "Python for instrument control",
+        "importance": "required",
+        "status": "potential_gap",
+        "jobQuote": "Develop automated instrument-control routines in Python",
+        "backgroundQuote": "I use Python to plot and fit data, but have not used it to control instruments.",
+        "rationale": "The job explicitly requires Python-based instrument control, while the background says Python has been used for plotting and fitting only, not controlling instruments.",
+        "clarification": "Have you ever written Python code that directly controls laboratory instruments, even in a research setting?",
+        "beginnerObjectives": [
+          "Learn the basics of communicating with instruments through Python libraries and serial/GPIB/USB interfaces.",
+          "Practice writing a simple script to send commands, read responses, and log instrument outputs."
+        ],
+        "intermediateObjectives": [
+          "Build a small control routine that sequences measurements and saves metadata automatically.",
+          "Add basic error handling and status checks to a Python control script."
+        ],
+        "nextSteps": [
+          "Review one instrument communication library relevant to your lab environment.",
+          "Write a toy Python script that reads a file or mock device, then adapt the structure to instrument I/O.",
+          "Study examples of safe instrument startup, shutdown, and exception handling."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "id": "skill-2",
+        "name": "Optical measurement acquisition",
+        "importance": "required",
+        "status": "transferable",
+        "jobQuote": "acquire and analyze optical measurements",
+        "backgroundQuote": "Final-year chemistry PhD researching optical materials. I have hands-on spectroscopy, experimental design, optical alignment, and data analysis experience.",
+        "rationale": "Hands-on spectroscopy and optical alignment are relevant foundations for acquiring optical measurements, though this does not by itself establish workplace instrument operation proficiency.",
+        "clarification": "Which optical measurements have you personally acquired, and what instruments or setups were involved?",
+        "beginnerObjectives": [
+          "Map a measurement workflow from alignment to acquisition to saving raw data.",
+          "Identify common sources of noise or drift in optical experiments."
+        ],
+        "intermediateObjectives": [
+          "Practice planning repeat measurements with consistent settings and metadata capture.",
+          "Compare replicate spectra or traces to check measurement consistency."
+        ],
+        "nextSteps": [
+          "Summarize one spectroscopy workflow you already know and note where repeatability can fail.",
+          "Review the operating principles of the instruments used in your current or prior lab.",
+          "Create a checklist for pre-run alignment, acquisition, and data saving."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "id": "skill-3",
+        "name": "Statistical process control for repeatability monitoring",
+        "importance": "required",
+        "status": "potential_gap",
+        "jobQuote": "use statistical process control to monitor measurement repeatability",
+        "backgroundQuote": "I have no formal statistical process control training.",
+        "rationale": "The job explicitly requires statistical process control, and the background explicitly states no formal SPC training.",
+        "clarification": "Have you used control charts, process monitoring, or other repeatability tracking methods in any lab context?",
+        "beginnerObjectives": [
+          "Learn the purpose of SPC and the basic interpretation of control charts.",
+          "Practice calculating simple limits and spotting out-of-control points from sample data."
+        ],
+        "intermediateObjectives": [
+          "Create a basic control chart for repeated measurements and interpret trends.",
+          "Connect repeatability metrics to instrument stability or alignment changes."
+        ],
+        "nextSteps": [
+          "Read a short introduction to control charts and measurement repeatability.",
+          "Use a small dataset from a lab or simulated measurements to sketch a control chart.",
+          "Practice describing when variation suggests random noise versus a process shift."
+        ],
+        "activity": "spc"
+      },
+      {
+        "id": "skill-4",
+        "name": "Calibration documentation",
+        "importance": "required",
+        "status": "unknown",
+        "jobQuote": "document calibration and troubleshooting procedures",
+        "backgroundQuote": "",
+        "rationale": "The job requires documentation of calibration procedures, but the background does not state whether you have written calibration records or SOP-style documentation.",
+        "clarification": "Have you written calibration notes, SOPs, or method documents for instruments or experimental setups?",
+        "beginnerObjectives": [
+          "Learn the typical sections of a calibration record or procedure note.",
+          "Draft a concise template for documenting instrument settings, standards, and acceptance checks."
+        ],
+        "intermediateObjectives": [
+          "Write a clear step-by-step calibration summary from an existing lab procedure.",
+          "Add version control, date, and acceptance criteria to a procedure document."
+        ],
+        "nextSteps": [
+          "Collect an example of a good lab procedure or calibration sheet and identify its structure.",
+          "Practice turning one of your own experimental methods into numbered, reproducible steps.",
+          "Check that your documentation clearly separates setup, calibration, and validation steps."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "id": "skill-5",
+        "name": "Troubleshooting optical instruments",
+        "importance": "required",
+        "status": "unknown",
+        "jobQuote": "document calibration and troubleshooting procedures",
+        "backgroundQuote": "I have hands-on spectroscopy, experimental design, optical alignment, and data analysis experience.",
+        "rationale": "Optical alignment and spectroscopy suggest relevant lab familiarity, but the background does not state whether you have formally troubleshot instruments or documented fault-finding steps.",
+        "clarification": "Can you describe a time you diagnosed and fixed a measurement or alignment problem, and whether you documented the steps?",
+        "beginnerObjectives": [
+          "Learn a structured troubleshooting approach: define the symptom, isolate variables, test a hypothesis.",
+          "Identify common optical causes of signal loss, drift, or poor repeatability."
+        ],
+        "intermediateObjectives": [
+          "Practice writing a troubleshooting log that records symptom, cause, fix, and verification.",
+          "Develop a decision tree for recurring alignment or acquisition problems."
+        ],
+        "nextSteps": [
+          "Write down three recurring issues from your lab and possible causes for each.",
+          "Review how to separate optical, electronic, and software causes of a problem.",
+          "Create a short troubleshooting template you could reuse during experiments."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "id": "skill-6",
+        "name": "Spectroscopic ellipsometry familiarity",
+        "importance": "preferred",
+        "status": "unknown",
+        "jobQuote": "Familiarity with spectroscopic ellipsometry is preferred.",
+        "backgroundQuote": "I have not stated whether I have experience with spectroscopic ellipsometry.",
+        "rationale": "The role prefers familiarity with spectroscopic ellipsometry, but the background explicitly says this has not been stated, so experience remains unconfirmed.",
+        "clarification": "Do you have any exposure to spectroscopic ellipsometry through coursework, lab work, or reading?",
+        "beginnerObjectives": [
+          "Learn the purpose of spectroscopic ellipsometry and the kinds of parameters it measures.",
+          "Review basic terms such as Ψ, Δ, model fitting, and sample structure."
+        ],
+        "intermediateObjectives": [
+          "Interpret a simple ellipsometry example dataset or simulated output.",
+          "Compare ellipsometry with other optical characterization methods you know."
+        ],
+        "nextSteps": [
+          "Read a high-level overview of ellipsometry and note where it fits in optical materials work.",
+          "Look at example spectra and identify the main outputs the technique produces.",
+          "If available, ask a colleague to explain how ellipsometry data are acquired and modeled."
+        ],
+        "activity": "recommendation_only"
+      }
+    ],
+    "notes": [
+      "AI suggestions can be incomplete or wrong. Review every status before making a plan.",
+      "Missing information is not missing competence. Unknown items remain clarification tasks unless you choose otherwise.",
+      "Learning objectives and next steps are AI suggestions; only the separately labeled SPC exercises are implemented interactive activities.",
+      "Unverifiable job citations are excluded; unverifiable background citations become unknown rather than gaps. Review for missed requirements."
+    ],
+    "coverLetterReview": []
+  },
+  "savedSnapshot": {
+    "job": "Fictional role: Optical Instrumentation Engineer at Example Photonics. Develop automated instrument-control routines in Python, acquire and analyze optical measurements, use statistical process control to monitor measurement repeatability, and document calibration and troubleshooting procedures. Familiarity with spectroscopic ellipsometry is preferred.",
+    "background": "Final-year chemistry PhD researching optical materials. I have hands-on spectroscopy, experimental design, optical alignment, and data analysis experience. I use Python to plot and fit data, but have not used it to control instruments. I have no formal statistical process control training. I have not stated whether I have experience with spectroscopic ellipsometry.",
+    "mode": "live",
+    "analysis": {
+      "source": "live",
+      "model": "gpt-5.4-mini",
+      "roleSummary": "This role focuses on building Python-based optical measurement workflows, analyzing optical data, monitoring repeatability with statistical process control, and writing calibration/troubleshooting documentation. Spectroscopic ellipsometry is preferred familiarity rather than a stated requirement.",
+      "skills": [
+        {
+          "id": "skill-1",
+          "name": "Python for instrument control",
+          "importance": "required",
+          "status": "potential_gap",
+          "jobQuote": "Develop automated instrument-control routines in Python",
+          "backgroundQuote": "I use Python to plot and fit data, but have not used it to control instruments.",
+          "rationale": "The job explicitly requires Python-based instrument control, while the background says Python has been used for plotting and fitting only, not controlling instruments.",
+          "clarification": "Have you ever written Python code that directly controls laboratory instruments, even in a research setting?",
+          "beginnerObjectives": [
+            "Learn the basics of communicating with instruments through Python libraries and serial/GPIB/USB interfaces.",
+            "Practice writing a simple script to send commands, read responses, and log instrument outputs."
+          ],
+          "intermediateObjectives": [
+            "Build a small control routine that sequences measurements and saves metadata automatically.",
+            "Add basic error handling and status checks to a Python control script."
+          ],
+          "nextSteps": [
+            "Review one instrument communication library relevant to your lab environment.",
+            "Write a toy Python script that reads a file or mock device, then adapt the structure to instrument I/O.",
+            "Study examples of safe instrument startup, shutdown, and exception handling."
+          ],
+          "activity": "recommendation_only"
+        },
+        {
+          "id": "skill-2",
+          "name": "Optical measurement acquisition",
+          "importance": "required",
+          "status": "transferable",
+          "jobQuote": "acquire and analyze optical measurements",
+          "backgroundQuote": "Final-year chemistry PhD researching optical materials. I have hands-on spectroscopy, experimental design, optical alignment, and data analysis experience.",
+          "rationale": "Hands-on spectroscopy and optical alignment are relevant foundations for acquiring optical measurements, though this does not by itself establish workplace instrument operation proficiency.",
+          "clarification": "Which optical measurements have you personally acquired, and what instruments or setups were involved?",
+          "beginnerObjectives": [
+            "Map a measurement workflow from alignment to acquisition to saving raw data.",
+            "Identify common sources of noise or drift in optical experiments."
+          ],
+          "intermediateObjectives": [
+            "Practice planning repeat measurements with consistent settings and metadata capture.",
+            "Compare replicate spectra or traces to check measurement consistency."
+          ],
+          "nextSteps": [
+            "Summarize one spectroscopy workflow you already know and note where repeatability can fail.",
+            "Review the operating principles of the instruments used in your current or prior lab.",
+            "Create a checklist for pre-run alignment, acquisition, and data saving."
+          ],
+          "activity": "recommendation_only"
+        },
+        {
+          "id": "skill-3",
+          "name": "Statistical process control for repeatability monitoring",
+          "importance": "required",
+          "status": "potential_gap",
+          "jobQuote": "use statistical process control to monitor measurement repeatability",
+          "backgroundQuote": "I have no formal statistical process control training.",
+          "rationale": "The job explicitly requires statistical process control, and the background explicitly states no formal SPC training.",
+          "clarification": "Have you used control charts, process monitoring, or other repeatability tracking methods in any lab context?",
+          "beginnerObjectives": [
+            "Learn the purpose of SPC and the basic interpretation of control charts.",
+            "Practice calculating simple limits and spotting out-of-control points from sample data."
+          ],
+          "intermediateObjectives": [
+            "Create a basic control chart for repeated measurements and interpret trends.",
+            "Connect repeatability metrics to instrument stability or alignment changes."
+          ],
+          "nextSteps": [
+            "Read a short introduction to control charts and measurement repeatability.",
+            "Use a small dataset from a lab or simulated measurements to sketch a control chart.",
+            "Practice describing when variation suggests random noise versus a process shift."
+          ],
+          "activity": "spc"
+        },
+        {
+          "id": "skill-4",
+          "name": "Calibration documentation",
+          "importance": "required",
+          "status": "unknown",
+          "jobQuote": "document calibration and troubleshooting procedures",
+          "backgroundQuote": "",
+          "rationale": "The job requires documentation of calibration procedures, but the background does not state whether you have written calibration records or SOP-style documentation.",
+          "clarification": "Have you written calibration notes, SOPs, or method documents for instruments or experimental setups?",
+          "beginnerObjectives": [
+            "Learn the typical sections of a calibration record or procedure note.",
+            "Draft a concise template for documenting instrument settings, standards, and acceptance checks."
+          ],
+          "intermediateObjectives": [
+            "Write a clear step-by-step calibration summary from an existing lab procedure.",
+            "Add version control, date, and acceptance criteria to a procedure document."
+          ],
+          "nextSteps": [
+            "Collect an example of a good lab procedure or calibration sheet and identify its structure.",
+            "Practice turning one of your own experimental methods into numbered, reproducible steps.",
+            "Check that your documentation clearly separates setup, calibration, and validation steps."
+          ],
+          "activity": "recommendation_only"
+        },
+        {
+          "id": "skill-5",
+          "name": "Troubleshooting optical instruments",
+          "importance": "required",
+          "status": "unknown",
+          "jobQuote": "document calibration and troubleshooting procedures",
+          "backgroundQuote": "I have hands-on spectroscopy, experimental design, optical alignment, and data analysis experience.",
+          "rationale": "Optical alignment and spectroscopy suggest relevant lab familiarity, but the background does not state whether you have formally troubleshot instruments or documented fault-finding steps.",
+          "clarification": "Can you describe a time you diagnosed and fixed a measurement or alignment problem, and whether you documented the steps?",
+          "beginnerObjectives": [
+            "Learn a structured troubleshooting approach: define the symptom, isolate variables, test a hypothesis.",
+            "Identify common optical causes of signal loss, drift, or poor repeatability."
+          ],
+          "intermediateObjectives": [
+            "Practice writing a troubleshooting log that records symptom, cause, fix, and verification.",
+            "Develop a decision tree for recurring alignment or acquisition problems."
+          ],
+          "nextSteps": [
+            "Write down three recurring issues from your lab and possible causes for each.",
+            "Review how to separate optical, electronic, and software causes of a problem.",
+            "Create a short troubleshooting template you could reuse during experiments."
+          ],
+          "activity": "recommendation_only"
+        },
+        {
+          "id": "skill-6",
+          "name": "Spectroscopic ellipsometry familiarity",
+          "importance": "preferred",
+          "status": "unknown",
+          "jobQuote": "Familiarity with spectroscopic ellipsometry is preferred.",
+          "backgroundQuote": "I have not stated whether I have experience with spectroscopic ellipsometry.",
+          "rationale": "The role prefers familiarity with spectroscopic ellipsometry, but the background explicitly says this has not been stated, so experience remains unconfirmed.",
+          "clarification": "Do you have any exposure to spectroscopic ellipsometry through coursework, lab work, or reading?",
+          "beginnerObjectives": [
+            "Learn the purpose of spectroscopic ellipsometry and the kinds of parameters it measures.",
+            "Review basic terms such as Ψ, Δ, model fitting, and sample structure."
+          ],
+          "intermediateObjectives": [
+            "Interpret a simple ellipsometry example dataset or simulated output.",
+            "Compare ellipsometry with other optical characterization methods you know."
+          ],
+          "nextSteps": [
+            "Read a high-level overview of ellipsometry and note where it fits in optical materials work.",
+            "Look at example spectra and identify the main outputs the technique produces.",
+            "If available, ask a colleague to explain how ellipsometry data are acquired and modeled."
+          ],
+          "activity": "recommendation_only"
+        }
+      ],
+      "notes": [
+        "AI suggestions can be incomplete or wrong. Review every status before making a plan.",
+        "Missing information is not missing competence. Unknown items remain clarification tasks unless you choose otherwise.",
+        "Learning objectives and next steps are AI suggestions; only the separately labeled SPC exercises are implemented interactive activities.",
+        "Unverifiable job citations are excluded; unverifiable background citations become unknown rather than gaps. Review for missed requirements."
+      ],
+      "coverLetterReview": []
+    },
+    "corrections": {
+      "skill-1": {
+        "status": "have_experience",
+        "level": "beginner",
+        "addedExperience": "",
+        "reviewed": true
+      },
+      "skill-2": {
+        "status": "reject",
+        "level": "beginner",
+        "addedExperience": "",
+        "reviewed": true
+      },
+      "skill-3": {
+        "status": "needs_learning",
+        "level": "intermediate",
+        "addedExperience": "",
+        "reviewed": true
+      },
+      "skill-4": {
+        "status": "unsure",
+        "level": "beginner",
+        "addedExperience": "",
+        "reviewed": true
+      },
+      "skill-5": {
+        "status": "unsure",
+        "level": "beginner",
+        "addedExperience": "",
+        "reviewed": true
+      },
+      "skill-6": {
+        "status": "unsure",
+        "level": "beginner",
+        "addedExperience": "",
+        "reviewed": true
+      }
+    },
+    "practice": {
+      "step": 2,
+      "phase": "plan",
+      "exp": null,
+      "route": null,
+      "started": [],
+      "qs": {
+        "diag": {
+          "selected": null,
+          "submitted": false,
+          "attempts": 0
+        },
+        "introObs": {
+          "selected": null,
+          "submitted": false,
+          "attempts": 0
+        },
+        "introAct": {
+          "selected": null,
+          "submitted": false,
+          "attempts": 0
+        },
+        "chal": {
+          "selected": null,
+          "submitted": false,
+          "attempts": 0
+        }
+      },
+      "reconciled": {}
+    }
+  },
+  "cleanup": {
+    "accountsCreated": 1,
+    "accountsRemoved": 1,
+    "jobsRemoved": 1,
+    "failures": []
+  },
+  "finishedAt": "2026-11-30T04:50:09.784Z",
+  "syntheticAccountsRemoved": 1
+}

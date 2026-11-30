@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   analyzeSkills, useGetAnalysisStatus,
-  type AnalysisError, type AnalysisInput, type SkillAnalysis, type SkillFinding,
+  type AnalysisError, type AnalysisInput, type ReviewedSnapshot, type SkillAnalysis, type SkillFinding,
 } from "@workspace/api-client-react";
 import { useAnalysisSources } from "@/hooks/use-analysis-sources";
 import { SourceInputs } from "@/components/sources/source-inputs";
@@ -38,26 +38,66 @@ const USER_STATUS: [UserStatus, string, string][] = [
   ["reject", "Reject this finding", "The AI inference is wrong or irrelevant"],
 ];
 
-export function SpcSlice() {
+type Practice = { step: number; phase: Phase; exp: Experience | null; route: Route | null; started: Route[]; qs: QS; reconciled: Record<number, boolean> };
+const PHASES: Phase[] = ["plan", "setup", "diagnostic", "intro", "challenge"];
+const isQ = (v: unknown): v is QState => !!v && typeof v === "object" && typeof (v as QState).attempts === "number" && typeof (v as QState).submitted === "boolean";
+/** Defensive read of the saved practice record; anything unrecognized falls back to a fresh value. */
+function readPractice(p: Record<string, unknown> | undefined): Practice {
+  const o = p ?? {};
+  const rawQs = (o.qs ?? {}) as Record<string, unknown>;
+  const qs = freshQ();
+  (Object.keys(qs) as (keyof QS)[]).forEach((k) => { const v = rawQs[k]; if (isQ(v)) qs[k] = { selected: typeof v.selected === "string" ? v.selected : null, submitted: v.submitted, attempts: v.attempts }; });
+  const route = o.route === "intro" || o.route === "challenge" ? o.route : null;
+  const exp = o.exp === "new" || o.exp === "some" ? o.exp : null;
+  const rec: Record<number, boolean> = {};
+  if (o.reconciled && typeof o.reconciled === "object") Object.entries(o.reconciled as Record<string, unknown>).forEach(([k, v]) => { if (v === true) rec[Number(k)] = true; });
+  return {
+    step: typeof o.step === "number" && o.step >= 1 && o.step <= 4 ? o.step : 2,
+    phase: PHASES.includes(o.phase as Phase) ? (o.phase as Phase) : "plan",
+    exp, route, qs, reconciled: rec,
+    started: Array.isArray(o.started) ? (o.started.filter((x) => x === "intro" || x === "challenge") as Route[]) : [],
+  };
+}
+
+export type SpcSliceProps = {
+  /** Hidden drafts retain inputs but must not intercept active-page history. */
+  active?: boolean;
+  /** Rehydrates a reviewed saved snapshot. Read once on mount; remount (key) to load another. */
+  initialSnapshot?: ReviewedSnapshot;
+  /** Called with the complete reviewed snapshot whenever it is valid, or null when it is not. */
+  onSnapshotChange?: (snapshot: ReviewedSnapshot | null) => void;
+  /** Save panel or other accessory rendered below the current step. */
+  accessory?: ReactNode;
+  /** Context line under the heading, e.g. "Editing saved job". */
+  context?: ReactNode;
+  /** "saved" adjusts wording for editing a saved job's snapshot. */
+  variant?: "draft" | "saved";
+};
+
+export function SpcSlice({ initialSnapshot, onSnapshotChange, accessory, context, variant = "draft", active = true }: SpcSliceProps = {}) {
   const status = useGetAnalysisStatus();
-  const src = useAnalysisSources();
-  const [step, setStep] = useState(1);
-  const [mode, setMode] = useState<Mode>("live");
+  const init = useRef(initialSnapshot).current;
+  const initP = useMemo(() => (init ? readPractice(init.practice) : null), [init]);
+  const src = useAnalysisSources(init ? { job: init.job, background: init.background, coverLetter: init.coverLetter } : undefined);
+  const [step, setStep] = useState(initP?.step ?? 1);
+  const [mode, setMode] = useState<Mode>(init?.mode ?? "live");
   const [consent, setConsent] = useState(false);
   const [localErr, setLocalErr] = useState<{ job?: string; background?: string; coverLetter?: string; consent?: string; mode?: string }>({});
   const [loading, setLoading] = useState(false);
   const [reqErr, setReqErr] = useState<ReqErr | null>(null);
-  const [analysis, setAnalysis] = useState<SkillAnalysis | null>(null);
-  const [analyzedKey, setAnalyzedKey] = useState<string | null>(null);
-  const [analyzedLabels, setAnalyzedLabels] = useState<{ job: string; bg: string; cover: string | null } | null>(null);
-  const [reconciled, setReconciled] = useState<Record<number, boolean>>({});
+  const [analysis, setAnalysis] = useState<SkillAnalysis | null>(init?.analysis ?? null);
+  // Rehydration: the analyzed key is the key of the rehydrated sources, so nothing is treated as stale.
+  const [analyzedKey, setAnalyzedKey] = useState<string | null>(init ? src.key : null);
+  const [analyzedLabels, setAnalyzedLabels] = useState<{ job: string; bg: string; cover: string | null } | null>(
+    init ? { job: "saved reviewed text", bg: "saved reviewed text", cover: init.coverLetter ? "saved reviewed text" : null } : null);
+  const [reconciled, setReconciled] = useState<Record<number, boolean>>(initP?.reconciled ?? {});
   const [staleNotice, setStaleNotice] = useState(false);
-  const [corr, setCorr] = useState<Corrections>({});
-  const [phase, setPhase] = useState<Phase>("plan");
-  const [exp, setExp] = useState<Experience | null>(null);
-  const [route, setRoute] = useState<Route | null>(null);
-  const [started, setStarted] = useState<Route[]>([]);
-  const [qs, setQs] = useState<QS>(freshQ);
+  const [corr, setCorr] = useState<Corrections>(() => (init ? (init.corrections as Corrections) : {}));
+  const [phase, setPhase] = useState<Phase>(initP?.phase ?? "plan");
+  const [exp, setExp] = useState<Experience | null>(initP?.exp ?? null);
+  const [route, setRoute] = useState<Route | null>(initP?.route ?? null);
+  const [started, setStarted] = useState<Route[]>(initP?.started ?? []);
+  const [qs, setQs] = useState<QS>(() => initP?.qs ?? freshQ());
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [announce, setAnnounce] = useState("");
   const top = useRef<HTMLHeadingElement>(null);
@@ -66,6 +106,24 @@ export function SpcSlice() {
   const sentKeyRef = useRef<string | null>(null);
 
   const plan = useMemo(() => (analysis ? buildLearningPlan(analysis, corr) : null), [analysis, corr]);
+
+  // Report the reviewed snapshot (only when every finding is confirmed and it matches the effective inputs).
+  const snapCbRef = useRef(onSnapshotChange); snapCbRef.current = onSnapshotChange;
+  const snapshot = useMemo<ReviewedSnapshot | null>(() => {
+    if (!analysis || !plan?.ready || analyzedKey !== src.key || !src.effJob || !src.effBg) return null;
+    if (analysis.skills.some((f) => !corr[f.id]?.reviewed)) return null;
+    const practice: Practice = { step, phase, exp, route, started, qs, reconciled };
+    const out: ReviewedSnapshot = { job: src.effJob, background: src.effBg, mode: analysis.source, analysis, corrections: corr, practice: practice as unknown as Record<string, unknown> };
+    if (src.effCover) out.coverLetter = src.effCover;
+    return out;
+  }, [analysis, plan?.ready, analyzedKey, src.key, src.effJob, src.effBg, src.effCover, corr, step, phase, exp, route, started, qs, reconciled]);
+  const lastSent = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    const k = snapshot ? JSON.stringify(snapshot) : "null";
+    if (k === lastSent.current) return;
+    lastSent.current = k;
+    snapCbRef.current?.(snapshot);
+  }, [snapshot]);
   const spcFinding = analysis?.skills.find((f) => f.activity === "spc") ?? null;
   const spcCorr = spcFinding ? corr[spcFinding.id] : undefined;
   const spcLearn = !!(plan?.ready && spcCorr?.reviewed && spcCorr.status === "needs_learning");
@@ -84,14 +142,15 @@ export function SpcSlice() {
   };
   const goRef = useRef(go); goRef.current = go;
   useEffect(() => {
-    window.history.replaceState({ spcStep: 1 }, "");
+    if (!active) return;
+    window.history.replaceState({ ...(window.history.state ?? {}), spcStep: step }, "");
     const onPop = (e: PopStateEvent) => {
-      const s = (e.state as { spcStep?: number } | null)?.spcStep ?? 1;
-      goRef.current(s, false);
+      const s = (e.state as { spcStep?: number } | null)?.spcStep;
+      if (typeof s === "number") goRef.current(s, false);
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
-  }, []);
+  }, [active]);
   // If plan becomes unready (correction un-confirmed), drop back to review.
   useEffect(() => { if (step >= 3 && !plan?.ready) setStep(analysis ? 2 : 1); }, [step, plan?.ready, analysis]);
 
@@ -212,17 +271,12 @@ export function SpcSlice() {
 
   return (
     <>
-      <div className="banner" role="note" data-testid="text-disclosure">
-        Prototype. Live AI analysis sends your reviewed job, background and any included cover-letter text via Replit to OpenAI and may be wrong. SPC practice and feedback use prepared rules. Progress resets after reload.
-      </div>
-      <header className="topbar">
-        <div className="topbar-in">
-          <span className="brand">STEM Industry Skills</span>
-          <button type="button" className="btn ghost" onClick={requestStartOver} data-testid="button-start-over">Start over</button>
+      <div className="shell">
+        <div className="slice-head">
+          <h1>STEM Industry Skills — SPC Practice Prototype</h1>
+          <button type="button" className="btn ghost" onClick={requestStartOver} data-testid="button-start-over">{variant === "saved" ? "Clear editor draft" : "Start over"}</button>
         </div>
-      </header>
-      <main className="shell">
-        <h1>STEM Industry Skills — SPC Practice Prototype</h1>
+        {context}
         <p className="sub">For laboratory STEM PhD researchers: connect honest, transferable lab experience to what a target industry role asks for. It suggests learning needs; it does not measure or certify workplace proficiency.</p>
         <ol className="steps" aria-label="Progress" data-testid="progress">
           {STEPS.map((s, i) => (
@@ -331,7 +385,7 @@ export function SpcSlice() {
             <h3>Role summary</h3>
             <p data-testid="text-role-summary">{analysis.roleSummary}</p>
             {analysis.notes.length > 0 && <ul className="sub" data-testid="list-notes">{analysis.notes.map((n, i) => <li key={i}>{n}</li>)}</ul>}
-            <p className="note">Missing information is not a deficit. "Not stated" means the background did not mention it. Anything you add below stays in this browser tab and is <strong>not sent</strong> after the initial analysis.</p>
+            <p className="note">Missing information is not a deficit. "Not stated" means the background did not mention it. Anything you add below is <strong>not sent to the AI</strong> after the initial analysis. It stays in this tab unless you are signed in and explicitly save this job.</p>
             {(coverNotes.length > 0 || analyzedLabels?.cover) && (
               <CoverLetterReview notes={coverNotes} sent={!!analyzedLabels?.cover} reconciled={reconciled} onReconcile={(i, v) => setReconciled((r) => ({ ...r, [i]: v }))} />
             )}
@@ -582,22 +636,25 @@ export function SpcSlice() {
           </section>
         )}
 
+        {accessory}
+
         <details data-testid="section-about">
           <summary>About and limits</summary>
-          <p>Live mode sends your reviewed job, background and any included cover-letter text via Replit to OpenAI. Uploaded files and links are processed by this app's server only to extract text, kept in memory transiently, not stored, and not sent to the AI. The model can misread text, so every finding is shown with quotes and must be confirmed by you. Prepared mode only handles one fictional sample and makes no provider call. The learning plan is built locally by fixed rules; the SPC exercise and its feedback are prepared, not AI-generated. This app keeps progress only in tab memory and clears it after reload. External processing is subject to the services' data policies; do not submit confidential or personal information.</p>
+          <p>Live mode sends your reviewed job, background and any included cover-letter text via Replit to OpenAI. Uploaded files and links are processed by this app's server only to extract text, held transiently, not stored, and not sent to AI as attachments. Every finding has quotes and needs your confirmation. Prepared mode uses one fictional sample and makes no AI call. The guest reviewed-plan preview is assembled locally by fixed rules; the reviewed SPC exercises and feedback are also prepared. Saved personalized plans and modules instead use real AI after you explicitly request generation.</p>
+          <p>Ordinary guest work stays in tab memory and clears on reload. If you choose Sign in to save, only the reviewed snapshot is temporarily held in same-tab session storage for up to 30 minutes to survive sign-in; it is then removed. Saving requires a separate confirmation. Signed-in saved jobs store reviewed job/background text, included cover context, corrections, plans, generated lessons and attempts in owner-scoped PostgreSQL. Original files and inactive alternatives are not saved. Delete a saved job to remove its associated learning data. Generated material may be wrong and does not establish workplace competence. External processing follows the services' policies; use sample or de-identified information.</p>
           <p>This is the First Working Slice of the Current State of Generative AI semester project.</p>
           <ul>
             <li><a href="https://itl.nist.gov/div898/handbook/pmc/section1/pmc14.htm" target="_blank" rel="noreferrer">NIST Handbook: How are control charts used? (pmc14)</a></li>
             <li><a href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm" target="_blank" rel="noreferrer">NIST Handbook: Control charts (pmc31)</a></li>
           </ul>
         </details>
-      </main>
+      </div>
 
       <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
         <AlertDialogContent className="dlg" data-testid="dialog-start-over">
           <AlertDialogHeader>
-            <AlertDialogTitle>Clear everything and start over?</AlertDialogTitle>
-            <AlertDialogDescription>This clears every source, including inactive drafts, uploaded files, extracted text, the job link and the cover letter, plus the analysis, your corrections, the plan and any practice answers.{loading ? " The pending analysis will be cancelled." : ""}{src.importing ? " Imports in progress will be cancelled." : ""} It cannot be undone.</AlertDialogDescription>
+            <AlertDialogTitle>{variant === "saved" ? "Clear this editor draft?" : "Clear everything and start over?"}</AlertDialogTitle>
+            <AlertDialogDescription>This clears every source, including inactive drafts, uploaded files, extracted text, the job link and the cover letter, plus the analysis, your corrections, the plan and any practice answers.{loading ? " The pending analysis will be cancelled." : ""}{src.importing ? " Imports in progress will be cancelled." : ""} It cannot be undone. Saved jobs are never deleted by this; deleting a saved job is separate.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel className="btn alt" data-testid="button-keep-working">Keep working</AlertDialogCancel>

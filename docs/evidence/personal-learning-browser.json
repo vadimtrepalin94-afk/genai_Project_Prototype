@@ -1,0 +1,23 @@
+{
+  "executedAt": "2026-11-30T04:17:54.145Z",
+  "method": "Actual Chromium, real Clerk Backend-API-issued sign-in ticket exchanged by Clerk JS and cookie-authenticated app requests; real PostgreSQL and managed AI. Specific HTTP failure mocks labeled.",
+  "baselineInput": {
+    "job": "Fictional role: Optical Instrumentation Engineer at Example Photonics. Develop automated instrument-control routines in Python, acquire and analyze optical measurements, use statistical process control to monitor measurement repeatability, and document calibration and troubleshooting procedures. Familiarity with spectroscopic ellipsometry is preferred.",
+    "background": "Final-year chemistry PhD researching optical materials. I have hands-on spectroscopy, experimental design, optical alignment, and data analysis experience. I use Python to plot and fit data, but have not used it to control instruments. I have no formal statistical process control training. I have not stated whether I have experience with spectroscopic ellipsometry.",
+    "mode": "live",
+    "consent": true
+  },
+  "priorBaselineCommit": "783aff47e44f5937606659f1f3367897806bc819",
+  "cases": [
+    {
+      "test": "Guest import and exact non-sample live analysis",
+      "successCriterion": "Actual reviewed imported baseline inputs accepted; ellipsometry unknown/preferred and transferable experience recognized.",
+      "result": "Fail",
+      "actual": {
+        "error": "locator.check: Timeout 18000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"radio-job-method-upload\"]:visible')\u001b[22m\n"
+      }
+    }
+  ],
+  "finishedAt": "2026-11-30T04:18:13.721Z",
+  "syntheticAccountsRemoved": 0
+}

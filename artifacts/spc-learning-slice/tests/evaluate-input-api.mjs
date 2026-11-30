@@ -10,7 +10,7 @@ const evidence = {
   executedAt: new Date().toISOString(),
   cases: [],
 };
-async function save() { await fs.writeFile("docs/evidence/input-api.json", JSON.stringify(evidence, null, 2) + "\n"); }
+async function save() { await fs.writeFile(process.env.TEST_EVIDENCE_PATH ?? "docs/evidence/input-api-latest.json", JSON.stringify(evidence, null, 2) + "\n"); }
 for (const [filename, expectedStatus, expectedCode] of [
   ["synthetic-background.pdf", 200], ["synthetic-background.docx", 200], ["synthetic-background.txt", 200],
   ["synthetic-job.txt", 200], ["synthetic-cover.txt", 200],

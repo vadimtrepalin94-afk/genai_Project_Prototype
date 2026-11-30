@@ -23,14 +23,17 @@ function docProblem(d: DocumentSource, noun: string): string | undefined {
  * Owns every input alternative. Inactive alternatives are kept intact but never
  * sent; exactly one active job and one active background resolve to reviewed text.
  */
-export function useAnalysisSources() {
+export type SourcesInit = { job: string; background: string; coverLetter?: string };
+
+/** `init` rehydrates saved reviewed text as typed text (the original files were never kept). Read once on mount. */
+export function useAnalysisSources(init?: SourcesInit) {
   const [jobMethod, setJobMethod] = useState<JobMethod>("text");
   const [bgMethod, setBgMethod] = useState<BgMethod>("text");
-  const [job, setJob] = useState("");
-  const [bg, setBg] = useState("");
+  const [job, setJob] = useState(init?.job ?? "");
+  const [bg, setBg] = useState(init?.background ?? "");
   const jobDoc = useDocumentSource();
   const bgDoc = useDocumentSource();
-  const cover = useDocumentSource();
+  const cover = useDocumentSource(init?.coverLetter ? { text: init.coverLetter, label: "Saved reviewed cover-letter text (original file not kept)" } : undefined);
   const link = useJobLink();
   const [coverIncluded, setCoverIncluded] = useState(true);
 

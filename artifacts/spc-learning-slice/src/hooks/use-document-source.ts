@@ -4,15 +4,21 @@ import { describeImportError, uploadDocument, validateFile } from "@/lib/upload"
 
 export type Extracted = {
   text: string; filename: string; kind: DocumentExtraction["kind"]; pages?: number;
-  warnings: string[]; originalChars: number; file: File;
+  warnings: string[]; originalChars: number; file: File | null;
 };
 export type DocPhase = "idle" | "uploading" | "extracting" | "error";
 type DocState = { file: File | null; phase: DocPhase; percent: number | null; extracted: Extracted | null; reviewed: boolean; error: string | null };
 const EMPTY: DocState = { file: null, phase: "idle", percent: null, extracted: null, reviewed: false, error: null };
 
 /** One document slot (background, job or cover letter). Late results after cancel/replace/reset are ignored. */
-export function useDocumentSource() {
-  const [s, setS] = useState<DocState>(EMPTY);
+/** Optional rehydration from saved reviewed text. No original file is retained. */
+export type DocumentInit = { text: string; label: string };
+
+export function useDocumentSource(init?: DocumentInit) {
+  const [s, setS] = useState<DocState>(() => init ? {
+    ...EMPTY, reviewed: true,
+    extracted: { text: init.text, filename: init.label, kind: "txt", warnings: [], originalChars: init.text.length, file: null },
+  } : EMPTY);
   const ctrl = useRef<AbortController | null>(null);
   const gen = useRef(0);
 

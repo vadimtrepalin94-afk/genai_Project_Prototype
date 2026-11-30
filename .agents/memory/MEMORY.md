@@ -1,2 +1,2 @@
 - [Grounded AI suggestions](grounded-ai-suggestions.md) — schema-valid output can still have bad citations; validate evidence without disguising failures as prepared analysis.
-- [Development JSX transform](development-jsx-transform.md) — infer component generic props; explicit JSX type arguments can fail only in the instrumented preview.
+- [Development preview quirks](development-jsx-transform.md) — JSX instrumentation and stale dependency prebundles can break the browser despite passing package/type checks.

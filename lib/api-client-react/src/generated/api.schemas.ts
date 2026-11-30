@@ -163,3 +163,229 @@ export interface HealthStatus {
   status: string;
 }
 
+export type ReviewedCorrectionStatus = typeof ReviewedCorrectionStatus[keyof typeof ReviewedCorrectionStatus];
+
+
+export const ReviewedCorrectionStatus = {
+  needs_learning: 'needs_learning',
+  have_experience: 'have_experience',
+  unsure: 'unsure',
+  reject: 'reject',
+} as const;
+
+export type ReviewedCorrectionLevel = typeof ReviewedCorrectionLevel[keyof typeof ReviewedCorrectionLevel];
+
+
+export const ReviewedCorrectionLevel = {
+  beginner: 'beginner',
+  intermediate: 'intermediate',
+} as const;
+
+export interface ReviewedCorrection {
+  status: ReviewedCorrectionStatus;
+  level: ReviewedCorrectionLevel;
+  /** @maxLength 2000 */
+  addedExperience: string;
+  reviewed: boolean;
+}
+
+export type ReviewedSnapshotMode = typeof ReviewedSnapshotMode[keyof typeof ReviewedSnapshotMode];
+
+
+export const ReviewedSnapshotMode = {
+  live: 'live',
+  prepared: 'prepared',
+} as const;
+
+export type ReviewedSnapshotCorrections = {[key: string]: ReviewedCorrection};
+
+export type ReviewedSnapshotPractice = { [key: string]: unknown };
+
+export interface ReviewedSnapshot {
+  /**
+     * @minLength 1
+     * @maxLength 12000
+     */
+  job: string;
+  /**
+     * @minLength 1
+     * @maxLength 12000
+     */
+  background: string;
+  /** @maxLength 12000 */
+  coverLetter?: string;
+  mode: ReviewedSnapshotMode;
+  analysis: SkillAnalysis;
+  corrections: ReviewedSnapshotCorrections;
+  practice: ReviewedSnapshotPractice;
+}
+
+export interface LearningJobInput {
+  /** @maxLength 160 */
+  role?: string;
+  /** @maxLength 160 */
+  company?: string;
+  snapshot: ReviewedSnapshot;
+  consent: boolean;
+}
+
+export type LearningJobUpdate = LearningJobInput & {
+  /** @minimum 1 */
+  expectedRevision: number;
+};
+
+export interface LearningGeneration {
+  /** @minimum 1 */
+  expectedRevision: number;
+  regenerate: boolean;
+  acknowledgeReset: boolean;
+}
+
+export type LearningEventAction = typeof LearningEventAction[keyof typeof LearningEventAction];
+
+
+export const LearningEventAction = {
+  open: 'open',
+  select: 'select',
+  answer: 'answer',
+  hint: 'hint',
+  simpler: 'simpler',
+} as const;
+
+export interface LearningEvent {
+  /** @minimum 1 */
+  expectedRevision: number;
+  action: LearningEventAction;
+  exerciseId?: string;
+  choiceId?: string;
+}
+
+export interface LearningReport {
+  /** @minimum 1 */
+  expectedRevision: number;
+  /**
+     * @minLength 3
+     * @maxLength 1200
+     */
+  reason: string;
+  reject: boolean;
+}
+
+export interface ExerciseChoice {
+  id: string;
+  text: string;
+}
+
+export type GeneratedExerciseKind = typeof GeneratedExerciseKind[keyof typeof GeneratedExerciseKind];
+
+
+export const GeneratedExerciseKind = {
+  knowledge: 'knowledge',
+  scenario: 'scenario',
+} as const;
+
+export interface GeneratedExercise {
+  id: string;
+  kind: GeneratedExerciseKind;
+  prompt: string;
+  choices: ExerciseChoice[];
+  hints: string[];
+  optional: boolean;
+  objectiveIndexes: number[];
+}
+
+export interface GeneratedLesson {
+  explanation: string;
+  workedExample: string;
+  simplerExplanation: string;
+  completionSummary: string;
+  exercises: GeneratedExercise[];
+}
+
+export interface ExerciseAttemptState {
+  selectedId?: string;
+  attempts: number;
+  correct: boolean;
+  hintsUsed: number;
+  feedback: string;
+}
+
+export type GeneratedProgressExercises = {[key: string]: ExerciseAttemptState};
+
+export interface GeneratedProgress {
+  currentExerciseId?: string;
+  exercises: GeneratedProgressExercises;
+  completed: boolean;
+  simplerShown: boolean;
+  rejected: boolean;
+}
+
+export interface GeneratedModuleVersion {
+  archivedAt: string;
+  content: GeneratedLesson;
+  progress: GeneratedProgress;
+}
+
+export type PersonalizedModuleLevel = typeof PersonalizedModuleLevel[keyof typeof PersonalizedModuleLevel];
+
+
+export const PersonalizedModuleLevel = {
+  beginner: 'beginner',
+  intermediate: 'intermediate',
+} as const;
+
+export interface PersonalizedModule {
+  id: string;
+  title: string;
+  skillIds: string[];
+  level: PersonalizedModuleLevel;
+  objectives: string[];
+  relevance: string;
+  estimatedMinutes: number;
+  prerequisiteIds: string[];
+  content?: GeneratedLesson;
+  progress: GeneratedProgress;
+  history: GeneratedModuleVersion[];
+  reports: string[];
+}
+
+export type PersonalizedPlanSource = typeof PersonalizedPlanSource[keyof typeof PersonalizedPlanSource];
+
+
+export const PersonalizedPlanSource = {
+  live: 'live',
+  no_learning_needs: 'no_learning_needs',
+} as const;
+
+export interface PersonalizedPlan {
+  id: string;
+  sourceRevision: number;
+  createdAt: string;
+  introduction: string;
+  source: PersonalizedPlanSource;
+  modules: PersonalizedModule[];
+  clarifications: string[];
+}
+
+export interface LearningJob {
+  id: string;
+  role: string;
+  company: string;
+  revision: number;
+  sourceRevision: number;
+  updatedAt: string;
+  lastModuleId?: string;
+  snapshot: ReviewedSnapshot;
+  plans: PersonalizedPlan[];
+}
+
+export interface LearningJobSummary {
+  id: string;
+  role: string;
+  company: string;
+  updatedAt: string;
+  moduleCount: number;
+  completedCount: number;
+  lastModuleId?: string;
+}
+

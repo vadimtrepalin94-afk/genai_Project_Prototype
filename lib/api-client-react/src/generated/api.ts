@@ -28,6 +28,13 @@ import type {
   HealthStatus,
   ImportedJob,
   JobLinkInput,
+  LearningEvent,
+  LearningGeneration,
+  LearningJob,
+  LearningJobInput,
+  LearningJobSummary,
+  LearningJobUpdate,
+  LearningReport,
   SkillAnalysis
 } from './api.schemas';
 
@@ -57,6 +64,719 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   }
   return result;
 };
+
+export const getListLearningJobsUrl = () => {
+
+
+
+
+  return `/api/learning/jobs`
+}
+
+export const listLearningJobs = async ( options?: Parameters<typeof customFetch>[1]): Promise<LearningJobSummary[]> => {
+
+  return customFetch<LearningJobSummary[]>(getListLearningJobsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListLearningJobsQueryKey = () => {
+    return [
+    `/api/learning/jobs`
+    ] as const;
+    }
+
+
+export const getListLearningJobsQueryOptions = <TData = Awaited<ReturnType<typeof listLearningJobs>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listLearningJobs>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListLearningJobsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listLearningJobs>>> = ({ signal }) => listLearningJobs({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listLearningJobs>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListLearningJobsQueryResult = NonNullable<Awaited<ReturnType<typeof listLearningJobs>>>
+export type ListLearningJobsQueryError = ErrorType<unknown>
+
+
+
+export function useListLearningJobs<TData = Awaited<ReturnType<typeof listLearningJobs>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listLearningJobs>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListLearningJobsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getSaveLearningJobUrl = () => {
+
+
+
+
+  return `/api/learning/jobs`
+}
+
+export const saveLearningJob = async (learningJobInput: LearningJobInput, options?: Parameters<typeof customFetch>[1]): Promise<LearningJob> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<LearningJob>(getSaveLearningJobUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(learningJobInput)
+  }
+);}
+
+
+
+
+
+export const getSaveLearningJobMutationKey = () => ['saveLearningJob'] as const;
+
+export const getSaveLearningJobMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveLearningJob>>, TError,SaveLearningJobMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof saveLearningJob>>, TError,SaveLearningJobMutationVariables, TContext> => {
+
+const mutationKey = getSaveLearningJobMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof saveLearningJob>>, SaveLearningJobMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  saveLearningJob(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SaveLearningJobMutationResult = NonNullable<Awaited<ReturnType<typeof saveLearningJob>>>
+    export type SaveLearningJobMutationBody = BodyType<LearningJobInput>
+    export type SaveLearningJobMutationError = ErrorType<unknown>
+    export type SaveLearningJobMutationVariables = {data: BodyType<LearningJobInput>}
+
+    export const useSaveLearningJob = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveLearningJob>>, TError,SaveLearningJobMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof saveLearningJob>>,
+        TError,
+        SaveLearningJobMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSaveLearningJobMutationOptions(options));
+    }
+
+export const getGetLearningJobUrl = (jobId: string,) => {
+
+
+
+
+  return `/api/learning/jobs/${jobId}`
+}
+
+export const getLearningJob = async (jobId: string, options?: Parameters<typeof customFetch>[1]): Promise<LearningJob> => {
+
+  return customFetch<LearningJob>(getGetLearningJobUrl(jobId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetLearningJobQueryKey = (jobId: string,) => {
+    return [
+    `/api/learning/jobs/${jobId}`
+    ] as const;
+    }
+
+
+export const getGetLearningJobQueryOptions = <TData = Awaited<ReturnType<typeof getLearningJob>>, TError = ErrorType<unknown>>(jobId: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getLearningJob>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetLearningJobQueryKey(jobId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getLearningJob>>> = ({ signal }) => getLearningJob(jobId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: jobId !== null && jobId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getLearningJob>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetLearningJobQueryResult = NonNullable<Awaited<ReturnType<typeof getLearningJob>>>
+export type GetLearningJobQueryError = ErrorType<unknown>
+
+
+
+export function useGetLearningJob<TData = Awaited<ReturnType<typeof getLearningJob>>, TError = ErrorType<unknown>>(
+ jobId: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getLearningJob>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetLearningJobQueryOptions(jobId,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getUpdateLearningJobUrl = (jobId: string,) => {
+
+
+
+
+  return `/api/learning/jobs/${jobId}`
+}
+
+export const updateLearningJob = async (jobId: string,
+    learningJobUpdate: LearningJobUpdate, options?: Parameters<typeof customFetch>[1]): Promise<LearningJob> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<LearningJob>(getUpdateLearningJobUrl(jobId),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(learningJobUpdate)
+  }
+);}
+
+
+
+
+
+export const getUpdateLearningJobMutationKey = () => ['updateLearningJob'] as const;
+
+export const getUpdateLearningJobMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateLearningJob>>, TError,UpdateLearningJobMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateLearningJob>>, TError,UpdateLearningJobMutationVariables, TContext> => {
+
+const mutationKey = getUpdateLearningJobMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateLearningJob>>, UpdateLearningJobMutationVariables> = (props) => {
+          const {jobId,data} = props ?? {};
+
+          return  updateLearningJob(jobId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateLearningJobMutationResult = NonNullable<Awaited<ReturnType<typeof updateLearningJob>>>
+    export type UpdateLearningJobMutationBody = BodyType<LearningJobUpdate>
+    export type UpdateLearningJobMutationError = ErrorType<unknown>
+    export type UpdateLearningJobMutationVariables = {jobId: string;data: BodyType<LearningJobUpdate>}
+
+    export const useUpdateLearningJob = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateLearningJob>>, TError,UpdateLearningJobMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof updateLearningJob>>,
+        TError,
+        UpdateLearningJobMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateLearningJobMutationOptions(options));
+    }
+
+export const getDeleteLearningJobUrl = (jobId: string,) => {
+
+
+
+
+  return `/api/learning/jobs/${jobId}`
+}
+
+export const deleteLearningJob = async (jobId: string, options?: Parameters<typeof customFetch>[1]): Promise<void> => {
+
+  return customFetch<void>(getDeleteLearningJobUrl(jobId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeleteLearningJobMutationKey = () => ['deleteLearningJob'] as const;
+
+export const getDeleteLearningJobMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteLearningJob>>, TError,DeleteLearningJobMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteLearningJob>>, TError,DeleteLearningJobMutationVariables, TContext> => {
+
+const mutationKey = getDeleteLearningJobMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteLearningJob>>, DeleteLearningJobMutationVariables> = (props) => {
+          const {jobId} = props ?? {};
+
+          return  deleteLearningJob(jobId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteLearningJobMutationResult = NonNullable<Awaited<ReturnType<typeof deleteLearningJob>>>
+
+    export type DeleteLearningJobMutationError = ErrorType<unknown>
+    export type DeleteLearningJobMutationVariables = {jobId: string}
+
+    export const useDeleteLearningJob = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteLearningJob>>, TError,DeleteLearningJobMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deleteLearningJob>>,
+        TError,
+        DeleteLearningJobMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeleteLearningJobMutationOptions(options));
+    }
+
+export const getGenerateLearningPlanUrl = (jobId: string,) => {
+
+
+
+
+  return `/api/learning/jobs/${jobId}/plan`
+}
+
+export const generateLearningPlan = async (jobId: string,
+    learningGeneration: LearningGeneration, options?: Parameters<typeof customFetch>[1]): Promise<LearningJob> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<LearningJob>(getGenerateLearningPlanUrl(jobId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(learningGeneration)
+  }
+);}
+
+
+
+
+
+export const getGenerateLearningPlanMutationKey = () => ['generateLearningPlan'] as const;
+
+export const getGenerateLearningPlanMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof generateLearningPlan>>, TError,GenerateLearningPlanMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof generateLearningPlan>>, TError,GenerateLearningPlanMutationVariables, TContext> => {
+
+const mutationKey = getGenerateLearningPlanMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof generateLearningPlan>>, GenerateLearningPlanMutationVariables> = (props) => {
+          const {jobId,data} = props ?? {};
+
+          return  generateLearningPlan(jobId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type GenerateLearningPlanMutationResult = NonNullable<Awaited<ReturnType<typeof generateLearningPlan>>>
+    export type GenerateLearningPlanMutationBody = BodyType<LearningGeneration>
+    export type GenerateLearningPlanMutationError = ErrorType<unknown>
+    export type GenerateLearningPlanMutationVariables = {jobId: string;data: BodyType<LearningGeneration>}
+
+    export const useGenerateLearningPlan = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof generateLearningPlan>>, TError,GenerateLearningPlanMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof generateLearningPlan>>,
+        TError,
+        GenerateLearningPlanMutationVariables,
+        TContext
+      > => {
+      return useMutation(getGenerateLearningPlanMutationOptions(options));
+    }
+
+export const getGenerateLearningModuleUrl = (jobId: string,
+    moduleId: string,) => {
+
+
+
+
+  return `/api/learning/jobs/${jobId}/modules/${moduleId}/generate`
+}
+
+export const generateLearningModule = async (jobId: string,
+    moduleId: string,
+    learningGeneration: LearningGeneration, options?: Parameters<typeof customFetch>[1]): Promise<LearningJob> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<LearningJob>(getGenerateLearningModuleUrl(jobId,moduleId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(learningGeneration)
+  }
+);}
+
+
+
+
+
+export const getGenerateLearningModuleMutationKey = () => ['generateLearningModule'] as const;
+
+export const getGenerateLearningModuleMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof generateLearningModule>>, TError,GenerateLearningModuleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof generateLearningModule>>, TError,GenerateLearningModuleMutationVariables, TContext> => {
+
+const mutationKey = getGenerateLearningModuleMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof generateLearningModule>>, GenerateLearningModuleMutationVariables> = (props) => {
+          const {jobId,moduleId,data} = props ?? {};
+
+          return  generateLearningModule(jobId,moduleId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type GenerateLearningModuleMutationResult = NonNullable<Awaited<ReturnType<typeof generateLearningModule>>>
+    export type GenerateLearningModuleMutationBody = BodyType<LearningGeneration>
+    export type GenerateLearningModuleMutationError = ErrorType<unknown>
+    export type GenerateLearningModuleMutationVariables = {jobId: string;moduleId: string;data: BodyType<LearningGeneration>}
+
+    export const useGenerateLearningModule = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof generateLearningModule>>, TError,GenerateLearningModuleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof generateLearningModule>>,
+        TError,
+        GenerateLearningModuleMutationVariables,
+        TContext
+      > => {
+      return useMutation(getGenerateLearningModuleMutationOptions(options));
+    }
+
+export const getRecordLearningEventUrl = (jobId: string,
+    moduleId: string,) => {
+
+
+
+
+  return `/api/learning/jobs/${jobId}/modules/${moduleId}/events`
+}
+
+export const recordLearningEvent = async (jobId: string,
+    moduleId: string,
+    learningEvent: LearningEvent, options?: Parameters<typeof customFetch>[1]): Promise<LearningJob> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<LearningJob>(getRecordLearningEventUrl(jobId,moduleId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(learningEvent)
+  }
+);}
+
+
+
+
+
+export const getRecordLearningEventMutationKey = () => ['recordLearningEvent'] as const;
+
+export const getRecordLearningEventMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recordLearningEvent>>, TError,RecordLearningEventMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof recordLearningEvent>>, TError,RecordLearningEventMutationVariables, TContext> => {
+
+const mutationKey = getRecordLearningEventMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof recordLearningEvent>>, RecordLearningEventMutationVariables> = (props) => {
+          const {jobId,moduleId,data} = props ?? {};
+
+          return  recordLearningEvent(jobId,moduleId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RecordLearningEventMutationResult = NonNullable<Awaited<ReturnType<typeof recordLearningEvent>>>
+    export type RecordLearningEventMutationBody = BodyType<LearningEvent>
+    export type RecordLearningEventMutationError = ErrorType<unknown>
+    export type RecordLearningEventMutationVariables = {jobId: string;moduleId: string;data: BodyType<LearningEvent>}
+
+    export const useRecordLearningEvent = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recordLearningEvent>>, TError,RecordLearningEventMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof recordLearningEvent>>,
+        TError,
+        RecordLearningEventMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRecordLearningEventMutationOptions(options));
+    }
+
+export const getReportLearningModuleUrl = (jobId: string,
+    moduleId: string,) => {
+
+
+
+
+  return `/api/learning/jobs/${jobId}/modules/${moduleId}/reports`
+}
+
+export const reportLearningModule = async (jobId: string,
+    moduleId: string,
+    learningReport: LearningReport, options?: Parameters<typeof customFetch>[1]): Promise<LearningJob> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<LearningJob>(getReportLearningModuleUrl(jobId,moduleId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(learningReport)
+  }
+);}
+
+
+
+
+
+export const getReportLearningModuleMutationKey = () => ['reportLearningModule'] as const;
+
+export const getReportLearningModuleMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reportLearningModule>>, TError,ReportLearningModuleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof reportLearningModule>>, TError,ReportLearningModuleMutationVariables, TContext> => {
+
+const mutationKey = getReportLearningModuleMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof reportLearningModule>>, ReportLearningModuleMutationVariables> = (props) => {
+          const {jobId,moduleId,data} = props ?? {};
+
+          return  reportLearningModule(jobId,moduleId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ReportLearningModuleMutationResult = NonNullable<Awaited<ReturnType<typeof reportLearningModule>>>
+    export type ReportLearningModuleMutationBody = BodyType<LearningReport>
+    export type ReportLearningModuleMutationError = ErrorType<unknown>
+    export type ReportLearningModuleMutationVariables = {jobId: string;moduleId: string;data: BodyType<LearningReport>}
+
+    export const useReportLearningModule = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reportLearningModule>>, TError,ReportLearningModuleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof reportLearningModule>>,
+        TError,
+        ReportLearningModuleMutationVariables,
+        TContext
+      > => {
+      return useMutation(getReportLearningModuleMutationOptions(options));
+    }
 
 export const getExtractDocumentUrl = () => {
 

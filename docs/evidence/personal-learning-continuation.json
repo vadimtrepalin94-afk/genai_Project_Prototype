@@ -1,0 +1,44 @@
+{
+  "executedAt": "2026-11-30T04:31:45.859Z",
+  "method": "Actual Chromium, real Clerk Backend-API-issued sign-in ticket exchanged by Clerk JS and cookie-authenticated app requests; real PostgreSQL and managed AI. Specific HTTP failure mocks labeled.",
+  "baselineInput": {
+    "job": "Fictional role: Optical Instrumentation Engineer at Example Photonics. Develop automated instrument-control routines in Python, acquire and analyze optical measurements, use statistical process control to monitor measurement repeatability, and document calibration and troubleshooting procedures. Familiarity with spectroscopic ellipsometry is preferred.",
+    "background": "Final-year chemistry PhD researching optical materials. I have hands-on spectroscopy, experimental design, optical alignment, and data analysis experience. I use Python to plot and fit data, but have not used it to control instruments. I have no formal statistical process control training. I have not stated whether I have experience with spectroscopic ellipsometry.",
+    "mode": "live",
+    "consent": true
+  },
+  "priorBaselineCommit": "783aff47e44f5937606659f1f3367897806bc819",
+  "cases": [
+    {
+      "test": "Real-service setup for remaining recovery checks",
+      "successCriterion": "Create a new synthetic owned job, genuine AI plan/lesson, and server-assessed completion.",
+      "result": "Pass",
+      "actual": {
+        "method": "New actual Clerk account/session, actual save/AI plan/AI lesson/API-graded attempts; private synthetic answer key used for setup only",
+        "restoredReviewedSnapshotFrom": "docs/evidence/personal-learning-browser-verified.json"
+      }
+    },
+    {
+      "test": "Generation failure, explicit regeneration and history",
+      "successCriterion": "Controlled failed generation preserves completion/content; actual explicit regeneration archives prior work.",
+      "result": "Fail",
+      "actual": {
+        "error": "locator.fill: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"input-report-reason\"]:visible')\u001b[22m\n"
+      }
+    }
+  ],
+  "reusedChecks": {
+    "file": "docs/evidence/personal-learning-browser-verified.json",
+    "passed": [
+      "Guest import and exact non-sample live analysis",
+      "Real sign-in, explicit save and failure recovery",
+      "Actual personalized AI plan and on-demand module",
+      "Interactive attempts, hints, support and assessed completion",
+      "Reload, independent session and stable content",
+      "Different-account and signed-out isolation"
+    ],
+    "note": "Unchanged checks are not rerun. Continuation setup below uses real services, not mocked auth or fabricated completion."
+  },
+  "finishedAt": "2026-11-30T04:32:25.468Z",
+  "syntheticAccountsRemoved": 2
+}

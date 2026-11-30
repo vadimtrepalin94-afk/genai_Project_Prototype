@@ -1,0 +1,33 @@
+
+> @workspace/spc-learning-slice@0.0.0 build /home/runner/workspace/artifacts/spc-learning-slice
+> vite build --config vite.config.ts
+
+vite v7.3.6 building client environment for production...
+transforming...
+✓ 242 modules transformed.
+[esbuild css minify]
+▲ [WARNING] Unexpected "=" [css-syntax-error]
+
+    <stdin>:2854:56:
+      2854 │   .\[data-testid\=\"\$\{id\}\"\]\:visible:is(data-testid="${id}") {
+           ╵                                                         ^
+
+
+▲ [WARNING] Unexpected "^" [css-syntax-error]
+
+    <stdin>:2857:65:
+      2857 │ ...utton-confirm-\"\]\:visible:is(data-testid^="button-confirm-") {
+           ╵                                              ^
+
+
+rendering chunks...
+computing gzip size...
+dist/public/index.html                   1.83 kB │ gzip:   0.70 kB
+dist/public/assets/index-D_hEDMSg.css  118.85 kB │ gzip:  20.50 kB
+dist/public/assets/index-CSWoUzHL.js   515.46 kB │ gzip: 154.11 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.03s

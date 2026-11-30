@@ -4,11 +4,11 @@ A focused educational prototype for laboratory STEM PhD students reviewing AI sk
 
 ## Milestone scope
 
-This is the First Working Slice for a Current State of Generative AI semester project. The user authorized live-AI analysis and reviewed input alternatives: pasted text, transient PDF/DOCX/TXT extraction, public job-link import, optional supplemental cover letter, correctable findings/plans, and protected Start over. Preserve prepared SPC practice and prior evaluation evidence. Do not add accounts, payments, a database, permanent learner profiles, instrument simulation, or a large course catalog. Public URL retrieval is not a job-board account integration. Do not publish or push without a new user request.
+This is the First Working Slice semester project, now explicitly expanded by the user to real sign-in, owner-scoped saved jobs/plans/progress and on-demand AI-generated interactive modules. Preserve live analysis, transient PDF/DOCX/TXT extraction, public job-link import, cover context, corrections, prepared sample/SPC activities and all earlier evidence. Use the existing managed AI and PostgreSQL; do not purchase/upgrade services. No payments, instrument operation, arbitrary learner code execution or large catalog. Do not publish or push without a new request.
 
 The audience is final-year laboratory STEM PhD students transitioning into industry; avoid overstating their experience or suggesting certification or workplace competence. The title is descriptive and provisional, not an approved brand.
 
-**Why:** the user wants three focused improvements to the existing educational slice, not a production learning platform.
+**Why:** the user wants a focused personalized first version, not an unrelated production platform or claims of workplace competence.
 
 See `README.md` for use, limitations, references, and observed test results. Keep it suitable for the user's existing public GitHub repository; do not create or replace a repository.
 
@@ -19,8 +19,10 @@ See `README.md` for use, limitations, references, and observed test results. Kee
 - `pnpm --filter @workspace/spc-learning-slice typecheck` — app type check.
 - `node --test artifacts/spc-learning-slice/tests/logic.test.mjs` — deterministic rule checks.
 - `pnpm --filter @workspace/spc-learning-slice test` — 7 original rules plus DOM/safety tests; no live calls.
-- Live mode uses Replit-managed OpenAI server configuration. Never expose values. Prepared mode does not call the provider. No database is used.
+- Live analysis/plans/modules use Replit-managed OpenAI. Real sign-in uses managed Clerk; saved learning uses PostgreSQL. Never expose keys, tickets or cookies. Prepared analysis/practice remains deterministic; separately requested plan/module generation is live AI.
 - Documents are transient server-memory inputs, never persistent files or raw logs. Synthetic fixtures only; generated document bytes belong under ignored `generated-artifacts/`.
+- Save only explicitly reviewed active texts, corrections and associated learning under the authenticated owner. No raw upload storage. Sign-in handoff is opt-in, temporary and account-bound, never silent saving or a cross-account draft transfer.
+- Generated modules save stable content and actual server-assessed progress. Regeneration must be explicit and preserve prior versions; unknown/known/rejected skills must not reappear as new deficits. Saving errors preserve recoverable work. Clearing a draft never deletes saved jobs.
 
 ## Stack
 

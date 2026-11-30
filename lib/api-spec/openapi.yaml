@@ -11,6 +11,123 @@ tags:
   - name: health
     description: Health operations
 paths:
+  /learning/jobs:
+    get:
+      operationId: listLearningJobs
+      responses:
+        "200":
+          description: Authenticated owner's jobs
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/LearningJobSummary" } }
+    post:
+      operationId: saveLearningJob
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LearningJobInput" }
+      responses:
+        "201":
+          description: Explicitly saved reviewed experience
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LearningJob" }
+  /learning/jobs/{jobId}:
+    parameters:
+      - { name: jobId, in: path, required: true, schema: { type: string } }
+    get:
+      operationId: getLearningJob
+      responses:
+        "200":
+          description: Owned job and stable plan/module history
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LearningJob" }
+    put:
+      operationId: updateLearningJob
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LearningJobUpdate" }
+      responses:
+        "200":
+          description: Saved or conflict without overwriting
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LearningJob" }
+    delete:
+      operationId: deleteLearningJob
+      responses:
+        "204": { description: Owned job and all nested learning deleted }
+  /learning/jobs/{jobId}/plan:
+    parameters:
+      - { name: jobId, in: path, required: true, schema: { type: string } }
+    post:
+      operationId: generateLearningPlan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LearningGeneration" }
+      responses:
+        "200":
+          description: Genuine AI plan or no remaining learning needs
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LearningJob" }
+  /learning/jobs/{jobId}/modules/{moduleId}/generate:
+    parameters:
+      - { name: jobId, in: path, required: true, schema: { type: string } }
+      - { name: moduleId, in: path, required: true, schema: { type: string } }
+    post:
+      operationId: generateLearningModule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LearningGeneration" }
+      responses:
+        "200":
+          description: Stable generated lesson; explicit replacement preserves history
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LearningJob" }
+  /learning/jobs/{jobId}/modules/{moduleId}/events:
+    parameters:
+      - { name: jobId, in: path, required: true, schema: { type: string } }
+      - { name: moduleId, in: path, required: true, schema: { type: string } }
+    post:
+      operationId: recordLearningEvent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LearningEvent" }
+      responses:
+        "200":
+          description: Owner's server-evaluated attempts and exact resume state
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LearningJob" }
+  /learning/jobs/{jobId}/modules/{moduleId}/reports:
+    parameters:
+      - { name: jobId, in: path, required: true, schema: { type: string } }
+      - { name: moduleId, in: path, required: true, schema: { type: string } }
+    post:
+      operationId: reportLearningModule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LearningReport" }
+      responses:
+        "200":
+          description: Saved content concern/rejection, not an externally sent report
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LearningJob" }
   /imports/document:
     post:
       operationId: extractDocument
@@ -262,4 +379,166 @@ components:
           type: string
       required:
         - status
+    ReviewedCorrection:
+      type: object
+      required: [status, level, addedExperience, reviewed]
+      properties:
+        status: { type: string, enum: [needs_learning, have_experience, unsure, reject] }
+        level: { type: string, enum: [beginner, intermediate] }
+        addedExperience: { type: string, maxLength: 2000 }
+        reviewed: { type: boolean }
+    ReviewedSnapshot:
+      type: object
+      required: [job, background, mode, analysis, corrections, practice]
+      properties:
+        job: { type: string, minLength: 1, maxLength: 12000 }
+        background: { type: string, minLength: 1, maxLength: 12000 }
+        coverLetter: { type: string, maxLength: 12000 }
+        mode: { type: string, enum: [live, prepared] }
+        analysis: { $ref: "#/components/schemas/SkillAnalysis" }
+        corrections:
+          type: object
+          additionalProperties: { $ref: "#/components/schemas/ReviewedCorrection" }
+        practice: { type: object, additionalProperties: true }
+    LearningJobInput:
+      type: object
+      required: [snapshot, consent]
+      properties:
+        role: { type: string, maxLength: 160 }
+        company: { type: string, maxLength: 160 }
+        snapshot: { $ref: "#/components/schemas/ReviewedSnapshot" }
+        consent: { type: boolean }
+    LearningJobUpdate:
+      allOf:
+        - $ref: "#/components/schemas/LearningJobInput"
+        - type: object
+          required: [expectedRevision]
+          properties:
+            expectedRevision: { type: integer, minimum: 1 }
+    LearningGeneration:
+      type: object
+      required: [expectedRevision, regenerate, acknowledgeReset]
+      properties:
+        expectedRevision: { type: integer, minimum: 1 }
+        regenerate: { type: boolean }
+        acknowledgeReset: { type: boolean }
+    LearningEvent:
+      type: object
+      required: [expectedRevision, action]
+      properties:
+        expectedRevision: { type: integer, minimum: 1 }
+        action: { type: string, enum: [open, select, answer, hint, simpler] }
+        exerciseId: { type: string }
+        choiceId: { type: string }
+    LearningReport:
+      type: object
+      required: [expectedRevision, reason, reject]
+      properties:
+        expectedRevision: { type: integer, minimum: 1 }
+        reason: { type: string, minLength: 3, maxLength: 1200 }
+        reject: { type: boolean }
+    ExerciseChoice:
+      type: object
+      required: [id, text]
+      properties:
+        id: { type: string }
+        text: { type: string }
+    GeneratedExercise:
+      type: object
+      required: [id, kind, prompt, choices, hints, optional, objectiveIndexes]
+      properties:
+        id: { type: string }
+        kind: { type: string, enum: [knowledge, scenario] }
+        prompt: { type: string }
+        choices: { type: array, items: { $ref: "#/components/schemas/ExerciseChoice" } }
+        hints: { type: array, items: { type: string } }
+        optional: { type: boolean }
+        objectiveIndexes: { type: array, items: { type: integer } }
+    GeneratedLesson:
+      type: object
+      required: [explanation, workedExample, simplerExplanation, completionSummary, exercises]
+      properties:
+        explanation: { type: string }
+        workedExample: { type: string }
+        simplerExplanation: { type: string }
+        completionSummary: { type: string }
+        exercises: { type: array, items: { $ref: "#/components/schemas/GeneratedExercise" } }
+    ExerciseAttemptState:
+      type: object
+      required: [attempts, correct, hintsUsed, feedback]
+      properties:
+        selectedId: { type: string }
+        attempts: { type: integer }
+        correct: { type: boolean }
+        hintsUsed: { type: integer }
+        feedback: { type: string }
+    GeneratedProgress:
+      type: object
+      required: [exercises, completed, simplerShown, rejected]
+      properties:
+        currentExerciseId: { type: string }
+        exercises:
+          type: object
+          additionalProperties: { $ref: "#/components/schemas/ExerciseAttemptState" }
+        completed: { type: boolean }
+        simplerShown: { type: boolean }
+        rejected: { type: boolean }
+    GeneratedModuleVersion:
+      type: object
+      required: [archivedAt, content, progress]
+      properties:
+        archivedAt: { type: string }
+        content: { $ref: "#/components/schemas/GeneratedLesson" }
+        progress: { $ref: "#/components/schemas/GeneratedProgress" }
+    PersonalizedModule:
+      type: object
+      required: [id, title, skillIds, level, objectives, relevance, estimatedMinutes, prerequisiteIds, progress, history, reports]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        skillIds: { type: array, items: { type: string } }
+        level: { type: string, enum: [beginner, intermediate] }
+        objectives: { type: array, items: { type: string } }
+        relevance: { type: string }
+        estimatedMinutes: { type: integer }
+        prerequisiteIds: { type: array, items: { type: string } }
+        content: { $ref: "#/components/schemas/GeneratedLesson" }
+        progress: { $ref: "#/components/schemas/GeneratedProgress" }
+        history: { type: array, items: { $ref: "#/components/schemas/GeneratedModuleVersion" } }
+        reports: { type: array, items: { type: string } }
+    PersonalizedPlan:
+      type: object
+      required: [id, sourceRevision, createdAt, introduction, source, modules, clarifications]
+      properties:
+        id: { type: string }
+        sourceRevision: { type: integer }
+        createdAt: { type: string }
+        introduction: { type: string }
+        source: { type: string, enum: [live, no_learning_needs] }
+        modules: { type: array, items: { $ref: "#/components/schemas/PersonalizedModule" } }
+        clarifications: { type: array, items: { type: string } }
+    LearningJob:
+      type: object
+      required: [id, role, company, revision, sourceRevision, updatedAt, snapshot, plans]
+      properties:
+        id: { type: string }
+        role: { type: string }
+        company: { type: string }
+        revision: { type: integer }
+        sourceRevision: { type: integer }
+        updatedAt: { type: string }
+        lastModuleId: { type: string }
+        snapshot: { $ref: "#/components/schemas/ReviewedSnapshot" }
+        plans: { type: array, items: { $ref: "#/components/schemas/PersonalizedPlan" } }
+    LearningJobSummary:
+      type: object
+      required: [id, role, company, updatedAt, moduleCount, completedCount]
+      properties:
+        id: { type: string }
+        role: { type: string }
+        company: { type: string }
+        updatedAt: { type: string }
+        moduleCount: { type: integer }
+        completedCount: { type: integer }
+        lastModuleId: { type: string }
 
