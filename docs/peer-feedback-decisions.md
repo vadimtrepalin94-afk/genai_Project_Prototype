@@ -27,6 +27,12 @@ Replit Agent assisted with code, interface design, API contracts, state/storage 
 
 ## Pending human deliverables
 
+### Additional user-observed revision problems
+
+The latest feedback reported resume-led omissions, arbitrary short review lists, shallow quiz-only modules, missing completion summaries and implausible distractors. These are reported product observations, not a new usability study run by Agent. Decisions, predeclared evaluation criteria, actual failures, content-quality inspection and subsequent outcomes are recorded in [the job-first/progressive-training revision](requirement-training-revision.md). The original feedback and historical evaluation evidence remain intact.
+
+New AI work includes job-only requirement inventory before learner comparison, progressive outlines/sections and a separate model critique of question quality. Server rules enforce reviewed scope, persistent order, section prerequisites and actual-attempt completion. Short explanations use displayed keyword criteria, not semantic AI marking; model critique is not expert validation.
+
 - Demonstration video for this revision: **pending**.
 - Human usability testing of this revision, including beginner/mobile tasks: **pending**.
 - Expert validation of AI learning recommendations: **pending**.

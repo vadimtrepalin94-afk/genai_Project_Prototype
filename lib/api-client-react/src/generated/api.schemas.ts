@@ -101,6 +101,22 @@ export interface AnalysisError {
   fields?: AnalysisErrorFields;
 }
 
+export type SkillFindingBasis = typeof SkillFindingBasis[keyof typeof SkillFindingBasis];
+
+
+export const SkillFindingBasis = {
+  explicit: 'explicit',
+  inferred: 'inferred',
+} as const;
+
+export type SkillFindingRequirementType = typeof SkillFindingRequirementType[keyof typeof SkillFindingRequirementType];
+
+
+export const SkillFindingRequirementType = {
+  skill: 'skill',
+  eligibility: 'eligibility',
+} as const;
+
 export type SkillFindingImportance = typeof SkillFindingImportance[keyof typeof SkillFindingImportance];
 
 
@@ -117,6 +133,7 @@ export const SkillFindingStatus = {
   potential_gap: 'potential_gap',
   transferable: 'transferable',
   unknown: 'unknown',
+  demonstrated: 'demonstrated',
 } as const;
 
 export type SkillFindingActivity = typeof SkillFindingActivity[keyof typeof SkillFindingActivity];
@@ -128,6 +145,9 @@ export const SkillFindingActivity = {
 } as const;
 
 export interface SkillFinding {
+  category?: string;
+  basis?: SkillFindingBasis;
+  requirementType?: SkillFindingRequirementType;
   id: string;
   name: string;
   importance: SkillFindingImportance;
@@ -163,6 +183,17 @@ export interface HealthStatus {
   status: string;
 }
 
+export type ReviewedCorrectionExperience = typeof ReviewedCorrectionExperience[keyof typeof ReviewedCorrectionExperience];
+
+
+export const ReviewedCorrectionExperience = {
+  none: 'none',
+  some: 'some',
+  proficient: 'proficient',
+  unconfirmed: 'unconfirmed',
+  irrelevant: 'irrelevant',
+} as const;
+
 export type ReviewedCorrectionStatus = typeof ReviewedCorrectionStatus[keyof typeof ReviewedCorrectionStatus];
 
 
@@ -182,6 +213,8 @@ export const ReviewedCorrectionLevel = {
 } as const;
 
 export interface ReviewedCorrection {
+  experience?: ReviewedCorrectionExperience;
+  practiceRequested?: boolean;
   status: ReviewedCorrectionStatus;
   level: ReviewedCorrectionLevel;
   /** @maxLength 2000 */
@@ -235,6 +268,8 @@ export type LearningJobUpdate = LearningJobInput & {
 };
 
 export interface LearningGeneration {
+  sectionId?: string;
+  skillIds?: string[];
   /** @minimum 1 */
   expectedRevision: number;
   regenerate: boolean;
@@ -253,6 +288,8 @@ export const LearningEventAction = {
 } as const;
 
 export interface LearningEvent {
+  /** @maxLength 3000 */
+  responseText?: string;
   /** @minimum 1 */
   expectedRevision: number;
   action: LearningEventAction;
@@ -276,6 +313,15 @@ export interface ExerciseChoice {
   text: string;
 }
 
+export type GeneratedExerciseInteraction = typeof GeneratedExerciseInteraction[keyof typeof GeneratedExerciseInteraction];
+
+
+export const GeneratedExerciseInteraction = {
+  single_choice: 'single_choice',
+  sequencing: 'sequencing',
+  short_explanation: 'short_explanation',
+} as const;
+
 export type GeneratedExerciseKind = typeof GeneratedExerciseKind[keyof typeof GeneratedExerciseKind];
 
 
@@ -285,6 +331,8 @@ export const GeneratedExerciseKind = {
 } as const;
 
 export interface GeneratedExercise {
+  interaction?: GeneratedExerciseInteraction;
+  assessmentCriteria?: string[];
   id: string;
   kind: GeneratedExerciseKind;
   prompt: string;
@@ -294,7 +342,18 @@ export interface GeneratedExercise {
   objectiveIndexes: number[];
 }
 
+export interface LessonSection {
+  id: string;
+  title: string;
+  explanation: string;
+  workedExample: string;
+  simplerExplanation: string;
+  takeaways: string;
+  exerciseIds: string[];
+}
+
 export interface GeneratedLesson {
+  sections?: LessonSection[];
   explanation: string;
   workedExample: string;
   simplerExplanation: string;
@@ -303,6 +362,10 @@ export interface GeneratedLesson {
 }
 
 export interface ExerciseAttemptState {
+  firstAttemptCorrect?: boolean;
+  firstAttemptHints?: number;
+  responseText?: string;
+  optionFeedback?: string[];
   selectedId?: string;
   attempts: number;
   correct: boolean;
@@ -334,7 +397,16 @@ export const PersonalizedModuleLevel = {
   intermediate: 'intermediate',
 } as const;
 
+export interface ModuleSectionOutline {
+  id: string;
+  title: string;
+  objectives: string[];
+  prerequisites: string[];
+  purpose: string;
+}
+
 export interface PersonalizedModule {
+  outline?: ModuleSectionOutline[];
   id: string;
   title: string;
   skillIds: string[];
@@ -358,6 +430,7 @@ export const PersonalizedPlanSource = {
 } as const;
 
 export interface PersonalizedPlan {
+  backlog?: string[];
   id: string;
   sourceRevision: number;
   createdAt: string;

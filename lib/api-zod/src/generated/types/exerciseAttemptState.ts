@@ -7,6 +7,10 @@
  */
 
 export interface ExerciseAttemptState {
+  firstAttemptCorrect?: boolean;
+  firstAttemptHints?: number;
+  responseText?: string;
+  optionFeedback?: string[];
   selectedId?: string;
   attempts: number;
   correct: boolean;

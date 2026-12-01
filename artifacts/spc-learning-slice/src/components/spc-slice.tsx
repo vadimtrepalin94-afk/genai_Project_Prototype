@@ -18,7 +18,7 @@ import {
   type Experience, type Question, type Route,
 } from "@/lib/spc";
 import {
-  buildLearningPlan, initialCorrections,
+  EXPERIENCE, buildLearningPlan, categoryOf, experienceLabel, experiencePatch, initialCorrections, isEligibility,
   type Correction, type Corrections, type Level, type UserStatus,
 } from "@/lib/learning-plan";
 
@@ -29,8 +29,8 @@ type ReqErr = { message: string; code?: string; status?: number; fields?: { job?
 const freshQ = (): QS => ({ diag: emptyQ, introObs: emptyQ, introAct: emptyQ, chal: emptyQ });
 const STEPS = ["Target job and background", "Review and correct findings", "Learning plan", "Review practice"];
 const routeName = (r: Route) => (r === "intro" ? "Introduction to control-chart signals" : "Challenge: control limits vs. specifications");
-const IMP: Record<SkillFinding["importance"], string> = { required: "Required", preferred: "Preferred", unclear: "Importance unclear" };
-const AI_STATUS: Record<SkillFinding["status"], string> = { potential_gap: "Potential gap", transferable: "Transferable", unknown: "Unknown, not stated" };
+const IMP: Record<SkillFinding["importance"], string> = { required: "Required", preferred: "Preferred", unclear: "Importance unspecified" };
+const AI_STATUS: Record<SkillFinding["status"], string> = { potential_gap: "Reported lack, awaiting your confirmation", transferable: "Partial / transferable evidence", unknown: "Experience not yet confirmed", demonstrated: "Demonstrated evidence (self-reported)" };
 const USER_STATUS: [UserStatus, string, string][] = [
   ["needs_learning", "Needs learning", "Add to my learning plan"],
   ["have_experience", "I have experience", "Show as a transferable strength"],
@@ -225,7 +225,7 @@ export function SpcSlice({ initialSnapshot, onSnapshotChange, accessory, context
   // Corrections
   const setC = (id: string, p: Partial<Correction>) => {
     const f = analysis?.skills.find((x) => x.id === id);
-    if (f?.activity === "spc" && p.status && p.status !== corr[id]?.status) resetPractice();
+    if (f?.activity === "spc" && ((p.status && p.status !== corr[id]?.status) || (p.practiceRequested !== undefined && p.practiceRequested !== corr[id]?.practiceRequested))) resetPractice();
     setCorr((c) => ({ ...c, [id]: { ...c[id], ...p } }));
   };
 
@@ -264,6 +264,86 @@ export function SpcSlice({ initialSnapshot, onSnapshotChange, accessory, context
   );
 
   const reviewedCount = analysis ? analysis.skills.filter((f) => corr[f.id]?.reviewed).length : 0;
+  const groups = useMemo(() => {
+    const m = new Map<string, SkillFinding[]>();
+    (analysis?.skills ?? []).forEach((f) => { const k = categoryOf(f); m.set(k, [...(m.get(k) ?? []), f]); });
+    return [...m.entries()].sort((a, b) => (a[0] === "Other" ? 1 : b[0] === "Other" ? -1 : 0));
+  }, [analysis]);
+  const confirmedLabel = (c: Correction) => {
+    const e = experienceLabel(c.experience);
+    if (!e) return USER_STATUS.find((s) => s[0] === c.status)?.[1];
+    return c.experience === "some" && c.practiceRequested ? `${e}, practice requested` : e;
+  };
+
+  const renderFinding = (f: SkillFinding) => {
+    const c = corr[f.id]; if (!c) return null;
+    const elig = isEligibility(f);
+    const legacy = !c.experience;
+    const showLevel = !elig && (c.status === "needs_learning" || (c.experience === "some" && c.practiceRequested));
+    return (
+      <article key={f.id} className={`finding${c.reviewed ? " done" : ""}${c.status === "reject" ? " rejected" : ""}${elig ? " elig" : ""}`} aria-labelledby={`fn-${f.id}`} data-testid={`card-finding-${f.id}`}>
+        <header>
+          <h3 id={`fn-${f.id}`}>{f.name}</h3>
+          {elig && <span className="chip eligchip" data-testid={`text-eligibility-${f.id}`}>Eligibility requirement · not trainable here</span>}
+          <span className={`chip imp-${f.importance}`}>{IMP[f.importance]}</span>
+          {f.basis && <span className={`chip basis-${f.basis}`} data-testid={`text-basis-${f.id}`}>{f.basis === "explicit" ? "Explicit in posting" : "Inferred by analysis"}</span>}
+          <span className="chip">{analysis?.source === "live" ? "AI" : "Prepared"}: {AI_STATUS[f.status]}</span>
+          {f.activity === "spc" && !elig && <span className="chip spc">Interactive SPC practice available</span>}
+        </header>
+        <dl>
+          <dt>Job says</dt><dd><blockquote>{f.jobQuote || "Not stated"}</blockquote></dd>
+          <dt>Background says</dt><dd>{f.backgroundQuote ? <blockquote>{f.backgroundQuote}</blockquote> : <span className="sub" data-testid={`text-not-stated-${f.id}`}>Not stated</span>}</dd>
+          <dt>Rationale</dt><dd>{f.rationale}</dd>
+          {f.clarification && <><dt>To clarify</dt><dd>{f.clarification}</dd></>}
+        </dl>
+        {elig && <p className="sub">Eligibility items (such as authorization, clearance or a degree) are listed separately and never become training modules.</p>}
+        <fieldset disabled={c.reviewed}>
+          <legend>Your experience with {f.name}</legend>
+          {legacy && <p className="sub" data-testid={`text-legacy-status-${f.id}`}>Saved before experience levels existed: currently "{USER_STATUS.find((s) => s[0] === c.status)?.[1]}". Choosing a level below is optional and refines it.</p>}
+          <div className="seg seg5">
+            {EXPERIENCE.map(([v, l, d]) => (
+              <label key={v} className={`opt${c.experience === v ? " sel" : ""}`}>
+                <input type="radio" name={`xp-${f.id}`} checked={c.experience === v} onChange={() => setC(f.id, experiencePatch(v, c))} data-testid={`radio-experience-${f.id}-${v}`} />
+                <span><strong>{l}</strong><br /><span className="sub">{elig && v === "none" ? "Recorded as unmet; not a learning module" : d}</span></span>
+              </label>
+            ))}
+          </div>
+          {c.experience === "some" && !elig && (
+            <label className="check practice" data-testid={`label-practice-${f.id}`}>
+              <input type="checkbox" checked={!!c.practiceRequested} onChange={(e) => setC(f.id, { practiceRequested: e.target.checked })} data-testid={`checkbox-practice-${f.id}`} />
+              <span>I would like practice on this anyway. It stays recorded as experience I have, not as a gap.</span>
+            </label>
+          )}
+          {showLevel && (
+            <div className="inline-choice">
+              <span className="lbl-inline">Learning level</span>
+              {(["beginner", "intermediate"] as Level[]).map((lv) => (
+                <label key={lv} className={`pill${c.level === lv ? " sel" : ""}`}>
+                  <input type="radio" name={`lv-${f.id}`} checked={c.level === lv} onChange={() => setC(f.id, { level: lv })} data-testid={`radio-level-${f.id}-${lv}`} />
+                  {lv === "beginner" ? "Beginner" : "Intermediate"}
+                </label>
+              ))}
+            </div>
+          )}
+          {(
+            <>
+              <label htmlFor={`add-${f.id}`}>Explain this correction or add experience (optional; saved only if you save this job)</label>
+              <textarea id={`add-${f.id}`} className="small" value={c.addedExperience} onChange={(e) => setC(f.id, { addedExperience: e.target.value })} data-testid={`input-added-${f.id}`} />
+              {c.status === "needs_learning" && c.addedExperience.trim() && <p className="sub">If this shows you already have the experience, choose "Some experience" or "Already proficient" so it is not treated as a learning gap.</p>}
+            </>
+          )}
+        </fieldset>
+        <div className="row">
+          {c.reviewed ? (
+            <><span className="ok" data-testid={`text-confirmed-${f.id}`}>Confirmed: {confirmedLabel(c)}{!elig && c.experience === "none" ? " · learner-confirmed learning gap" : ""}</span>
+              <button type="button" className="btn alt sm" onClick={() => setC(f.id, { reviewed: false })} data-testid={`button-edit-${f.id}`}>Change</button></>
+          ) : (
+            <button type="button" className="btn sm" disabled={unreconciled > 0} onClick={() => setC(f.id, { reviewed: true })} data-testid={`button-confirm-${f.id}`}>Confirm this finding</button>
+          )}
+        </div>
+      </article>
+    );
+  };
   const errFieldJob = localErr.job ?? reqErr?.fields?.job;
   const errFieldBg = localErr.background ?? reqErr?.fields?.background;
   const errFieldCover = localErr.coverLetter ?? reqErr?.fields?.coverLetter;
@@ -385,68 +465,26 @@ export function SpcSlice({ initialSnapshot, onSnapshotChange, accessory, context
             <h3>Role summary</h3>
             <p data-testid="text-role-summary">{analysis.roleSummary}</p>
             {analysis.notes.length > 0 && <ul className="sub" data-testid="list-notes">{analysis.notes.map((n, i) => <li key={i}>{n}</li>)}</ul>}
-            <p className="note">Missing information is not a deficit. "Not stated" means the background did not mention it. Anything you add below is <strong>not sent to the AI</strong> after the initial analysis. It stays in this tab unless you are signed in and explicitly save this job.</p>
+            <p className="note">Missing information is not a deficit. "Not stated" means the background did not mention it. Your corrections and anything you add below are not sent anywhere while you review. They stay in this tab unless you sign in and explicitly save this job. Once saved, they are part of the reviewed snapshot that is sent to AI <strong>only when you explicitly ask it to generate a plan or a lesson</strong>.</p>
             {(coverNotes.length > 0 || analyzedLabels?.cover) && (
               <CoverLetterReview notes={coverNotes} sent={!!analyzedLabels?.cover} reconciled={reconciled} onReconcile={(i, v) => setReconciled((r) => ({ ...r, [i]: v }))} />
             )}
             {unreconciled > 0 && <p className="note warn" role="status" data-testid="text-reconcile-needed">{unreconciled} cover-letter contradiction{unreconciled > 1 ? "s" : ""} to reconcile before you confirm findings.</p>}
-            <p className="progress-line" data-testid="text-reviewed-count">{reviewedCount} of {analysis.skills.length} findings confirmed</p>
+            <p className="progress-line" data-testid="text-reviewed-count">{reviewedCount} of {analysis.skills.length} findings confirmed · {analysis.skills.length - reviewedCount} still to review</p>
+            <p className="sub">Choose as many findings as you need to; nothing limits how many you mark as learning needs. A manageable first plan is built later, and the rest stay visible as a backlog.</p>
 
             {analysis.skills.length === 0 && <p className="note" data-testid="text-no-findings">No skill findings were returned. Edit your sources and analyze again.</p>}
-            {analysis.skills.map((f) => {
-              const c = corr[f.id]; if (!c) return null;
+            {groups.map(([cat, list]) => {
+              const done = list.filter((f) => corr[f.id]?.reviewed).length;
               return (
-                <article key={f.id} className={`finding${c.reviewed ? " done" : ""}${c.status === "reject" ? " rejected" : ""}`} aria-labelledby={`fn-${f.id}`} data-testid={`card-finding-${f.id}`}>
-                  <header>
-                    <h3 id={`fn-${f.id}`}>{f.name}</h3>
-                    <span className={`chip imp-${f.importance}`}>{IMP[f.importance]}</span>
-                    <span className="chip">{analysis.source === "live" ? "AI" : "Prepared"}: {AI_STATUS[f.status]}</span>
-                    {f.activity === "spc" && <span className="chip spc">Interactive SPC practice available</span>}
-                  </header>
-                  <dl>
-                    <dt>Job says</dt><dd><blockquote>{f.jobQuote || "Not stated"}</blockquote></dd>
-                    <dt>Background says</dt><dd>{f.backgroundQuote ? <blockquote>{f.backgroundQuote}</blockquote> : <span className="sub" data-testid={`text-not-stated-${f.id}`}>Not stated</span>}</dd>
-                    <dt>Rationale</dt><dd>{f.rationale}</dd>
-                    {f.clarification && <><dt>To clarify</dt><dd>{f.clarification}</dd></>}
-                  </dl>
-                  <fieldset disabled={c.reviewed}>
-                    <legend>Your status for {f.name}</legend>
-                    <div className="seg">
-                      {USER_STATUS.map(([v, l, d]) => (
-                        <label key={v} className={`opt${c.status === v ? " sel" : ""}`}>
-                          <input type="radio" name={`st-${f.id}`} checked={c.status === v} onChange={() => setC(f.id, { status: v })} data-testid={`radio-status-${f.id}-${v}`} />
-                          <span><strong>{l}</strong><br /><span className="sub">{d}</span></span>
-                        </label>
-                      ))}
-                    </div>
-                    {c.status === "needs_learning" && (
-                      <div className="inline-choice">
-                        <span className="lbl-inline">Learning level</span>
-                        {(["beginner", "intermediate"] as Level[]).map((lv) => (
-                          <label key={lv} className={`pill${c.level === lv ? " sel" : ""}`}>
-                            <input type="radio" name={`lv-${f.id}`} checked={c.level === lv} onChange={() => setC(f.id, { level: lv })} data-testid={`radio-level-${f.id}-${lv}`} />
-                            {lv === "beginner" ? "Beginner" : "Intermediate"}
-                          </label>
-                        ))}
-                      </div>
-                    )}
-                    {c.status !== "reject" && (
-                      <>
-                        <label htmlFor={`add-${f.id}`}>Add your own experience (optional, stays local)</label>
-                        <textarea id={`add-${f.id}`} className="small" value={c.addedExperience} onChange={(e) => setC(f.id, { addedExperience: e.target.value })} data-testid={`input-added-${f.id}`} />
-                        {c.status === "needs_learning" && c.addedExperience.trim() && <p className="sub">If this shows you already have the experience, choose "I have experience" so it is not treated as a learning gap.</p>}
-                      </>
-                    )}
-                  </fieldset>
-                  <div className="row">
-                    {c.reviewed ? (
-                      <><span className="ok" data-testid={`text-confirmed-${f.id}`}>Confirmed: {USER_STATUS.find((s) => s[0] === c.status)?.[1]}</span>
-                        <button type="button" className="btn alt sm" onClick={() => setC(f.id, { reviewed: false })} data-testid={`button-edit-${f.id}`}>Change</button></>
-                    ) : (
-                      <button type="button" className="btn sm" disabled={unreconciled > 0} onClick={() => setC(f.id, { reviewed: true })} data-testid={`button-confirm-${f.id}`}>Confirm this finding</button>
-                    )}
-                  </div>
-                </article>
+                <details key={cat} className="inv-group" open={done < list.length || undefined} data-testid={`group-category-${cat}`}>
+                  <summary>
+                    <span className="inv-cat">{cat}</span>
+                    <span className="inv-count mono" data-testid={`text-group-count-${cat}`}>{done} reviewed · {list.length - done} unreviewed</span>
+                    <span className="inv-bar" aria-hidden="true"><span style={{ transform: `scaleX(${list.length ? done / list.length : 0})` }} /></span>
+                  </summary>
+                  {list.map((f) => renderFinding(f))}
+                </details>
               );
             })}
             <div className="row">
@@ -469,7 +507,7 @@ export function SpcSlice({ initialSnapshot, onSnapshotChange, accessory, context
                   <ol className="plan">
                     {plan.learning.map((it) => (
                       <li key={it.id} data-testid={`plan-learning-${it.id}`}>
-                        <div className="plan-h"><strong>{it.name}</strong> <span className={`chip imp-${it.importance}`}>{IMP[it.importance]}</span> <span className="chip">{it.level === "beginner" ? "Beginner" : "Intermediate"}</span></div>
+                        <div className="plan-h"><strong>{it.name}</strong> <span className={`chip imp-${it.importance}`}>{IMP[it.importance]}</span> <span className="chip">{it.level === "beginner" ? "Beginner" : "Intermediate"}</span>{it.voluntary && <span className="chip vol" data-testid={`text-voluntary-${it.id}`}>Voluntary practice · you have some experience</span>}</div>
                         <p><span className="k">Why it matters:</span> {it.relevance}</p>
                         {it.objectives.length > 0 && <><p className="k">Objectives</p><ul>{it.objectives.map((o, i) => <li key={i}>{o}</li>)}</ul></>}
                         {it.nextSteps.length > 0 && <><p className="k">Next steps</p><ul>{it.nextSteps.map((o, i) => <li key={i}>{o}</li>)}</ul></>}
@@ -490,11 +528,18 @@ export function SpcSlice({ initialSnapshot, onSnapshotChange, accessory, context
                 {plan.strengths.length > 0 && (<>
                   <h3>Transferable strengths</h3>
                   <ul className="plan-plain">{plan.strengths.map((s) => (
-                    <li key={s.id} data-testid={`plan-strength-${s.id}`}><strong>{s.name}</strong> <span className={`chip imp-${s.importance}`}>{IMP[s.importance]}</span>
+                    <li key={s.id} data-testid={`plan-strength-${s.id}`}><strong>{s.name}</strong> <span className={`chip imp-${s.importance}`}>{IMP[s.importance]}</span>{s.proficient && <span className="chip">Already proficient</span>}
                       {s.backgroundQuote && <p className="sub">From your background: "{s.backgroundQuote}"</p>}
                       {s.addedExperience && <p>Your evidence: {s.addedExperience}</p>}
                       {s.optionalSpcChallenge && <div className="row"><button type="button" className="btn alt sm" onClick={() => { setPhase("setup"); focusTop(); }} data-testid="button-optional-spc">Optional: try the SPC practice</button></div>}
                     </li>
+                  ))}</ul>
+                </>)}
+                {plan.eligibility.length > 0 && (<>
+                  <h3>Eligibility requirements (not training)</h3>
+                  <p className="sub">These are conditions of the role, not skills this app can teach. They are never added as modules.</p>
+                  <ul className="plan-plain">{plan.eligibility.map((e) => (
+                    <li key={e.id} data-testid={`plan-eligibility-${e.id}`}><strong>{e.name}</strong> <span className={`chip imp-${e.importance}`}>{IMP[e.importance]}</span> <span className="chip eligchip">{e.status === "have_experience" ? "You meet this" : e.status === "needs_learning" ? "Not met" : "To confirm"}</span>{e.jobQuote && <p className="sub">"{e.jobQuote}"</p>}</li>
                   ))}</ul>
                 </>)}
                 {plan.rejectedIds.length > 0 && <p className="sub" data-testid="text-rejected">{plan.rejectedIds.length} rejected finding{plan.rejectedIds.length > 1 ? "s" : ""} excluded.</p>}

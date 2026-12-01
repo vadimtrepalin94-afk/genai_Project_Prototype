@@ -7,6 +7,8 @@
  */
 
 export interface LearningGeneration {
+  sectionId?: string;
+  skillIds?: string[];
   /** @minimum 1 */
   expectedRevision: number;
   regenerate: boolean;

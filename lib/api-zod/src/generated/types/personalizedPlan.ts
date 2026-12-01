@@ -9,6 +9,7 @@ import type { PersonalizedModule } from './personalizedModule';
 import type { PersonalizedPlanSource } from './personalizedPlanSource';
 
 export interface PersonalizedPlan {
+  backlog?: string[];
   id: string;
   sourceRevision: number;
   createdAt: string;

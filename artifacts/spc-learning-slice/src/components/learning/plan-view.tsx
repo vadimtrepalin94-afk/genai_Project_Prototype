@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { moduleDone, summarizeModule } from "@/lib/module-summary";
 import { generateLearningPlan, recordLearningEvent, type LearningJob, type PersonalizedModule } from "@workspace/api-client-react";
 import {
   AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
@@ -10,6 +11,7 @@ import { fmtDate } from "@/lib/format";
 type Runner = ReturnType<typeof useJobRunner>;
 
 export function PlanView({ job, runner, onOpenSpc }: { job: LearningJob; runner: Runner; onOpenSpc: () => void }) {
+  const [chosen, setChosen] = useState<string[]>([]);
   const plans = job.plans;
   const current = [...plans].reverse().find((p) => p.sourceRevision === job.sourceRevision) ?? null;
   const [selPlan, setSelPlan] = useState<string | null>(null);
@@ -26,6 +28,18 @@ export function PlanView({ job, runner, onOpenSpc }: { job: LearningJob; runner:
     const res = await runner.run(regenerate ? "Generating a new plan version" : "Generating plan", (rev) => generateLearningPlan(job.id, { expectedRevision: rev, regenerate, acknowledgeReset: regenerate }));
     if (res) { setSelPlan(null); setSelMod(null); }
   };
+  const genNext = async () => {
+    if (!chosen.length) return;
+    const ids = chosen;
+    const res = await runner.run("Generating plan for chosen backlog", (rev) => { const body = { expectedRevision: rev, regenerate: false, acknowledgeReset: false, skillIds: ids }; return generateLearningPlan(job.id, body); });
+    if (res) { setChosen([]); setSelPlan(null); setSelMod(null); }
+  };
+  const openModuleId = (id: string) => { const m = plan?.modules.find((x) => x.id === id); if (m) pick(m); };
+  const openBacklog = () => setTimeout(() => document.getElementById("h-backlog")?.focus(), 0);
+  const skillName = (id: string) => job.snapshot.analysis.skills.find((s) => s.id === id)?.name ?? id;
+  const backlog = plan?.backlog ?? [];
+  const live = plan ? plan.modules : [];
+  const planComplete = live.length > 0 && live.every(moduleDone);
   const pick = (m: PersonalizedModule) => {
     setSelMod(m.id);
     setTimeout(() => document.getElementById(`mh-${m.id}`)?.focus(), 0);
@@ -45,7 +59,7 @@ export function PlanView({ job, runner, onOpenSpc }: { job: LearningJob; runner:
         <section className="card gen" data-testid="panel-generate-plan">
           <h2>{plans.length === 0 ? "Personalized learning plan" : "Your inputs changed"}</h2>
           <p>{plans.length === 0
-            ? "When you ask, AI builds a short plan (up to about three modules) from your saved reviewed job, background, cover letter and corrections. It may be wrong, and it only includes what your corrections mark as learning needs."
+            ? "When you ask, AI builds a short plan (up to about three modules) from your saved reviewed job, background, cover letter, corrections and notes; these are sent to AI only when you press the button. It may be wrong. It covers learning needs and requested practice, never eligibility requirements or anything you marked proficient; remaining needs stay in a visible backlog."
             : "Earlier plans were built from previous inputs. They stay viewable below but are not current recommendations."}</p>
           <button type="button" className="btn" disabled={pending} onClick={() => void genPlan(false)} data-testid="button-generate-plan-ai">
             {generating ? <><span className="pulse" aria-hidden="true" /> Generating plan…</> : plans.length === 0 ? "Generate my plan" : "Generate a plan for current inputs"}
@@ -91,19 +105,55 @@ export function PlanView({ job, runner, onOpenSpc }: { job: LearningJob; runner:
                 {plan.modules.map((m, i) => {
                   const ex = m.content?.exercises.filter((e) => !e.optional) ?? [];
                   const right = ex.filter((e) => m.progress.exercises[e.id]?.correct).length;
-                  const state = m.progress.rejected ? "Rejected" : m.progress.completed ? "Completed" : m.content ? `${right}/${ex.length} correct` : "Not generated";
+                  const full = moduleDone(m);
+                  const state = m.progress.rejected ? "Rejected" : full ? "Completed" : m.progress.completed ? "Partly done" : m.content ? `${right}/${ex.length} correct` : "Not generated";
                   return (
                     <li key={m.id}>
                       <button type="button" className={`modbtn${mod?.id === m.id ? " on" : ""}`} aria-pressed={mod?.id === m.id} onClick={() => pick(m)} data-testid={`button-module-${m.id}`}>
                         <span className="mono modn">{String(i + 1).padStart(2, "0")}</span>
                         <span className="modt">{m.title}<span className="sub">{m.level === "beginner" ? "Beginner" : "Intermediate"} · about {m.estimatedMinutes} min (estimate)</span></span>
-                        <span className={`modstate${m.progress.completed ? " done" : ""}${m.progress.rejected ? " warn" : ""}`}>{state}</span>
+                        <span className={`modstate${full ? " done" : ""}${m.progress.rejected ? " warn" : ""}`}>{state}</span>
                       </button>
                     </li>
                   );
                 })}
               </ol>
             </>
+          )}
+          {planComplete && (
+            <div className="complete plansum" role="status" data-testid="panel-plan-summary">
+              <h3>Plan complete</h3>
+              <p>Every selected module in this plan is fully completed.</p>
+              <ul>{live.map((m) => { const s = summarizeModule(m); return <li key={m.id}><strong>{m.title}</strong>: {s.objectivesPracticed.length} of {s.objectivesTotal} objectives practiced, {s.firstUnaided} correct first try without hints, {s.hintsTotal} hints used.</li>; })}</ul>
+              <p className="sub">{backlog.length ? "Recommended next: choose the next set from your backlog below." : "No learning needs remain in your backlog."} Practice here is not certification.</p>
+            </div>
+          )}
+          {backlog.length > 0 && (
+            <div className="backlog" data-testid="panel-backlog">
+              <h3 id="h-backlog" tabIndex={-1}>Backlog: confirmed needs not in this plan</h3>
+              <p className="sub">Kept so nothing you confirmed disappears. Pick any of them to build a new plan version for just those needs; this plan and its progress stay available as an earlier version, and anything you do not pick stays in the backlog.</p>
+              <ul className="bl-list">
+                {backlog.map((id) => {
+                  const f = job.snapshot.analysis.skills.find((s) => s.id === id);
+                  return (
+                    <li key={id}>
+                      <label className={`opt${chosen.includes(id) ? " sel" : ""}`}>
+                        <input type="checkbox" disabled={!isCurrent || pending} checked={chosen.includes(id)} onChange={(e) => setChosen((c) => e.target.checked ? [...c, id] : c.filter((x) => x !== id))} data-testid={`checkbox-backlog-${id}`} />
+                        <span><strong>{skillName(id)}</strong>{f && <span className="sub"> · {f.importance === "required" ? "Required" : f.importance === "preferred" ? "Preferred" : "Importance unclear"}{job.snapshot.corrections[id]?.practiceRequested ? " · voluntary practice" : ""}</span>}</span>
+                      </label>
+                    </li>
+                  );
+                })}
+              </ul>
+              {isCurrent ? (
+                <div className="row">
+                  <button type="button" className="btn" disabled={pending || chosen.length === 0} onClick={() => void genNext()} data-testid="button-start-next-set">
+                    {pending && runner.status.label === "Generating plan for chosen backlog" ? <><span className="pulse" aria-hidden="true" /> Generating…</> : `Start a plan with ${chosen.length || "the"} chosen need${chosen.length === 1 ? "" : "s"}`}
+                  </button>
+                  {chosen.length > 0 && <button type="button" className="btn ghost sm" onClick={() => setChosen([])} data-testid="button-clear-backlog">Clear choice</button>}
+                </div>
+              ) : <p className="sub">Select the current plan version to act on its backlog.</p>}
+            </div>
           )}
           {isCurrent && plan.id === current?.id && (
             <div className="row">
@@ -116,7 +166,7 @@ export function PlanView({ job, runner, onOpenSpc }: { job: LearningJob; runner:
 
       {plan && mod && (
         <section className="card" data-testid="panel-module">
-          <ModuleView key={`${plan.id}:${mod.id}:${mod.history.length}`} job={job} plan={plan} module={mod} isCurrent={isCurrent && plan.id === current?.id} runner={runner} />
+          <ModuleView key={`${plan.id}:${mod.id}:${mod.history.length}`} job={job} plan={plan} module={mod} isCurrent={isCurrent && plan.id === current?.id} runner={runner} onOpenModule={openModuleId} onOpenBacklog={openBacklog} />
         </section>
       )}
 

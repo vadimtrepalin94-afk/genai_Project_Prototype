@@ -1,0 +1,73 @@
+
+> @workspace/spc-learning-slice@0.0.0 test /home/runner/workspace/artifacts/spc-learning-slice
+> node --test tests/logic.test.mjs && vitest run --config vitest.config.ts
+
+✔ sample beginner's correct introductory answers are accepted (0.817575ms)
+✔ self-reported experience sets challenge independently of diagnostic (0.130475ms)
+✔ empty fields return helpful field-specific recovery (0.339372ms)
+✔ changed text is unsupported, rather than semantically analyzed (0.141425ms)
+✔ fictional values and supplied limits match the educational brief (0.645298ms)
+✔ all diagnostic answers get the specified recommendation (0.117563ms)
+✔ each question has one correct choice and distinct prepared feedback (0.245168ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 239.484085
+
+ RUN  v5.1.2 /home/runner/workspace/artifacts/spc-learning-slice
+
+
+ Test Files  6 passed (6)
+      Tests  66 passed (66)
+   Start at  03:06:39
+   Duration  6.93s (environment 62%, import 21%, tests 10%, transform 7%)
+
+Environment  jsdom was created 6 times · 10.02s total, 62% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+
+> @workspace/api-server@0.0.0 typecheck /home/runner/workspace/artifacts/api-server
+> tsc -p tsconfig.json --noEmit
+
+
+> @workspace/spc-learning-slice@0.0.0 typecheck /home/runner/workspace/artifacts/spc-learning-slice
+> tsc -p tsconfig.json --noEmit
+
+
+> @workspace/spc-learning-slice@0.0.0 build /home/runner/workspace/artifacts/spc-learning-slice
+> vite build --config vite.config.ts
+
+vite v7.3.6 building client environment for production...
+transforming...
+✓ 245 modules transformed.
+[esbuild css minify]
+▲ [WARNING] Unexpected "=" [css-syntax-error]
+
+    <stdin>:2854:56:
+      2854 │   .\[data-testid\=\"\$\{id\}\"\]\:visible:is(data-testid="${id}") {
+           ╵                                                         ^
+
+
+▲ [WARNING] Unexpected "^" [css-syntax-error]
+
+    <stdin>:2857:65:
+      2857 │ ...utton-confirm-\"\]\:visible:is(data-testid^="button-confirm-") {
+           ╵                                              ^
+
+
+rendering chunks...
+computing gzip size...
+dist/public/index.html                   1.83 kB │ gzip:   0.70 kB
+dist/public/assets/index-PXWMMR4r.css  123.07 kB │ gzip:  21.25 kB
+dist/public/assets/index-DLqrAO-v.js   542.34 kB │ gzip: 161.47 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.33s

@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useParams } from "wouter";
+import { Link, useParams, useSearch } from "wouter";
 import {
   useGetLearningJob, getGetLearningJobQueryKey, updateLearningJob, type LearningJob, type ReviewedSnapshot,
 } from "@workspace/api-client-react";
 import { SpcSlice } from "@/components/spc-slice";
 import { PlanView } from "@/components/learning/plan-view";
+import { ModuleSummaryView } from "@/components/learning/module-summary";
 import { SaveStatus } from "@/components/save-status";
 import { useJobRunner } from "@/hooks/use-job-runner";
 import { explain, toProblem } from "@/lib/api-problem";
@@ -48,7 +49,9 @@ export default function JobPage() {
 
 function JobWorkspace({ job, refetching }: { job: LearningJob; refetching: boolean }) {
   const runner = useJobRunner(job.id);
-  const [tab, setTab] = useState<"learn" | "edit">("learn");
+  const search = useSearch();
+  const [tab, setTab] = useState<"learn" | "summary" | "edit">(new URLSearchParams(search).get("view") === "summary" ? "summary" : "learn");
+  const curPlan = [...job.plans].reverse().find((p) => p.sourceRevision === job.sourceRevision) ?? null;
   const [editorEpoch, setEditorEpoch] = useState(0);
   const [editSnap, setEditSnap] = useState<ReviewedSnapshot | null>(job.snapshot);
   const [role, setRole] = useState(job.role);
@@ -115,12 +118,25 @@ function JobWorkspace({ job, refetching }: { job: LearningJob; refetching: boole
         </div>
         <div className="tabs" role="tablist" aria-label="Job sections">
           <button type="button" role="tab" id="t-learn" aria-selected={tab === "learn"} aria-controls="p-learn" className={tab === "learn" ? "on" : ""} onClick={() => setTab("learn")} data-testid="tab-learn">Plan and lessons</button>
+          <button type="button" role="tab" id="t-sum" aria-selected={tab === "summary"} aria-controls="p-sum" className={tab === "summary" ? "on" : ""} onClick={() => setTab("summary")} data-testid="tab-summary">Progress summary</button>
           <button type="button" role="tab" id="t-edit" aria-selected={tab === "edit"} aria-controls="p-edit" className={tab === "edit" ? "on" : ""} onClick={() => setTab("edit")} data-testid="tab-edit">
             Reviewed inputs and SPC practice{dirty && <span className="dirtydot" aria-label="unsaved changes" />}
           </button>
         </div>
         <div role="tabpanel" id="p-learn" aria-labelledby="t-learn" hidden={tab !== "learn"}>
           <PlanView job={job} runner={runner} onOpenSpc={() => setTab("edit")} />
+        </div>
+        <div role="tabpanel" id="p-sum" aria-labelledby="t-sum" hidden={tab !== "summary"} data-testid="panel-job-summary">
+          {!curPlan || curPlan.modules.length === 0 ? (
+            <section className="card empty"><h2>Nothing to summarize yet</h2><p>Generate a plan for the current inputs and work through a lesson; its summary appears here.</p>
+              <div className="row"><button type="button" className="btn alt" onClick={() => setTab("learn")} data-testid="button-summary-to-learn">Go to plan and lessons</button></div></section>
+          ) : (
+            <section className="card">
+              <h2>Progress summary</h2>
+              <p className="sub">For the current plan. Figures come from saved attempts only.</p>
+              {curPlan.modules.map((m) => <ModuleSummaryView key={m.id} module={m} plan={curPlan} onOpenModule={() => setTab("learn")} onOpenBacklog={() => setTab("learn")} />)}
+            </section>
+          )}
         </div>
       </div>
       <div role="tabpanel" id="p-edit" aria-labelledby="t-edit" hidden={tab !== "edit"}>

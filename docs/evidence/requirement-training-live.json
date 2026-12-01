@@ -1,0 +1,40 @@
+{
+  "executedAt": "2026-12-01T02:47:14.329Z",
+  "method": "Live managed OpenAI; actual API calls using real Clerk ticket-authenticated cookie sessions and PostgreSQL. Named browser checks use Chromium. Private synthetic answer keys read only inside runner to exercise grading, not learner knowledge.",
+  "input": {
+    "job": "Fictional role: Optical Process Development Engineer at Synthetic Photonics.\nRequired responsibilities:\nDevelop Python instrument-control routines.\nAcquire spectroscopy measurements.\nAlign optical systems.\nUse statistical process control to monitor repeatability.\nPerform gauge repeatability and reproducibility studies.\nMaintain calibration records.\nInvestigate root causes of unusual measurements.\nDesign experiments to compare process factors.\nQuery measurement records with SQL.\nVersion-control scripts with Git.\nWrite technical investigation reports.\nCollaborate with manufacturing engineers.\nApply laboratory chemical safety procedures.\nDevelop Python instrument-control routines.\nPreferred: use spectroscopic ellipsometry.\nEligibility: a degree in chemistry, physics or engineering.",
+    "background": "Synthetic final-year chemistry PhD with hands-on spectroscopy and optical alignment experience. I design experiments and analyze laboratory data. I have not stated experience with the other listed skills. I have no formal statistical process control training."
+  },
+  "criteriaDocument": "docs/requirement-training-revision.md",
+  "cases": [
+    {
+      "test": "Long posting limit",
+      "method": "actual API, no provider call expected",
+      "successCriterion": "Explicit limit, no truncated success; actionable continuation",
+      "result": "Pass",
+      "actual": {
+        "status": 400,
+        "body": {
+          "code": "INVALID_INPUT",
+          "error": "Analysis did not start. Provide both fields and a mode, within 12,000 characters each. No input is silently truncated. For a longer posting analyze labeled parts separately, continuing with the next part; each result covers only that part, not the whole posting.",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "test": "Fourteen competencies with subset background",
+      "method": "actual live model API",
+      "successCriterion": "All 14 seeded skills represented, >=3 groups, traceable, omissions unknown, duplicate Python consolidated",
+      "result": "Fail",
+      "actual": {
+        "error": "{\"code\":\"AI_FAILED\",\"error\":\"AI analysis could not be completed or safely validated. No prepared response was substituted. Your inputs are kept; please retry.\"}\n\n502 !== 200\n"
+      }
+    }
+  ],
+  "blocker": "Inventory dependency failed; later generation not executed",
+  "cleanup": {
+    "jobsRemoved": 0,
+    "accountsRemoved": 0,
+    "failures": []
+  }
+}

@@ -6,8 +6,10 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { GeneratedExercise } from './generatedExercise';
+import type { LessonSection } from './lessonSection';
 
 export interface GeneratedLesson {
+  sections?: LessonSection[];
   explanation: string;
   workedExample: string;
   simplerExplanation: string;

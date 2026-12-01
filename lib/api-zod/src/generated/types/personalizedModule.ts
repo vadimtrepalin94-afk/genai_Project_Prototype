@@ -8,9 +8,11 @@
 import type { GeneratedLesson } from './generatedLesson';
 import type { GeneratedModuleVersion } from './generatedModuleVersion';
 import type { GeneratedProgress } from './generatedProgress';
+import type { ModuleSectionOutline } from './moduleSectionOutline';
 import type { PersonalizedModuleLevel } from './personalizedModuleLevel';
 
 export interface PersonalizedModule {
+  outline?: ModuleSectionOutline[];
   id: string;
   title: string;
   skillIds: string[];

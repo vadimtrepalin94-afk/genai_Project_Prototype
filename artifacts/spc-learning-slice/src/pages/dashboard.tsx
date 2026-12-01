@@ -88,6 +88,7 @@ export default function Dashboard() {
                 </div>
                 <div className="jobcard-act">
                   <Link href={`/jobs/${j.id}`} className="btn alt sm" data-testid={`button-open-${j.id}`}>Open</Link>
+                  {j.moduleCount > 0 && <Link href={`/jobs/${j.id}?view=summary`} className="btn ghost sm" data-testid={`link-summary-${j.id}`}>Summary</Link>}
                   <button type="button" className="btn ghost sm" onClick={() => { setDelErr(null); setDel(j); }} data-testid={`button-delete-${j.id}`}>Delete</button>
                 </div>
               </li>

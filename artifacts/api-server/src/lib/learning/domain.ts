@@ -20,11 +20,15 @@ export const lessonSchema = z.object({
     correctChoiceId: z.enum(["a", "b", "c", "d"]),
     hints: z.array(z.string().min(5).max(600)).min(1).max(2),
     optional: z.boolean(),
-    objectiveIndexes: z.array(z.number().int().min(0).max(1)).min(1).max(2),
+    objectiveIndexes: z.array(z.number().int().min(0).max(7)).min(1).max(8),
   }).strict()).min(2).max(3),
 }).strict();
 export type Lesson = Omit<z.infer<typeof lessonSchema>, "exercises"> & {
-  exercises: (z.infer<typeof lessonSchema>["exercises"][number] & { id: string })[];
+  sections?: NonNullable<PublicModule["content"]>["sections"];
+  exercises: (z.infer<typeof lessonSchema>["exercises"][number] & {
+    id: string; interaction?: "single_choice" | "sequencing" | "short_explanation";
+    assessmentCriteria?: string[]; requiredTerms?: string[][]; correctOrder?: string[];
+  })[];
 };
 export type StoredModule = Omit<PublicModule, "content" | "history"> & {
   content?: Lesson;
@@ -37,8 +41,10 @@ export class LearningError extends Error {
 }
 export function fail(status: number, code: string, message: string): never { throw new LearningError(status, code, message); }
 export const freshProgress = (): Progress => ({ exercises: {}, completed: false, simplerShown: false, rejected: false });
+export function matchesRubric(response: string, groups: string[][]) {
+  return groups.length > 0 && groups.every(group => group.some(term => response.toLowerCase().includes(term.toLowerCase())));
+}
 export function validateSnapshot(s: Snapshot) {
-  if (s.analysis.skills.length > 10 || Object.keys(s.corrections).length > 10) fail(400, "REVIEW_REQUIRED", "Save up to ten reviewed findings.");
   for (const f of s.analysis.skills) {
     if (!s.corrections[f.id]?.reviewed) fail(400, "REVIEW_REQUIRED", "Confirm every finding before saving.");
     if (!sourceExcerpt(s.job, f.jobQuote)) fail(400, "STALE_SOURCES", "The job text and analysis no longer match. Analyze and review again.");
@@ -57,11 +63,13 @@ export function validatedLesson(raw: z.infer<typeof lessonSchema>, module: Store
   for (let i = 0; i < module.objectives.length; i++) if (!required.some(e => e.objectiveIndexes.includes(i))) fail(502, "LESSON_VALIDATION", "AI exercises did not cover every stated objective. Retry.");
   for (const e of raw.exercises) {
     if (new Set(e.choices.map(c => c.id)).size !== e.choices.length || !e.choices.some(c => c.id === e.correctChoiceId) || e.objectiveIndexes.some(i => i >= module.objectives.length)) fail(502, "LESSON_VALIDATION", "AI assessment choices were inconsistent. Retry.");
+    if (new Set(e.choices.map(c => c.text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, ""))).size !== e.choices.length)
+      fail(502, "LESSON_VALIDATION", "Duplicate answer options were rejected. Retry.");
   }
   return { ...raw, workedExample: `Hypothetical example — not an employer procedure.\n\n${raw.workedExample}`,
     exercises: raw.exercises.map((e,i) => ({ ...e, id: `exercise-${i+1}` })) };
 }
-export function applyEvent(module: StoredModule, action: string, exerciseId?: string, choiceId?: string) {
+export function applyEvent(module: StoredModule, action: string, exerciseId?: string, choiceId?: string, responseText?: string) {
   const content = module.content;
   if (!content) fail(409, "GENERATE_FIRST", "Generate this lesson before attempting it.");
   if (module.progress.rejected) fail(409, "CONTENT_REJECTED", "This content was rejected. Regenerate explicitly before continuing; earlier work stays archived.");
@@ -75,15 +83,33 @@ export function applyEvent(module: StoredModule, action: string, exerciseId?: st
   const state = module.progress.exercises[exercise.id] ??= { attempts: 0, correct: false, hintsUsed: 0, feedback: "" };
   if (action === "hint") state.hintsUsed = Math.min(exercise.hints.length, state.hintsUsed + 1);
   if (action === "select" || action === "answer") {
+    if (exercise.interaction === "sequencing" || exercise.interaction === "short_explanation") {
+      if (action !== "answer") return;
+      const response = responseText?.trim() ?? "";
+      if (!response) fail(400, "CHOOSE_ANSWER", "Enter a response before checking.");
+      const correct = exercise.interaction === "sequencing"
+        ? response.split(",").map(s => s.trim()).join(",") === exercise.correctOrder?.join(",")
+        : matchesRubric(response, exercise.requiredTerms ?? []);
+      if (state.attempts === 0) { state.firstAttemptCorrect = correct; state.firstAttemptHints = state.hintsUsed; }
+      state.attempts++; state.responseText = response; state.correct ||= correct;
+      state.feedback = exercise.interaction === "short_explanation"
+        ? `${correct ? "The response matched" : "The response did not yet match"} the displayed keyword-based criteria. This checks terms, not semantic understanding. ${exercise.assessmentCriteria?.join(" ") ?? ""}`
+        : correct ? "Your sequence matches the explained dependencies." : "Check which step must happen before the next; use the hint and retry.";
+      state.optionFeedback = exercise.choices.map(c => `${c.text}: ${c.feedback}`);
+    } else {
     const choice = exercise.choices.find(c => c.id === (choiceId ?? state.selectedId));
     if (!choice) fail(400, "CHOOSE_ANSWER", "Choose an answer before submitting.");
     state.selectedId = choice.id;
     if (action === "answer") {
+      if (state.attempts === 0) { state.firstAttemptCorrect = choice.id === exercise.correctChoiceId; state.firstAttemptHints = state.hintsUsed; }
       state.attempts++;
       // A passed exercise stays passed; retries of optional work cannot erase it.
       state.correct = state.correct || choice.id === exercise.correctChoiceId;
       state.feedback = choice.feedback;
+      state.optionFeedback = exercise.choices.map(c => `${c.text}: ${c.feedback}`);
+    }
     }
   }
-  module.progress.completed = content.exercises.filter(e => !e.optional).every(e => module.progress.exercises[e.id]?.correct) && !module.progress.rejected;
+  module.progress.completed = (!module.outline || module.outline.every(s => content.sections?.some(c => c.id === s.id)))
+    && content.exercises.filter(e => !e.optional).every(e => module.progress.exercises[e.id]?.correct) && !module.progress.rejected;
 }

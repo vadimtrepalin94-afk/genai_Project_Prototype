@@ -1,0 +1,1363 @@
+{
+  "executedAt": "2026-12-01T03:01:39.344Z",
+  "method": "Live managed OpenAI; actual API calls using real Clerk ticket-authenticated cookie sessions and PostgreSQL. Named browser checks use Chromium. Private synthetic answer keys read only inside runner to exercise grading, not learner knowledge.",
+  "input": {
+    "job": "Fictional role: Optical Process Development Engineer at Synthetic Photonics.\nRequired responsibilities:\nDevelop Python instrument-control routines.\nAcquire spectroscopy measurements.\nAlign optical systems.\nUse statistical process control to monitor repeatability.\nPerform gauge repeatability and reproducibility studies.\nMaintain calibration records.\nInvestigate root causes of unusual measurements.\nDesign experiments to compare process factors.\nQuery measurement records with SQL.\nVersion-control scripts with Git.\nWrite technical investigation reports.\nCollaborate with manufacturing engineers.\nApply laboratory chemical safety procedures.\nDevelop Python instrument-control routines.\nPreferred: use spectroscopic ellipsometry.\nEligibility: a degree in chemistry, physics or engineering.",
+    "background": "Synthetic final-year chemistry PhD with hands-on spectroscopy and optical alignment experience. I design experiments and analyze laboratory data. I have not stated experience with the other listed skills. I have no formal statistical process control training."
+  },
+  "criteriaDocument": "docs/requirement-training-revision.md",
+  "cases": [
+    {
+      "test": "Long posting limit",
+      "method": "actual API, no provider call expected",
+      "successCriterion": "Explicit limit, no truncated success; actionable continuation",
+      "result": "Pass",
+      "actual": {
+        "status": 400,
+        "body": {
+          "code": "INVALID_INPUT",
+          "error": "Analysis did not start. Provide both fields and a mode, within 12,000 characters each. No input is silently truncated. For a longer posting analyze labeled parts separately, continuing with the next part; each result covers only that part, not the whole posting.",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "test": "Fourteen competencies with subset background",
+      "method": "actual live model API",
+      "successCriterion": "All 14 seeded skills represented, >=3 groups, traceable, omissions unknown, duplicate Python consolidated",
+      "result": "Pass",
+      "actual": {
+        "seeded": 14,
+        "missing": [],
+        "groups": [
+          "Instruments and software",
+          "Technical methods",
+          "Analysis and quality",
+          "Communication and workflow",
+          "Eligibility"
+        ],
+        "returned": 15
+      }
+    },
+    {
+      "test": "Correction, save, retained backlog",
+      "method": "real Clerk/API/PostgreSQL/live AI plan",
+      "successCriterion": "Known records retained outside deficits, eligibility excluded, all unused needs backlog, selected intermediate/beginner levels authoritative",
+      "result": "Pass",
+      "actual": {
+        "modules": [
+          {
+            "id": "c5deff75-897b-4744-8a7b-dfe1304bc353",
+            "title": "Python instrument-control logic for laboratory measurements",
+            "level": "intermediate",
+            "objectives": [
+              "Interpret a simple instrument communication workflow and map it into Python program structure, including setup, command/response handling, data capture, and shutdown.",
+              "Debug intermediate-level control logic issues by tracing multi-step failures such as missing responses, incorrect command order, timing problems, or malformed parsed values.",
+              "Design a small measurement routine that coordinates repeated acquisitions, parameter changes, metadata capture, and basic error handling without assuming any specific vendor library or instrument.",
+              "Evaluate tradeoffs between script readability, reliability, and recoverability when organizing functions, loops, logging, and exception paths for lab measurements.",
+              "Inspect hypothetical instrument-output records and determine how Python should validate responses before storing results for later analysis. "
+            ]
+          },
+          {
+            "id": "ed8fc5fb-6fb5-4e0a-a0b5-537a226f9459",
+            "title": "Foundations of statistical process control for measurement repeatability",
+            "level": "beginner",
+            "objectives": [
+              "Explain the purpose of statistical process control in monitoring repeatability and distinguish routine variation from signals that may need investigation.",
+              "Calculate and interpret basic repeatability monitoring quantities from small datasets, such as center lines and simple control-limit concepts at a beginner level.",
+              "Read a basic control chart and identify common situations such as stable behavior, drift, shifts, or unusual points that suggest further review.",
+              "Choose an appropriate simple monitoring approach for repeated laboratory measurements based on subgrouping, measurement frequency, and the practical question being asked.",
+              "Use a Hypothetical example to connect repeatability monitoring to optical measurement workflows, while recognizing that SPC flags do not by themselves prove root cause."
+            ]
+          }
+        ],
+        "backlogCount": 9,
+        "knownRecordsRetained": true
+      }
+    },
+    {
+      "test": "intermediate progressive module",
+      "method": "actual live model outline/sections + separate live quality review; actual API assessment",
+      "successCriterion": "3–5 substantive sections where justified; varied answerable activities; wrong/hint/retry; partial before full; stable reopen",
+      "result": "Fail",
+      "actual": {
+        "error": "{\"code\":\"QUESTION_QUALITY\",\"error\":\"AI question checks rejected this section twice: Sequencing item has the wrong key: correctOrder is [\\\"d\\\",\\\"b\\\",\\\"c\\\",\\\"a\\\"], but correctChoiceId is set to \\\"a\\\". A sequencing interaction should not identify a single correct choice, and this creates ambiguity in scoring.; Sequencing prompt says to arrange steps for a single acquisition record from an already-started session, but step d ('Confirm that the intended measurement setting is already active') may be interpreted as already completed outside the single-record flow. The scope should be clarified so the first step is not debatable.; Short-explanation item is incompatible with its rubric. The model answer uses 'exact returned text or bytes', but requiredTerms demands both one of ['raw','original'] and one of ['response','text','bytes']; the answer lacks 'raw' or 'original', so the provided correct answer may fail its own keyword check.; Short-explanation rubric is overly restrictive and so. Saved work was not replaced; retry or report the issue.\"}\n\n502 !== 200\n"
+      }
+    },
+    {
+      "test": "beginner progressive module",
+      "method": "actual live model outline/sections + separate live quality review; actual API assessment",
+      "successCriterion": "3–5 substantive sections where justified; varied answerable activities; wrong/hint/retry; partial before full; stable reopen",
+      "result": "Fail",
+      "actual": {
+        "error": "{\"code\":\"QUESTION_QUALITY\",\"error\":\"AI question checks rejected this section twice: The sequencing exercise has an internal key conflict: for interaction 'sequencing' it still provides 'correctChoiceId':'a', which is not the correct response format for an ordering task and creates ambiguity about how it should be scored.; The sequencing item is closer to a terminology/order recall task than evidence interpretation. At the intermediate/dependency level requested by the developer guidance, ordering should involve interpreting a realistic chart-reading workflow, not just arranging definitions.; The worked example states 'A practical center line would be near 532.1 to 532.2 nm.' A center line should be defined more precisely as a single typical value, otherwise learners are left with multiple defensible answers.; The worked example implies 'That is the routine region' for shifts 1-5 without stating what evidence supports that judgment. With only 8 total observations and no . Saved work was not replaced; retry or report the issue.\"}\n\n502 !== 200\n"
+      }
+    },
+    {
+      "test": "Browser summary and independent session resume",
+      "method": "actual Chromium, actual Clerk second cookie session",
+      "successCriterion": "Dedicated summary visible, full vs partial correct, saved content identical, 390px no overflow",
+      "result": "Pass",
+      "actual": {
+        "summaryVisible": true,
+        "independentSessionSameContent": true,
+        "mobileOverflow": false
+      }
+    },
+    {
+      "test": "Known correction invalidates deficits without deleting review record",
+      "method": "actual authenticated API/PostgreSQL",
+      "successCriterion": "Known skill retained, plan exclusion and previous content preserved",
+      "result": "Pass",
+      "actual": {
+        "knownRecordRetained": true,
+        "priorPlansUnchanged": true,
+        "knownExcluded": true
+      }
+    },
+    {
+      "test": "Older shallow lesson remains untouched on reopen",
+      "method": "actual DB-seeded synthetic legacy fixture, genuine API/browser; NOT historical user data or newly generated content",
+      "successCriterion": "No automatic conversion, exact content/progress stable, explicit replacement control",
+      "result": "Fail",
+      "actual": {
+        "error": "Cannot convert undefined or null to object"
+      }
+    }
+  ],
+  "analysisReplay": {
+    "file": "docs/evidence/requirement-training-final.json",
+    "note": "Analysis fixture replay ONLY, from the prior actual live run. All authentication, plan/section generation and assessment are real in this run."
+  },
+  "analysis": {
+    "source": "live",
+    "model": "gpt-5.4-mini",
+    "roleSummary": "Optical process development role focused on Python-based instrument control, spectroscopy, optical alignment, quality monitoring, calibration, root-cause investigation, experimental comparison, data querying, scripting control, reporting, manufacturing collaboration, and lab safety. Degree eligibility is in chemistry, physics, or engineering.",
+    "skills": [
+      {
+        "category": "Instruments and software",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-1",
+        "name": "Develop Python instrument-control routines",
+        "importance": "required",
+        "status": "unknown",
+        "jobQuote": "Develop Python instrument-control routines.",
+        "backgroundQuote": "",
+        "rationale": "This is a core role responsibility, but the background only says the learner has spectroscopy and alignment experience; it does not state any instrument-control scripting in Python.",
+        "clarification": "Have you written Python code to control laboratory instruments or automated measurements? If so, what instruments and what level of responsibility did you have?",
+        "beginnerObjectives": [
+          "Learn the basic workflow for sending commands to laboratory instruments from Python.",
+          "Practice writing a small script that initializes, reads from, and safely shuts down a mock device."
+        ],
+        "intermediateObjectives": [
+          "Build a simple measurement script with parameter logging and error handling.",
+          "Review examples of hardware communication protocols commonly used in optical labs."
+        ],
+        "nextSteps": [
+          "Study a Python hardware-control example for a common interface such as serial or VISA.",
+          "Write a short practice script that logs settings and measurement timestamps.",
+          "If available, inspect your lab’s existing automation code to understand command structure and safety checks."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Instruments and software",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-2",
+        "name": "Acquire spectroscopy measurements",
+        "importance": "required",
+        "status": "transferable",
+        "jobQuote": "Acquire spectroscopy measurements.",
+        "backgroundQuote": "Synthetic final-year chemistry PhD with hands-on spectroscopy and optical alignment experience.",
+        "rationale": "The background explicitly states hands-on spectroscopy experience, which is relevant to acquiring spectroscopy measurements in this role.",
+        "clarification": "What types of spectroscopy have you used, and how independently have you operated the instruments?",
+        "beginnerObjectives": [
+          "Review the key setup steps for collecting reproducible spectra.",
+          "Practice recording metadata and instrument settings alongside each measurement."
+        ],
+        "intermediateObjectives": [
+          "Compare spectra collected under different settings and check for obvious artifacts.",
+          "Learn common causes of noise, drift, and baseline variation in spectroscopy data."
+        ],
+        "nextSteps": [
+          "Summarize the spectroscopy techniques you have used and the instruments involved.",
+          "Review a recent spectrum and note the acquisition parameters that affected quality.",
+          "Make a checklist for consistent sample preparation and instrument setup."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Technical methods",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-3",
+        "name": "Align optical systems",
+        "importance": "required",
+        "status": "transferable",
+        "jobQuote": "Align optical systems.",
+        "backgroundQuote": "Synthetic final-year chemistry PhD with hands-on spectroscopy and optical alignment experience.",
+        "rationale": "The background directly mentions optical alignment experience, which is relevant to this responsibility.",
+        "clarification": "What optical components or setups have you aligned, and what alignment checks did you use?",
+        "beginnerObjectives": [
+          "Review the purpose of alignment in optical measurement stability and signal quality.",
+          "Practice identifying the main alignment knobs, indicators, and tolerance limits in a sample setup."
+        ],
+        "intermediateObjectives": [
+          "Learn a systematic alignment sequence for a bench-top optical system.",
+          "Practice documenting pre- and post-alignment performance checks."
+        ],
+        "nextSteps": [
+          "Write down the alignment steps you used in previous experiments.",
+          "Revisit an optical setup and identify which adjustments had the largest effect on signal quality.",
+          "Create a short alignment log template for recording changes and outcomes."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Analysis and quality",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-4",
+        "name": "Use statistical process control to monitor repeatability",
+        "importance": "required",
+        "status": "potential_gap",
+        "jobQuote": "Use statistical process control to monitor repeatability.",
+        "backgroundQuote": "I have no formal statistical process control training.",
+        "rationale": "This is an explicit job responsibility, and the background explicitly says there is no formal SPC training. That suggests a likely learning need, though it does not prove lack of practical experience.",
+        "clarification": "Have you used control charts or similar repeatability monitoring methods in any setting, even informally?",
+        "beginnerObjectives": [
+          "Learn the purpose of control charts and how they help monitor repeatability.",
+          "Practice calculating simple summary statistics from repeated measurements."
+        ],
+        "intermediateObjectives": [
+          "Create a basic control chart from a repeated measurement dataset.",
+          "Interpret common patterns that suggest drift or unstable variation."
+        ],
+        "nextSteps": [
+          "Review introductory material on statistical process control and repeatability.",
+          "Use a small sample dataset to practice plotting means and ranges over time.",
+          "Compare repeat measurements from one method and note sources of variation."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Analysis and quality",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-5",
+        "name": "Perform gauge repeatability and reproducibility studies",
+        "importance": "required",
+        "status": "unknown",
+        "jobQuote": "Perform gauge repeatability and reproducibility studies.",
+        "backgroundQuote": "",
+        "rationale": "This is explicitly required, but the background does not state any experience with Gage R&R or measurement system analysis.",
+        "clarification": "Have you ever performed a Gage R&R or similar measurement system analysis? If so, what was the context and your role?",
+        "beginnerObjectives": [
+          "Learn the purpose of Gage R&R in evaluating measurement variation.",
+          "Practice identifying repeatability, reproducibility, and part-to-part variation in a simple example."
+        ],
+        "intermediateObjectives": [
+          "Work through a small Gage R&R example using sample data.",
+          "Learn how to summarize measurement system results in a clear table or chart."
+        ],
+        "nextSteps": [
+          "Read a short introduction to measurement system analysis.",
+          "Practice separating sources of variation in repeated measurements.",
+          "Review a worked example of a Gage R&R study and note the data structure it requires."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Communication and workflow",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-6",
+        "name": "Maintain calibration records",
+        "importance": "required",
+        "status": "unknown",
+        "jobQuote": "Maintain calibration records.",
+        "backgroundQuote": "",
+        "rationale": "The role requires documenting calibration, but the background does not mention calibration recordkeeping.",
+        "clarification": "Have you maintained calibration logs, instrument check records, or similar documentation?",
+        "beginnerObjectives": [
+          "Learn what information is typically recorded during calibration and instrument checks.",
+          "Practice entering a sample calibration entry with date, instrument, standard, and outcome."
+        ],
+        "intermediateObjectives": [
+          "Create a simple recordkeeping template for calibration status and due dates.",
+          "Learn how to flag out-of-tolerance instruments and route them for follow-up."
+        ],
+        "nextSteps": [
+          "Review a sample calibration log and identify the minimum required fields.",
+          "Draft a template for tracking instrument calibration dates and results.",
+          "Ask how calibration records are stored and reviewed in a lab setting."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Analysis and quality",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-7",
+        "name": "Investigate root causes of unusual measurements",
+        "importance": "required",
+        "status": "unknown",
+        "jobQuote": "Investigate root causes of unusual measurements.",
+        "backgroundQuote": "I design experiments and analyze laboratory data.",
+        "rationale": "The background shows experience with experiment design and data analysis, which is relevant to measurement investigation, but it does not explicitly say the learner has investigated anomalous measurements in a manufacturing or instrumentation setting.",
+        "clarification": "Have you investigated unexpected or out-of-spec measurement results before? If so, in what context and using what approach?",
+        "beginnerObjectives": [
+          "Learn a simple root-cause workflow for measurement anomalies.",
+          "Practice separating instrument, sample, and procedure causes from a small data set."
+        ],
+        "intermediateObjectives": [
+          "Apply a structured investigation method to a repeated measurement issue.",
+          "Summarize likely causes and evidence in a short technical note."
+        ],
+        "nextSteps": [
+          "Review a basic root-cause analysis method such as fishbone diagrams or 5 Whys.",
+          "Work through a case study on inconsistent spectroscopy results and list possible causes.",
+          "Practice writing a brief evidence-based conclusion from a small experimental data set."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Analysis and quality",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-8",
+        "name": "Design experiments to compare process factors",
+        "importance": "required",
+        "status": "demonstrated",
+        "jobQuote": "Design experiments to compare process factors.",
+        "backgroundQuote": "I design experiments and analyze laboratory data.",
+        "rationale": "The background explicitly states that the learner designs experiments, which matches the job's requirement to design comparisons of process factors. It does not prove industrial process-control experience, but it does support transferable experimental design skill.",
+        "clarification": "Do you have experience setting up comparative experiments with controlled factors and responses?",
+        "beginnerObjectives": [
+          "Translate a process question into factors, levels, and responses.",
+          "Plan a small comparison experiment with controls and replicates."
+        ],
+        "intermediateObjectives": [
+          "Choose an experimental design that compares multiple process factors efficiently.",
+          "Interpret interaction effects and summarize practical conclusions."
+        ],
+        "nextSteps": [
+          "Review factor, response, replication, and blocking in design of experiments.",
+          "Practice outlining a comparison experiment for a spectroscopy or alignment variable.",
+          "Draft a simple analysis plan for how you would compare two or more process settings."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Instruments and software",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-9",
+        "name": "Query measurement records with SQL",
+        "importance": "required",
+        "status": "unknown",
+        "jobQuote": "Query measurement records with SQL.",
+        "backgroundQuote": "",
+        "rationale": "The background does not mention SQL or database querying, so there is no evidence to confirm or deny this skill.",
+        "clarification": "Have you used SQL to retrieve or filter measurement data?",
+        "beginnerObjectives": [
+          "Learn basic SELECT, WHERE, and ORDER BY queries.",
+          "Practice pulling a few records from a sample measurement table."
+        ],
+        "intermediateObjectives": [
+          "Write queries that combine filters, joins, and simple aggregations.",
+          "Check retrieved data for completeness and obvious anomalies."
+        ],
+        "nextSteps": [
+          "Use a beginner SQL tutorial and query a toy measurement database.",
+          "Practice exporting a filtered results table for analysis.",
+          "Write a few queries that answer common lab questions such as date ranges or instrument IDs."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Instruments and software",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-10",
+        "name": "Version-control scripts with Git",
+        "importance": "required",
+        "status": "unknown",
+        "jobQuote": "Version-control scripts with Git.",
+        "backgroundQuote": "",
+        "rationale": "The background does not mention Git or any version-control workflow, so this remains unconfirmed.",
+        "clarification": "Have you used Git to track changes in scripts or analysis files?",
+        "beginnerObjectives": [
+          "Learn commit, branch, and log basics in Git.",
+          "Practice saving small script changes with clear commit messages."
+        ],
+        "intermediateObjectives": [
+          "Use branches to test script changes without overwriting working code.",
+          "Resolve a simple merge conflict and review history."
+        ],
+        "nextSteps": [
+          "Set up a local Git repository for a small Python script.",
+          "Practice committing versions as you edit code over a few sessions.",
+          "Review a short guide on branching and comparing file changes."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Communication and workflow",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-11",
+        "name": "Write technical investigation reports",
+        "importance": "required",
+        "status": "unknown",
+        "jobQuote": "Write technical investigation reports.",
+        "backgroundQuote": "",
+        "rationale": "The background does not state experience writing formal investigation reports, so this is an open question despite related research communication experience being plausible.",
+        "clarification": "Have you written technical reports that explain a problem, evidence, and conclusion?",
+        "beginnerObjectives": [
+          "Learn a clear structure for a technical investigation report.",
+          "Practice writing concise results, evidence, and conclusion sections."
+        ],
+        "intermediateObjectives": [
+          "Tailor a report for a technical audience with recommendations and uncertainty noted.",
+          "Present figures and tables that support a root-cause argument."
+        ],
+        "nextSteps": [
+          "Review examples of short technical reports or lab investigation summaries.",
+          "Draft a one-page report from a past experiment using problem-evidence-conclusion structure.",
+          "Practice writing an executive summary for a non-specialist reader."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Communication and workflow",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-12",
+        "name": "Collaborate with manufacturing engineers",
+        "importance": "required",
+        "status": "unknown",
+        "jobQuote": "Collaborate with manufacturing engineers.",
+        "backgroundQuote": "",
+        "rationale": "The background does not mention cross-functional collaboration with manufacturing engineers, so this is unconfirmed rather than absent.",
+        "clarification": "Have you worked with engineers or other non-academic stakeholders on shared technical tasks?",
+        "beginnerObjectives": [
+          "Learn how to communicate technical results to a non-academic team.",
+          "Practice turning lab findings into action-oriented updates."
+        ],
+        "intermediateObjectives": [
+          "Coordinate responsibilities and follow-up actions in a cross-functional project.",
+          "Adapt your language for production or manufacturing priorities."
+        ],
+        "nextSteps": [
+          "Reflect on examples where you explained technical work to non-specialists.",
+          "Practice a short status update that includes issue, impact, and next step.",
+          "Read about communication norms in manufacturing or engineering teams."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Communication and workflow",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-13",
+        "name": "Apply laboratory chemical safety procedures",
+        "importance": "required",
+        "status": "unknown",
+        "jobQuote": "Apply laboratory chemical safety procedures.",
+        "backgroundQuote": "",
+        "rationale": "The job requires safe laboratory practice, but the background does not state whether you have training or experience with the specific chemical safety procedures used in this role.",
+        "clarification": "Have you worked with laboratory chemical safety procedures in a relevant setting, and if so which ones?",
+        "beginnerObjectives": [
+          "Review core lab chemical safety rules, PPE, labeling, storage, and spill response.",
+          "Learn how safety procedures are documented and followed in an optical or spectroscopy laboratory."
+        ],
+        "intermediateObjectives": [
+          "Practice identifying hazards and choosing controls for typical wet-lab and instrument workflows.",
+          "Learn how to record and report safety incidents or near-misses in a lab setting."
+        ],
+        "nextSteps": [
+          "Read your institution’s chemical hygiene and safety guidance.",
+          "Make a checklist of PPE, waste handling, and spill-response steps for common lab tasks.",
+          "Review SDS use and chemical compatibility basics before any hands-on work."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Instruments and software",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-14",
+        "name": "use spectroscopic ellipsometry",
+        "importance": "preferred",
+        "status": "unknown",
+        "jobQuote": "Preferred: use spectroscopic ellipsometry.",
+        "backgroundQuote": "",
+        "rationale": "Spectroscopic ellipsometry is preferred for the role, but your background only mentions general spectroscopy and optical alignment, not ellipsometry specifically.",
+        "clarification": "Have you used spectroscopic ellipsometry, or would this be a new technique for you?",
+        "beginnerObjectives": [
+          "Learn the basic principle of spectroscopic ellipsometry and what parameters it measures.",
+          "Understand how ellipsometry data are acquired and what sample properties affect the results."
+        ],
+        "intermediateObjectives": [
+          "Practice interpreting example ellipsometry outputs and fitting reports.",
+          "Compare ellipsometry with other spectroscopy techniques you have used to identify transferable concepts."
+        ],
+        "nextSteps": [
+          "Read an introductory guide to ellipsometry geometry, Ψ/Δ, and common outputs.",
+          "Look at sample datasets or tutorials to understand typical acquisition and analysis steps.",
+          "Note which parts of your current spectroscopy experience may transfer to ellipsometry."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Eligibility",
+        "basis": "explicit",
+        "requirementType": "eligibility",
+        "id": "skill-15",
+        "name": "a degree in chemistry, physics or engineering",
+        "importance": "required",
+        "status": "unknown",
+        "jobQuote": "Eligibility: a degree in chemistry, physics or engineering.",
+        "backgroundQuote": "",
+        "rationale": "The job requires a qualifying degree, and your background states you are a final-year chemistry PhD student, which suggests likely alignment but does not fully verify the formal degree requirement here.",
+        "clarification": "Please confirm whether you will hold the required chemistry degree at the time of application or start date.",
+        "beginnerObjectives": [
+          "Confirm how your current degree status matches the job’s formal eligibility wording.",
+          "Prepare documentation that shows your degree field and expected completion date."
+        ],
+        "intermediateObjectives": [
+          "Check whether the employer treats a pending PhD as meeting the eligibility requirement.",
+          "Review how to present degree status clearly in an application without overstating completion."
+        ],
+        "nextSteps": [
+          "Verify the exact degree requirement with the job posting or recruiter.",
+          "Gather transcripts or enrollment/completion evidence if needed.",
+          "State your current PhD status precisely in application materials."
+        ],
+        "activity": "recommendation_only"
+      }
+    ],
+    "notes": [
+      "AI suggestions can be incomplete or wrong. Review every status before making a plan.",
+      "Missing information is not missing competence. Unknown items remain clarification tasks unless you choose otherwise.",
+      "Job-first inventory: every extracted requirement was compared; AI extraction can still miss or misinterpret items. Review coverage is not a hiring-fit score.",
+      "Saved plans and progressive lessons are separately generated by AI. Prepared SPC practice follows reviewed rules.",
+      "Unverifiable job citations are excluded; unverifiable background citations become unknown rather than gaps. Review for missed requirements."
+    ],
+    "coverLetterReview": []
+  },
+  "coverage": {
+    "seeded": 14,
+    "missing": [],
+    "groups": [
+      "Instruments and software",
+      "Technical methods",
+      "Analysis and quality",
+      "Communication and workflow",
+      "Eligibility"
+    ],
+    "returned": 15
+  },
+  "lastObservedJob": {
+    "id": "e7fc0e7e-0757-413a-882e-7837bc9cd0d2",
+    "role": "Synthetic Optical Engineer",
+    "company": "Synthetic Photonics",
+    "revision": 4,
+    "sourceRevision": 2,
+    "updatedAt": "2026-12-01T03:05:05.154Z",
+    "snapshot": {
+      "job": "Fictional role: Optical Process Development Engineer at Synthetic Photonics.\nRequired responsibilities:\nDevelop Python instrument-control routines.\nAcquire spectroscopy measurements.\nAlign optical systems.\nUse statistical process control to monitor repeatability.\nPerform gauge repeatability and reproducibility studies.\nMaintain calibration records.\nInvestigate root causes of unusual measurements.\nDesign experiments to compare process factors.\nQuery measurement records with SQL.\nVersion-control scripts with Git.\nWrite technical investigation reports.\nCollaborate with manufacturing engineers.\nApply laboratory chemical safety procedures.\nDevelop Python instrument-control routines.\nPreferred: use spectroscopic ellipsometry.\nEligibility: a degree in chemistry, physics or engineering.",
+      "background": "Synthetic final-year chemistry PhD with hands-on spectroscopy and optical alignment experience. I design experiments and analyze laboratory data. I have not stated experience with the other listed skills. I have no formal statistical process control training.",
+      "mode": "live",
+      "analysis": {
+        "source": "live",
+        "model": "gpt-5.4-mini",
+        "roleSummary": "Optical process development role focused on Python-based instrument control, spectroscopy, optical alignment, quality monitoring, calibration, root-cause investigation, experimental comparison, data querying, scripting control, reporting, manufacturing collaboration, and lab safety. Degree eligibility is in chemistry, physics, or engineering.",
+        "skills": [
+          {
+            "category": "Instruments and software",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "id": "skill-1",
+            "name": "Develop Python instrument-control routines",
+            "importance": "required",
+            "status": "unknown",
+            "jobQuote": "Develop Python instrument-control routines.",
+            "backgroundQuote": "",
+            "rationale": "This is a core role responsibility, but the background only says the learner has spectroscopy and alignment experience; it does not state any instrument-control scripting in Python.",
+            "clarification": "Have you written Python code to control laboratory instruments or automated measurements? If so, what instruments and what level of responsibility did you have?",
+            "beginnerObjectives": [
+              "Learn the basic workflow for sending commands to laboratory instruments from Python.",
+              "Practice writing a small script that initializes, reads from, and safely shuts down a mock device."
+            ],
+            "intermediateObjectives": [
+              "Build a simple measurement script with parameter logging and error handling.",
+              "Review examples of hardware communication protocols commonly used in optical labs."
+            ],
+            "nextSteps": [
+              "Study a Python hardware-control example for a common interface such as serial or VISA.",
+              "Write a short practice script that logs settings and measurement timestamps.",
+              "If available, inspect your lab’s existing automation code to understand command structure and safety checks."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "category": "Instruments and software",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "id": "skill-2",
+            "name": "Acquire spectroscopy measurements",
+            "importance": "required",
+            "status": "transferable",
+            "jobQuote": "Acquire spectroscopy measurements.",
+            "backgroundQuote": "Synthetic final-year chemistry PhD with hands-on spectroscopy and optical alignment experience.",
+            "rationale": "The background explicitly states hands-on spectroscopy experience, which is relevant to acquiring spectroscopy measurements in this role.",
+            "clarification": "What types of spectroscopy have you used, and how independently have you operated the instruments?",
+            "beginnerObjectives": [
+              "Review the key setup steps for collecting reproducible spectra.",
+              "Practice recording metadata and instrument settings alongside each measurement."
+            ],
+            "intermediateObjectives": [
+              "Compare spectra collected under different settings and check for obvious artifacts.",
+              "Learn common causes of noise, drift, and baseline variation in spectroscopy data."
+            ],
+            "nextSteps": [
+              "Summarize the spectroscopy techniques you have used and the instruments involved.",
+              "Review a recent spectrum and note the acquisition parameters that affected quality.",
+              "Make a checklist for consistent sample preparation and instrument setup."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "category": "Technical methods",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "id": "skill-3",
+            "name": "Align optical systems",
+            "importance": "required",
+            "status": "transferable",
+            "jobQuote": "Align optical systems.",
+            "backgroundQuote": "Synthetic final-year chemistry PhD with hands-on spectroscopy and optical alignment experience.",
+            "rationale": "The background directly mentions optical alignment experience, which is relevant to this responsibility.",
+            "clarification": "What optical components or setups have you aligned, and what alignment checks did you use?",
+            "beginnerObjectives": [
+              "Review the purpose of alignment in optical measurement stability and signal quality.",
+              "Practice identifying the main alignment knobs, indicators, and tolerance limits in a sample setup."
+            ],
+            "intermediateObjectives": [
+              "Learn a systematic alignment sequence for a bench-top optical system.",
+              "Practice documenting pre- and post-alignment performance checks."
+            ],
+            "nextSteps": [
+              "Write down the alignment steps you used in previous experiments.",
+              "Revisit an optical setup and identify which adjustments had the largest effect on signal quality.",
+              "Create a short alignment log template for recording changes and outcomes."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "category": "Analysis and quality",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "id": "skill-4",
+            "name": "Use statistical process control to monitor repeatability",
+            "importance": "required",
+            "status": "potential_gap",
+            "jobQuote": "Use statistical process control to monitor repeatability.",
+            "backgroundQuote": "I have no formal statistical process control training.",
+            "rationale": "This is an explicit job responsibility, and the background explicitly says there is no formal SPC training. That suggests a likely learning need, though it does not prove lack of practical experience.",
+            "clarification": "Have you used control charts or similar repeatability monitoring methods in any setting, even informally?",
+            "beginnerObjectives": [
+              "Learn the purpose of control charts and how they help monitor repeatability.",
+              "Practice calculating simple summary statistics from repeated measurements."
+            ],
+            "intermediateObjectives": [
+              "Create a basic control chart from a repeated measurement dataset.",
+              "Interpret common patterns that suggest drift or unstable variation."
+            ],
+            "nextSteps": [
+              "Review introductory material on statistical process control and repeatability.",
+              "Use a small sample dataset to practice plotting means and ranges over time.",
+              "Compare repeat measurements from one method and note sources of variation."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "category": "Analysis and quality",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "id": "skill-5",
+            "name": "Perform gauge repeatability and reproducibility studies",
+            "importance": "required",
+            "status": "unknown",
+            "jobQuote": "Perform gauge repeatability and reproducibility studies.",
+            "backgroundQuote": "",
+            "rationale": "This is explicitly required, but the background does not state any experience with Gage R&R or measurement system analysis.",
+            "clarification": "Have you ever performed a Gage R&R or similar measurement system analysis? If so, what was the context and your role?",
+            "beginnerObjectives": [
+              "Learn the purpose of Gage R&R in evaluating measurement variation.",
+              "Practice identifying repeatability, reproducibility, and part-to-part variation in a simple example."
+            ],
+            "intermediateObjectives": [
+              "Work through a small Gage R&R example using sample data.",
+              "Learn how to summarize measurement system results in a clear table or chart."
+            ],
+            "nextSteps": [
+              "Read a short introduction to measurement system analysis.",
+              "Practice separating sources of variation in repeated measurements.",
+              "Review a worked example of a Gage R&R study and note the data structure it requires."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "category": "Communication and workflow",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "id": "skill-6",
+            "name": "Maintain calibration records",
+            "importance": "required",
+            "status": "unknown",
+            "jobQuote": "Maintain calibration records.",
+            "backgroundQuote": "",
+            "rationale": "The role requires documenting calibration, but the background does not mention calibration recordkeeping.",
+            "clarification": "Have you maintained calibration logs, instrument check records, or similar documentation?",
+            "beginnerObjectives": [
+              "Learn what information is typically recorded during calibration and instrument checks.",
+              "Practice entering a sample calibration entry with date, instrument, standard, and outcome."
+            ],
+            "intermediateObjectives": [
+              "Create a simple recordkeeping template for calibration status and due dates.",
+              "Learn how to flag out-of-tolerance instruments and route them for follow-up."
+            ],
+            "nextSteps": [
+              "Review a sample calibration log and identify the minimum required fields.",
+              "Draft a template for tracking instrument calibration dates and results.",
+              "Ask how calibration records are stored and reviewed in a lab setting."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "category": "Analysis and quality",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "id": "skill-7",
+            "name": "Investigate root causes of unusual measurements",
+            "importance": "required",
+            "status": "unknown",
+            "jobQuote": "Investigate root causes of unusual measurements.",
+            "backgroundQuote": "I design experiments and analyze laboratory data.",
+            "rationale": "The background shows experience with experiment design and data analysis, which is relevant to measurement investigation, but it does not explicitly say the learner has investigated anomalous measurements in a manufacturing or instrumentation setting.",
+            "clarification": "Have you investigated unexpected or out-of-spec measurement results before? If so, in what context and using what approach?",
+            "beginnerObjectives": [
+              "Learn a simple root-cause workflow for measurement anomalies.",
+              "Practice separating instrument, sample, and procedure causes from a small data set."
+            ],
+            "intermediateObjectives": [
+              "Apply a structured investigation method to a repeated measurement issue.",
+              "Summarize likely causes and evidence in a short technical note."
+            ],
+            "nextSteps": [
+              "Review a basic root-cause analysis method such as fishbone diagrams or 5 Whys.",
+              "Work through a case study on inconsistent spectroscopy results and list possible causes.",
+              "Practice writing a brief evidence-based conclusion from a small experimental data set."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "category": "Analysis and quality",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "id": "skill-8",
+            "name": "Design experiments to compare process factors",
+            "importance": "required",
+            "status": "demonstrated",
+            "jobQuote": "Design experiments to compare process factors.",
+            "backgroundQuote": "I design experiments and analyze laboratory data.",
+            "rationale": "The background explicitly states that the learner designs experiments, which matches the job's requirement to design comparisons of process factors. It does not prove industrial process-control experience, but it does support transferable experimental design skill.",
+            "clarification": "Do you have experience setting up comparative experiments with controlled factors and responses?",
+            "beginnerObjectives": [
+              "Translate a process question into factors, levels, and responses.",
+              "Plan a small comparison experiment with controls and replicates."
+            ],
+            "intermediateObjectives": [
+              "Choose an experimental design that compares multiple process factors efficiently.",
+              "Interpret interaction effects and summarize practical conclusions."
+            ],
+            "nextSteps": [
+              "Review factor, response, replication, and blocking in design of experiments.",
+              "Practice outlining a comparison experiment for a spectroscopy or alignment variable.",
+              "Draft a simple analysis plan for how you would compare two or more process settings."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "category": "Instruments and software",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "id": "skill-9",
+            "name": "Query measurement records with SQL",
+            "importance": "required",
+            "status": "unknown",
+            "jobQuote": "Query measurement records with SQL.",
+            "backgroundQuote": "",
+            "rationale": "The background does not mention SQL or database querying, so there is no evidence to confirm or deny this skill.",
+            "clarification": "Have you used SQL to retrieve or filter measurement data?",
+            "beginnerObjectives": [
+              "Learn basic SELECT, WHERE, and ORDER BY queries.",
+              "Practice pulling a few records from a sample measurement table."
+            ],
+            "intermediateObjectives": [
+              "Write queries that combine filters, joins, and simple aggregations.",
+              "Check retrieved data for completeness and obvious anomalies."
+            ],
+            "nextSteps": [
+              "Use a beginner SQL tutorial and query a toy measurement database.",
+              "Practice exporting a filtered results table for analysis.",
+              "Write a few queries that answer common lab questions such as date ranges or instrument IDs."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "category": "Instruments and software",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "id": "skill-10",
+            "name": "Version-control scripts with Git",
+            "importance": "required",
+            "status": "unknown",
+            "jobQuote": "Version-control scripts with Git.",
+            "backgroundQuote": "",
+            "rationale": "The background does not mention Git or any version-control workflow, so this remains unconfirmed.",
+            "clarification": "Have you used Git to track changes in scripts or analysis files?",
+            "beginnerObjectives": [
+              "Learn commit, branch, and log basics in Git.",
+              "Practice saving small script changes with clear commit messages."
+            ],
+            "intermediateObjectives": [
+              "Use branches to test script changes without overwriting working code.",
+              "Resolve a simple merge conflict and review history."
+            ],
+            "nextSteps": [
+              "Set up a local Git repository for a small Python script.",
+              "Practice committing versions as you edit code over a few sessions.",
+              "Review a short guide on branching and comparing file changes."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "category": "Communication and workflow",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "id": "skill-11",
+            "name": "Write technical investigation reports",
+            "importance": "required",
+            "status": "unknown",
+            "jobQuote": "Write technical investigation reports.",
+            "backgroundQuote": "",
+            "rationale": "The background does not state experience writing formal investigation reports, so this is an open question despite related research communication experience being plausible.",
+            "clarification": "Have you written technical reports that explain a problem, evidence, and conclusion?",
+            "beginnerObjectives": [
+              "Learn a clear structure for a technical investigation report.",
+              "Practice writing concise results, evidence, and conclusion sections."
+            ],
+            "intermediateObjectives": [
+              "Tailor a report for a technical audience with recommendations and uncertainty noted.",
+              "Present figures and tables that support a root-cause argument."
+            ],
+            "nextSteps": [
+              "Review examples of short technical reports or lab investigation summaries.",
+              "Draft a one-page report from a past experiment using problem-evidence-conclusion structure.",
+              "Practice writing an executive summary for a non-specialist reader."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "category": "Communication and workflow",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "id": "skill-12",
+            "name": "Collaborate with manufacturing engineers",
+            "importance": "required",
+            "status": "unknown",
+            "jobQuote": "Collaborate with manufacturing engineers.",
+            "backgroundQuote": "",
+            "rationale": "The background does not mention cross-functional collaboration with manufacturing engineers, so this is unconfirmed rather than absent.",
+            "clarification": "Have you worked with engineers or other non-academic stakeholders on shared technical tasks?",
+            "beginnerObjectives": [
+              "Learn how to communicate technical results to a non-academic team.",
+              "Practice turning lab findings into action-oriented updates."
+            ],
+            "intermediateObjectives": [
+              "Coordinate responsibilities and follow-up actions in a cross-functional project.",
+              "Adapt your language for production or manufacturing priorities."
+            ],
+            "nextSteps": [
+              "Reflect on examples where you explained technical work to non-specialists.",
+              "Practice a short status update that includes issue, impact, and next step.",
+              "Read about communication norms in manufacturing or engineering teams."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "category": "Communication and workflow",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "id": "skill-13",
+            "name": "Apply laboratory chemical safety procedures",
+            "importance": "required",
+            "status": "unknown",
+            "jobQuote": "Apply laboratory chemical safety procedures.",
+            "backgroundQuote": "",
+            "rationale": "The job requires safe laboratory practice, but the background does not state whether you have training or experience with the specific chemical safety procedures used in this role.",
+            "clarification": "Have you worked with laboratory chemical safety procedures in a relevant setting, and if so which ones?",
+            "beginnerObjectives": [
+              "Review core lab chemical safety rules, PPE, labeling, storage, and spill response.",
+              "Learn how safety procedures are documented and followed in an optical or spectroscopy laboratory."
+            ],
+            "intermediateObjectives": [
+              "Practice identifying hazards and choosing controls for typical wet-lab and instrument workflows.",
+              "Learn how to record and report safety incidents or near-misses in a lab setting."
+            ],
+            "nextSteps": [
+              "Read your institution’s chemical hygiene and safety guidance.",
+              "Make a checklist of PPE, waste handling, and spill-response steps for common lab tasks.",
+              "Review SDS use and chemical compatibility basics before any hands-on work."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "category": "Instruments and software",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "id": "skill-14",
+            "name": "use spectroscopic ellipsometry",
+            "importance": "preferred",
+            "status": "unknown",
+            "jobQuote": "Preferred: use spectroscopic ellipsometry.",
+            "backgroundQuote": "",
+            "rationale": "Spectroscopic ellipsometry is preferred for the role, but your background only mentions general spectroscopy and optical alignment, not ellipsometry specifically.",
+            "clarification": "Have you used spectroscopic ellipsometry, or would this be a new technique for you?",
+            "beginnerObjectives": [
+              "Learn the basic principle of spectroscopic ellipsometry and what parameters it measures.",
+              "Understand how ellipsometry data are acquired and what sample properties affect the results."
+            ],
+            "intermediateObjectives": [
+              "Practice interpreting example ellipsometry outputs and fitting reports.",
+              "Compare ellipsometry with other spectroscopy techniques you have used to identify transferable concepts."
+            ],
+            "nextSteps": [
+              "Read an introductory guide to ellipsometry geometry, Ψ/Δ, and common outputs.",
+              "Look at sample datasets or tutorials to understand typical acquisition and analysis steps.",
+              "Note which parts of your current spectroscopy experience may transfer to ellipsometry."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "category": "Eligibility",
+            "basis": "explicit",
+            "requirementType": "eligibility",
+            "id": "skill-15",
+            "name": "a degree in chemistry, physics or engineering",
+            "importance": "required",
+            "status": "unknown",
+            "jobQuote": "Eligibility: a degree in chemistry, physics or engineering.",
+            "backgroundQuote": "",
+            "rationale": "The job requires a qualifying degree, and your background states you are a final-year chemistry PhD student, which suggests likely alignment but does not fully verify the formal degree requirement here.",
+            "clarification": "Please confirm whether you will hold the required chemistry degree at the time of application or start date.",
+            "beginnerObjectives": [
+              "Confirm how your current degree status matches the job’s formal eligibility wording.",
+              "Prepare documentation that shows your degree field and expected completion date."
+            ],
+            "intermediateObjectives": [
+              "Check whether the employer treats a pending PhD as meeting the eligibility requirement.",
+              "Review how to present degree status clearly in an application without overstating completion."
+            ],
+            "nextSteps": [
+              "Verify the exact degree requirement with the job posting or recruiter.",
+              "Gather transcripts or enrollment/completion evidence if needed.",
+              "State your current PhD status precisely in application materials."
+            ],
+            "activity": "recommendation_only"
+          }
+        ],
+        "notes": [
+          "AI suggestions can be incomplete or wrong. Review every status before making a plan.",
+          "Missing information is not missing competence. Unknown items remain clarification tasks unless you choose otherwise.",
+          "Job-first inventory: every extracted requirement was compared; AI extraction can still miss or misinterpret items. Review coverage is not a hiring-fit score.",
+          "Saved plans and progressive lessons are separately generated by AI. Prepared SPC practice follows reviewed rules.",
+          "Unverifiable job citations are excluded; unverifiable background citations become unknown rather than gaps. Review for missed requirements."
+        ],
+        "coverLetterReview": []
+      },
+      "corrections": {
+        "skill-1": {
+          "experience": "proficient",
+          "status": "have_experience",
+          "level": "intermediate",
+          "addedExperience": "Synthetic learner confirmation for evaluation.",
+          "reviewed": true
+        },
+        "skill-2": {
+          "experience": "proficient",
+          "status": "have_experience",
+          "level": "beginner",
+          "addedExperience": "Synthetic learner confirmation for evaluation.",
+          "reviewed": true
+        },
+        "skill-3": {
+          "experience": "proficient",
+          "status": "have_experience",
+          "level": "beginner",
+          "addedExperience": "Synthetic learner confirmation for evaluation.",
+          "reviewed": true
+        },
+        "skill-4": {
+          "experience": "none",
+          "status": "needs_learning",
+          "level": "beginner",
+          "addedExperience": "Synthetic learner confirmation for evaluation.",
+          "reviewed": true
+        },
+        "skill-5": {
+          "experience": "none",
+          "status": "needs_learning",
+          "level": "beginner",
+          "addedExperience": "Synthetic learner confirmation for evaluation.",
+          "reviewed": true
+        },
+        "skill-6": {
+          "experience": "none",
+          "status": "needs_learning",
+          "level": "beginner",
+          "addedExperience": "Synthetic learner confirmation for evaluation.",
+          "reviewed": true
+        },
+        "skill-7": {
+          "experience": "none",
+          "status": "needs_learning",
+          "level": "beginner",
+          "addedExperience": "Synthetic learner confirmation for evaluation.",
+          "reviewed": true
+        },
+        "skill-8": {
+          "experience": "proficient",
+          "status": "have_experience",
+          "level": "beginner",
+          "addedExperience": "Synthetic learner confirmation for evaluation.",
+          "reviewed": true
+        },
+        "skill-9": {
+          "experience": "none",
+          "status": "needs_learning",
+          "level": "beginner",
+          "addedExperience": "Synthetic learner confirmation for evaluation.",
+          "reviewed": true
+        },
+        "skill-10": {
+          "experience": "none",
+          "status": "needs_learning",
+          "level": "beginner",
+          "addedExperience": "Synthetic learner confirmation for evaluation.",
+          "reviewed": true
+        },
+        "skill-11": {
+          "experience": "none",
+          "status": "needs_learning",
+          "level": "beginner",
+          "addedExperience": "Synthetic learner confirmation for evaluation.",
+          "reviewed": true
+        },
+        "skill-12": {
+          "experience": "none",
+          "status": "needs_learning",
+          "level": "beginner",
+          "addedExperience": "Synthetic learner confirmation for evaluation.",
+          "reviewed": true
+        },
+        "skill-13": {
+          "experience": "none",
+          "status": "needs_learning",
+          "level": "beginner",
+          "addedExperience": "Synthetic learner confirmation for evaluation.",
+          "reviewed": true
+        },
+        "skill-14": {
+          "experience": "none",
+          "status": "needs_learning",
+          "level": "beginner",
+          "addedExperience": "Synthetic learner confirmation for evaluation.",
+          "reviewed": true
+        },
+        "skill-15": {
+          "experience": "unconfirmed",
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "Synthetic learner confirmation for evaluation.",
+          "reviewed": true
+        }
+      },
+      "practice": {}
+    },
+    "plans": [
+      {
+        "backlog": [
+          "skill-5",
+          "skill-6",
+          "skill-7",
+          "skill-9",
+          "skill-10",
+          "skill-11",
+          "skill-12",
+          "skill-13",
+          "skill-14"
+        ],
+        "id": "a143a78c-77e3-42be-ab98-26e807fb7331",
+        "sourceRevision": 1,
+        "createdAt": "2026-12-01T03:01:42.407Z",
+        "introduction": "Here is a focused learning plan based only on the two reviewed learning needs you confirmed. It prioritizes the required skills and does not treat your existing spectroscopy, optical alignment, or experiment-design experience as deficits.",
+        "source": "live",
+        "modules": [
+          {
+            "id": "c5deff75-897b-4744-8a7b-dfe1304bc353",
+            "title": "Python instrument-control logic for laboratory measurements",
+            "skillIds": [
+              "skill-1"
+            ],
+            "level": "intermediate",
+            "objectives": [
+              "Interpret a simple instrument communication workflow and map it into Python program structure, including setup, command/response handling, data capture, and shutdown.",
+              "Debug intermediate-level control logic issues by tracing multi-step failures such as missing responses, incorrect command order, timing problems, or malformed parsed values.",
+              "Design a small measurement routine that coordinates repeated acquisitions, parameter changes, metadata capture, and basic error handling without assuming any specific vendor library or instrument.",
+              "Evaluate tradeoffs between script readability, reliability, and recoverability when organizing functions, loops, logging, and exception paths for lab measurements.",
+              "Inspect hypothetical instrument-output records and determine how Python should validate responses before storing results for later analysis. "
+            ],
+            "relevance": "This role explicitly requires developing Python instrument-control routines. A focused module here supports moving from laboratory data analysis into building reliable automated measurement workflows for optical process development.",
+            "estimatedMinutes": 10,
+            "prerequisiteIds": [],
+            "progress": {
+              "exercises": {},
+              "completed": false,
+              "simplerShown": false,
+              "rejected": false
+            },
+            "history": [],
+            "reports": []
+          },
+          {
+            "id": "ed8fc5fb-6fb5-4e0a-a0b5-537a226f9459",
+            "title": "Foundations of statistical process control for measurement repeatability",
+            "skillIds": [
+              "skill-4"
+            ],
+            "level": "beginner",
+            "objectives": [
+              "Explain the purpose of statistical process control in monitoring repeatability and distinguish routine variation from signals that may need investigation.",
+              "Calculate and interpret basic repeatability monitoring quantities from small datasets, such as center lines and simple control-limit concepts at a beginner level.",
+              "Read a basic control chart and identify common situations such as stable behavior, drift, shifts, or unusual points that suggest further review.",
+              "Choose an appropriate simple monitoring approach for repeated laboratory measurements based on subgrouping, measurement frequency, and the practical question being asked.",
+              "Use a Hypothetical example to connect repeatability monitoring to optical measurement workflows, while recognizing that SPC flags do not by themselves prove root cause."
+            ],
+            "relevance": "The role requires using statistical process control to monitor repeatability, and you explicitly confirmed no formal SPC training. This module builds the foundation needed to interpret repeatability data in a process-development setting.",
+            "estimatedMinutes": 8,
+            "prerequisiteIds": [],
+            "progress": {
+              "exercises": {},
+              "completed": false,
+              "simplerShown": false,
+              "rejected": false
+            },
+            "history": [],
+            "reports": []
+          }
+        ],
+        "clarifications": [
+          "a degree in chemistry, physics or engineering (required): Please confirm whether you will hold the required chemistry degree at the time of application or start date."
+        ]
+      },
+      {
+        "backlog": [
+          "skill-6",
+          "skill-9",
+          "skill-10",
+          "skill-12",
+          "skill-13",
+          "skill-14"
+        ],
+        "id": "76fd4f7c-1db3-4e1d-903d-271e9344203f",
+        "sourceRevision": 2,
+        "createdAt": "2026-12-01T03:04:55.745Z",
+        "introduction": "You already bring relevant laboratory strengths in spectroscopy, optical alignment, experimental design, and data analysis, so this plan focuses only on a few required beginner gaps that most directly support process-development work. To stay focused, the modules prioritize core measurement quality skills first, then structured investigation and communication. Other reviewed needs such as SQL, Git, manufacturing collaboration, chemical safety, and calibration records are important but are not included here because only a small number of modules can be prioritized at once.",
+        "source": "live",
+        "modules": [
+          {
+            "id": "547cfc68-7f23-4b1d-93c2-2f163312fd65",
+            "title": "Foundations of Statistical Process Control for Measurement Repeatability",
+            "skillIds": [
+              "skill-4"
+            ],
+            "level": "beginner",
+            "objectives": [
+              "Explain the purpose of statistical process control in monitoring process and measurement repeatability.",
+              "Identify common SPC chart elements such as center lines, limits, trends, and out-of-control signals at a beginner level.",
+              "Distinguish routine variation from unusual variation using simple measurement examples.",
+              "Choose basic follow-up actions when repeatability appears to shift or drift."
+            ],
+            "relevance": "This role includes monitoring repeatability in optical and spectroscopy measurements. SPC gives you a practical framework for spotting instability early before it affects process-development decisions.",
+            "estimatedMinutes": 45,
+            "prerequisiteIds": [],
+            "progress": {
+              "exercises": {},
+              "completed": false,
+              "simplerShown": false,
+              "rejected": false
+            },
+            "history": [],
+            "reports": []
+          },
+          {
+            "id": "bab02622-8a85-4648-b3fc-967705088fa1",
+            "title": "Beginner Gauge R&R for Evaluating Measurement System Variation",
+            "skillIds": [
+              "skill-5"
+            ],
+            "level": "beginner",
+            "objectives": [
+              "Describe what gauge repeatability and reproducibility studies are designed to evaluate.",
+              "Identify the basic sources of variation in a Gauge R&R context, including equipment, operator, and part-to-part effects.",
+              "Interpret simple Gauge R&R outputs at a conceptual level to judge whether a measurement system may be fit for comparison work.",
+              "Recognize when a Gauge R&R concern could limit confidence in process-development conclusions."
+            ],
+            "relevance": "Because the role relies on spectroscopy and optical measurements, understanding whether variation comes from the process or from the measurement system is essential for credible decision-making.",
+            "estimatedMinutes": 45,
+            "prerequisiteIds": [
+              "547cfc68-7f23-4b1d-93c2-2f163312fd65"
+            ],
+            "progress": {
+              "exercises": {},
+              "completed": false,
+              "simplerShown": false,
+              "rejected": false
+            },
+            "history": [],
+            "reports": []
+          },
+          {
+            "id": "2ad6105a-c9d2-40ad-b61d-6544dec05030",
+            "title": "Root-Cause Investigation and Technical Reporting for Unusual Measurements",
+            "skillIds": [
+              "skill-7",
+              "skill-11"
+            ],
+            "level": "beginner",
+            "objectives": [
+              "Use a simple structured approach to frame an unusual measurement event, including what changed, what stayed constant, and what evidence is available.",
+              "Generate and organize plausible root-cause hypotheses across measurement setup, sample, environment, method, and data handling.",
+              "Separate observations, interpretations, and next-step actions in an investigation summary.",
+              "Draft a concise technical investigation report with clear problem statement, evidence summary, hypotheses, and recommended follow-up."
+            ],
+            "relevance": "The role requires investigating unusual measurements and writing technical reports. This module connects your existing experimental mindset to a more structured industry-style investigation workflow.",
+            "estimatedMinutes": 45,
+            "prerequisiteIds": [
+              "547cfc68-7f23-4b1d-93c2-2f163312fd65",
+              "bab02622-8a85-4648-b3fc-967705088fa1"
+            ],
+            "progress": {
+              "exercises": {},
+              "completed": false,
+              "simplerShown": false,
+              "rejected": false
+            },
+            "history": [],
+            "reports": []
+          }
+        ],
+        "clarifications": [
+          "a degree in chemistry, physics or engineering (required): Please confirm whether you will hold the required chemistry degree at the time of application or start date."
+        ]
+      }
+    ]
+  },
+  "plan": {
+    "backlog": [
+      "skill-5",
+      "skill-6",
+      "skill-7",
+      "skill-9",
+      "skill-10",
+      "skill-11",
+      "skill-12",
+      "skill-13",
+      "skill-14"
+    ],
+    "id": "a143a78c-77e3-42be-ab98-26e807fb7331",
+    "sourceRevision": 1,
+    "createdAt": "2026-12-01T03:01:42.407Z",
+    "introduction": "Here is a focused learning plan based only on the two reviewed learning needs you confirmed. It prioritizes the required skills and does not treat your existing spectroscopy, optical alignment, or experiment-design experience as deficits.",
+    "source": "live",
+    "modules": [
+      {
+        "id": "c5deff75-897b-4744-8a7b-dfe1304bc353",
+        "title": "Python instrument-control logic for laboratory measurements",
+        "skillIds": [
+          "skill-1"
+        ],
+        "level": "intermediate",
+        "objectives": [
+          "Interpret a simple instrument communication workflow and map it into Python program structure, including setup, command/response handling, data capture, and shutdown.",
+          "Debug intermediate-level control logic issues by tracing multi-step failures such as missing responses, incorrect command order, timing problems, or malformed parsed values.",
+          "Design a small measurement routine that coordinates repeated acquisitions, parameter changes, metadata capture, and basic error handling without assuming any specific vendor library or instrument.",
+          "Evaluate tradeoffs between script readability, reliability, and recoverability when organizing functions, loops, logging, and exception paths for lab measurements.",
+          "Inspect hypothetical instrument-output records and determine how Python should validate responses before storing results for later analysis. "
+        ],
+        "relevance": "This role explicitly requires developing Python instrument-control routines. A focused module here supports moving from laboratory data analysis into building reliable automated measurement workflows for optical process development.",
+        "estimatedMinutes": 10,
+        "prerequisiteIds": [],
+        "progress": {
+          "exercises": {},
+          "completed": false,
+          "simplerShown": false,
+          "rejected": false
+        },
+        "history": [],
+        "reports": []
+      },
+      {
+        "id": "ed8fc5fb-6fb5-4e0a-a0b5-537a226f9459",
+        "title": "Foundations of statistical process control for measurement repeatability",
+        "skillIds": [
+          "skill-4"
+        ],
+        "level": "beginner",
+        "objectives": [
+          "Explain the purpose of statistical process control in monitoring repeatability and distinguish routine variation from signals that may need investigation.",
+          "Calculate and interpret basic repeatability monitoring quantities from small datasets, such as center lines and simple control-limit concepts at a beginner level.",
+          "Read a basic control chart and identify common situations such as stable behavior, drift, shifts, or unusual points that suggest further review.",
+          "Choose an appropriate simple monitoring approach for repeated laboratory measurements based on subgrouping, measurement frequency, and the practical question being asked.",
+          "Use a Hypothetical example to connect repeatability monitoring to optical measurement workflows, while recognizing that SPC flags do not by themselves prove root cause."
+        ],
+        "relevance": "The role requires using statistical process control to monitor repeatability, and you explicitly confirmed no formal SPC training. This module builds the foundation needed to interpret repeatability data in a process-development setting.",
+        "estimatedMinutes": 8,
+        "prerequisiteIds": [],
+        "progress": {
+          "exercises": {},
+          "completed": false,
+          "simplerShown": false,
+          "rejected": false
+        },
+        "history": [],
+        "reports": []
+      }
+    ],
+    "clarifications": [
+      "a degree in chemistry, physics or engineering (required): Please confirm whether you will hold the required chemistry degree at the time of application or start date."
+    ]
+  },
+  "cleanup": {
+    "jobsRemoved": 1,
+    "accountsRemoved": 1,
+    "failures": []
+  }
+}

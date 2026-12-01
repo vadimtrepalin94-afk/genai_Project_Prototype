@@ -7,7 +7,8 @@ import {
 } from "@workspace/api-zod";
 import { ownedJob, publicJob, persist, summaries, insertJob, removeJob } from "../lib/learning/store";
 import { applyEvent, fail, freshProgress, LearningError, sourceHash, validateSnapshot, type StoredModule } from "../lib/learning/domain";
-import { generatePlan, generateLesson } from "../lib/learning/generation";
+import { generatePlan } from "../lib/learning/generation";
+import { generateProgressive } from "../lib/learning/progressive";
 import { getClerkProxyHost } from "../middlewares/clerkProxyMiddleware";
 
 const router = Router();
@@ -74,10 +75,11 @@ router.post("/jobs/:jobId/plan", wrap(async (req, res, owner) => {
   const row = await ownedJob(owner, id(req)), input = GenerateLearningPlanBody.parse(req.body);
   checkRevision(row.revision, input.expectedRevision);
   const existing = row.data.plans.slice().reverse().find(p => p.sourceRevision === row.sourceRevision);
-  if (existing && !input.regenerate) { res.json(publicJob(row)); return; }
+  if (existing && !input.regenerate && !input.skillIds?.length) { res.json(publicJob(row)); return; }
   if (input.regenerate && !input.acknowledgeReset) fail(400, "CONFIRM_REGENERATION", "Confirm creating a new plan version. Earlier plans and attempts will remain available.");
-  const output = await generating(owner, row.id, () => generatePlan(row.data.snapshot, row.sourceRevision));
+  const output = await generating(owner, row.id, () => generatePlan(row.data.snapshot, row.sourceRevision, undefined, input.skillIds));
   row.data.plans.push(output);
+  delete row.data.lastModuleId;
   // The compare-and-swap also prevents saving a late AI result after edit/deletion.
   res.json(await persist(row, input.expectedRevision));
 }));
@@ -85,13 +87,19 @@ router.post("/jobs/:jobId/modules/:moduleId/generate", wrap(async (req, res, own
   const row = await ownedJob(owner, id(req)), input = GenerateLearningModuleBody.parse(req.body);
   checkRevision(row.revision, input.expectedRevision);
   const module = moduleFor(row, String(req.params.moduleId));
-  if (module.content && !input.regenerate) { res.json(publicJob(row)); return; }
+  if (module.content && !input.regenerate && !input.sectionId) { res.json(publicJob(row)); return; }
+  if (input.sectionId && module.content?.sections?.some(s => s.id === input.sectionId) && !input.regenerate) { res.json(publicJob(row)); return; }
   const containing = row.data.plans.find(p => p.modules.some(m => m.id === module.id))!;
   if (containing.sourceRevision !== row.sourceRevision) fail(409, "STALE_PLAN", "These sources were edited. Previous content remains viewable; generate a new plan before new lessons.");
-  if (module.content && !input.acknowledgeReset) fail(400, "CONFIRM_REGENERATION", "Confirm archiving the existing lesson and attempts before generating a replacement.");
-  const lesson = await generating(owner, row.id, () => generateLesson(row.data.snapshot, module));
-  if (module.content) module.history.push({ archivedAt: new Date().toISOString(), content: module.content, progress: structuredClone(module.progress) });
-  module.content = lesson; module.progress = freshProgress(); row.data.lastModuleId = module.id;
+  if (module.content && input.regenerate && !input.acknowledgeReset) fail(400, "CONFIRM_REGENERATION", "Confirm archiving the existing lesson and attempts before generating a replacement.");
+  if (input.sectionId && !module.outline) fail(409, "LEGACY_LESSON", "This earlier lesson remains unchanged. Explicitly regenerate to create progressive sections.");
+  if (input.regenerate) {
+    if (module.content) module.history.push({ archivedAt: new Date().toISOString(), content: module.content, progress: structuredClone(module.progress) });
+    delete module.content; delete module.outline; module.progress = freshProgress();
+  }
+  // Mutations are committed only after successful generation and quality validation.
+  await generating(owner, row.id, () => generateProgressive(row.data.snapshot, module, input.sectionId));
+  row.data.lastModuleId = module.id;
   res.json(await persist(row, input.expectedRevision));
 }));
 router.post("/jobs/:jobId/modules/:moduleId/events", wrap(async (req, res, owner) => {
@@ -100,7 +108,7 @@ router.post("/jobs/:jobId/modules/:moduleId/events", wrap(async (req, res, owner
   const module = moduleFor(row, String(req.params.moduleId));
   const plan = row.data.plans.find(p => p.modules.some(m => m.id === module.id))!;
   if (module.prerequisiteIds.some(prereq => !plan.modules.find(m => m.id === prereq)?.progress.completed)) fail(409, "PREREQUISITE", "Complete the earlier prerequisite module first.");
-  applyEvent(module, input.action, input.exerciseId, input.choiceId);
+  applyEvent(module, input.action, input.exerciseId, input.choiceId, input.responseText);
   row.data.lastModuleId = module.id;
   res.json(await persist(row, input.expectedRevision));
 }));

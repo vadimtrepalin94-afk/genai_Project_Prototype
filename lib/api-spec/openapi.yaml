@@ -336,10 +336,13 @@ components:
       type: object
       required: [id, name, importance, status, jobQuote, backgroundQuote, rationale, clarification, beginnerObjectives, intermediateObjectives, nextSteps, activity]
       properties:
+        category: { type: string }
+        basis: { type: string, enum: [explicit, inferred] }
+        requirementType: { type: string, enum: [skill, eligibility] }
         id: { type: string }
         name: { type: string }
         importance: { type: string, enum: [required, preferred, unclear] }
-        status: { type: string, enum: [potential_gap, transferable, unknown] }
+        status: { type: string, enum: [potential_gap, transferable, unknown, demonstrated] }
         jobQuote: { type: string }
         backgroundQuote: { type: string }
         rationale: { type: string }
@@ -383,6 +386,8 @@ components:
       type: object
       required: [status, level, addedExperience, reviewed]
       properties:
+        experience: { type: string, enum: [none, some, proficient, unconfirmed, irrelevant] }
+        practiceRequested: { type: boolean }
         status: { type: string, enum: [needs_learning, have_experience, unsure, reject] }
         level: { type: string, enum: [beginner, intermediate] }
         addedExperience: { type: string, maxLength: 2000 }
@@ -419,6 +424,8 @@ components:
       type: object
       required: [expectedRevision, regenerate, acknowledgeReset]
       properties:
+        sectionId: { type: string }
+        skillIds: { type: array, items: { type: string } }
         expectedRevision: { type: integer, minimum: 1 }
         regenerate: { type: boolean }
         acknowledgeReset: { type: boolean }
@@ -426,6 +433,7 @@ components:
       type: object
       required: [expectedRevision, action]
       properties:
+        responseText: { type: string, maxLength: 3000 }
         expectedRevision: { type: integer, minimum: 1 }
         action: { type: string, enum: [open, select, answer, hint, simpler] }
         exerciseId: { type: string }
@@ -447,6 +455,8 @@ components:
       type: object
       required: [id, kind, prompt, choices, hints, optional, objectiveIndexes]
       properties:
+        interaction: { type: string, enum: [single_choice, sequencing, short_explanation] }
+        assessmentCriteria: { type: array, items: { type: string } }
         id: { type: string }
         kind: { type: string, enum: [knowledge, scenario] }
         prompt: { type: string }
@@ -458,6 +468,7 @@ components:
       type: object
       required: [explanation, workedExample, simplerExplanation, completionSummary, exercises]
       properties:
+        sections: { type: array, items: { $ref: "#/components/schemas/LessonSection" } }
         explanation: { type: string }
         workedExample: { type: string }
         simplerExplanation: { type: string }
@@ -467,6 +478,10 @@ components:
       type: object
       required: [attempts, correct, hintsUsed, feedback]
       properties:
+        firstAttemptCorrect: { type: boolean }
+        firstAttemptHints: { type: integer }
+        responseText: { type: string }
+        optionFeedback: { type: array, items: { type: string } }
         selectedId: { type: string }
         attempts: { type: integer }
         correct: { type: boolean }
@@ -494,6 +509,7 @@ components:
       type: object
       required: [id, title, skillIds, level, objectives, relevance, estimatedMinutes, prerequisiteIds, progress, history, reports]
       properties:
+        outline: { type: array, items: { $ref: "#/components/schemas/ModuleSectionOutline" } }
         id: { type: string }
         title: { type: string }
         skillIds: { type: array, items: { type: string } }
@@ -510,6 +526,7 @@ components:
       type: object
       required: [id, sourceRevision, createdAt, introduction, source, modules, clarifications]
       properties:
+        backlog: { type: array, items: { type: string } }
         id: { type: string }
         sourceRevision: { type: integer }
         createdAt: { type: string }
@@ -517,6 +534,26 @@ components:
         source: { type: string, enum: [live, no_learning_needs] }
         modules: { type: array, items: { $ref: "#/components/schemas/PersonalizedModule" } }
         clarifications: { type: array, items: { type: string } }
+    ModuleSectionOutline:
+      type: object
+      required: [id, title, objectives, prerequisites, purpose]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        objectives: { type: array, items: { type: string } }
+        prerequisites: { type: array, items: { type: string } }
+        purpose: { type: string }
+    LessonSection:
+      type: object
+      required: [id, title, explanation, workedExample, simplerExplanation, takeaways, exerciseIds]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        explanation: { type: string }
+        workedExample: { type: string }
+        simplerExplanation: { type: string }
+        takeaways: { type: string }
+        exerciseIds: { type: array, items: { type: string } }
     LearningJob:
       type: object
       required: [id, role, company, revision, sourceRevision, updatedAt, snapshot, plans]

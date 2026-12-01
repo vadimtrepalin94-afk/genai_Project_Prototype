@@ -47,10 +47,13 @@ export const SaveLearningJobBody = zod.object({
   "model": zod.string(),
   "roleSummary": zod.string(),
   "skills": zod.array(zod.object({
+  "category": zod.string().optional(),
+  "basis": zod.enum(['explicit', 'inferred']).optional(),
+  "requirementType": zod.enum(['skill', 'eligibility']).optional(),
   "id": zod.string(),
   "name": zod.string(),
   "importance": zod.enum(['required', 'preferred', 'unclear']),
-  "status": zod.enum(['potential_gap', 'transferable', 'unknown']),
+  "status": zod.enum(['potential_gap', 'transferable', 'unknown', 'demonstrated']),
   "jobQuote": zod.string(),
   "backgroundQuote": zod.string(),
   "rationale": zod.string(),
@@ -69,6 +72,8 @@ export const SaveLearningJobBody = zod.object({
 })).optional()
 }),
   "corrections": zod.record(zod.string(), zod.object({
+  "experience": zod.enum(['none', 'some', 'proficient', 'unconfirmed', 'irrelevant']).optional(),
+  "practiceRequested": zod.boolean().optional(),
   "status": zod.enum(['needs_learning', 'have_experience', 'unsure', 'reject']),
   "level": zod.enum(['beginner', 'intermediate']),
   "addedExperience": zod.string().max(saveLearningJobBodySnapshotCorrectionsAddedExperienceMax),
@@ -107,10 +112,13 @@ export const SaveLearningJobResponse = zod.object({
   "model": zod.string(),
   "roleSummary": zod.string(),
   "skills": zod.array(zod.object({
+  "category": zod.string().optional(),
+  "basis": zod.enum(['explicit', 'inferred']).optional(),
+  "requirementType": zod.enum(['skill', 'eligibility']).optional(),
   "id": zod.string(),
   "name": zod.string(),
   "importance": zod.enum(['required', 'preferred', 'unclear']),
-  "status": zod.enum(['potential_gap', 'transferable', 'unknown']),
+  "status": zod.enum(['potential_gap', 'transferable', 'unknown', 'demonstrated']),
   "jobQuote": zod.string(),
   "backgroundQuote": zod.string(),
   "rationale": zod.string(),
@@ -129,6 +137,8 @@ export const SaveLearningJobResponse = zod.object({
 })).optional()
 }),
   "corrections": zod.record(zod.string(), zod.object({
+  "experience": zod.enum(['none', 'some', 'proficient', 'unconfirmed', 'irrelevant']).optional(),
+  "practiceRequested": zod.boolean().optional(),
   "status": zod.enum(['needs_learning', 'have_experience', 'unsure', 'reject']),
   "level": zod.enum(['beginner', 'intermediate']),
   "addedExperience": zod.string().max(saveLearningJobResponseSnapshotCorrectionsAddedExperienceMax),
@@ -137,12 +147,20 @@ export const SaveLearningJobResponse = zod.object({
   "practice": zod.record(zod.string(), zod.unknown())
 }),
   "plans": zod.array(zod.object({
+  "backlog": zod.array(zod.string()).optional(),
   "id": zod.string(),
   "sourceRevision": zod.number().int(),
   "createdAt": zod.string(),
   "introduction": zod.string(),
   "source": zod.enum(['live', 'no_learning_needs']),
   "modules": zod.array(zod.object({
+  "outline": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "objectives": zod.array(zod.string()),
+  "prerequisites": zod.array(zod.string()),
+  "purpose": zod.string()
+})).optional(),
   "id": zod.string(),
   "title": zod.string(),
   "skillIds": zod.array(zod.string()),
@@ -152,11 +170,22 @@ export const SaveLearningJobResponse = zod.object({
   "estimatedMinutes": zod.number().int(),
   "prerequisiteIds": zod.array(zod.string()),
   "content": zod.object({
+  "sections": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "explanation": zod.string(),
+  "workedExample": zod.string(),
+  "simplerExplanation": zod.string(),
+  "takeaways": zod.string(),
+  "exerciseIds": zod.array(zod.string())
+})).optional(),
   "explanation": zod.string(),
   "workedExample": zod.string(),
   "simplerExplanation": zod.string(),
   "completionSummary": zod.string(),
   "exercises": zod.array(zod.object({
+  "interaction": zod.enum(['single_choice', 'sequencing', 'short_explanation']).optional(),
+  "assessmentCriteria": zod.array(zod.string()).optional(),
   "id": zod.string(),
   "kind": zod.enum(['knowledge', 'scenario']),
   "prompt": zod.string(),
@@ -172,6 +201,10 @@ export const SaveLearningJobResponse = zod.object({
   "progress": zod.object({
   "currentExerciseId": zod.string().optional(),
   "exercises": zod.record(zod.string(), zod.object({
+  "firstAttemptCorrect": zod.boolean().optional(),
+  "firstAttemptHints": zod.number().int().optional(),
+  "responseText": zod.string().optional(),
+  "optionFeedback": zod.array(zod.string()).optional(),
   "selectedId": zod.string().optional(),
   "attempts": zod.number().int(),
   "correct": zod.boolean(),
@@ -185,11 +218,22 @@ export const SaveLearningJobResponse = zod.object({
   "history": zod.array(zod.object({
   "archivedAt": zod.string(),
   "content": zod.object({
+  "sections": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "explanation": zod.string(),
+  "workedExample": zod.string(),
+  "simplerExplanation": zod.string(),
+  "takeaways": zod.string(),
+  "exerciseIds": zod.array(zod.string())
+})).optional(),
   "explanation": zod.string(),
   "workedExample": zod.string(),
   "simplerExplanation": zod.string(),
   "completionSummary": zod.string(),
   "exercises": zod.array(zod.object({
+  "interaction": zod.enum(['single_choice', 'sequencing', 'short_explanation']).optional(),
+  "assessmentCriteria": zod.array(zod.string()).optional(),
   "id": zod.string(),
   "kind": zod.enum(['knowledge', 'scenario']),
   "prompt": zod.string(),
@@ -205,6 +249,10 @@ export const SaveLearningJobResponse = zod.object({
   "progress": zod.object({
   "currentExerciseId": zod.string().optional(),
   "exercises": zod.record(zod.string(), zod.object({
+  "firstAttemptCorrect": zod.boolean().optional(),
+  "firstAttemptHints": zod.number().int().optional(),
+  "responseText": zod.string().optional(),
+  "optionFeedback": zod.array(zod.string()).optional(),
   "selectedId": zod.string().optional(),
   "attempts": zod.number().int(),
   "correct": zod.boolean(),
@@ -255,10 +303,13 @@ export const GetLearningJobResponse = zod.object({
   "model": zod.string(),
   "roleSummary": zod.string(),
   "skills": zod.array(zod.object({
+  "category": zod.string().optional(),
+  "basis": zod.enum(['explicit', 'inferred']).optional(),
+  "requirementType": zod.enum(['skill', 'eligibility']).optional(),
   "id": zod.string(),
   "name": zod.string(),
   "importance": zod.enum(['required', 'preferred', 'unclear']),
-  "status": zod.enum(['potential_gap', 'transferable', 'unknown']),
+  "status": zod.enum(['potential_gap', 'transferable', 'unknown', 'demonstrated']),
   "jobQuote": zod.string(),
   "backgroundQuote": zod.string(),
   "rationale": zod.string(),
@@ -277,6 +328,8 @@ export const GetLearningJobResponse = zod.object({
 })).optional()
 }),
   "corrections": zod.record(zod.string(), zod.object({
+  "experience": zod.enum(['none', 'some', 'proficient', 'unconfirmed', 'irrelevant']).optional(),
+  "practiceRequested": zod.boolean().optional(),
   "status": zod.enum(['needs_learning', 'have_experience', 'unsure', 'reject']),
   "level": zod.enum(['beginner', 'intermediate']),
   "addedExperience": zod.string().max(getLearningJobResponseSnapshotCorrectionsAddedExperienceMax),
@@ -285,12 +338,20 @@ export const GetLearningJobResponse = zod.object({
   "practice": zod.record(zod.string(), zod.unknown())
 }),
   "plans": zod.array(zod.object({
+  "backlog": zod.array(zod.string()).optional(),
   "id": zod.string(),
   "sourceRevision": zod.number().int(),
   "createdAt": zod.string(),
   "introduction": zod.string(),
   "source": zod.enum(['live', 'no_learning_needs']),
   "modules": zod.array(zod.object({
+  "outline": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "objectives": zod.array(zod.string()),
+  "prerequisites": zod.array(zod.string()),
+  "purpose": zod.string()
+})).optional(),
   "id": zod.string(),
   "title": zod.string(),
   "skillIds": zod.array(zod.string()),
@@ -300,11 +361,22 @@ export const GetLearningJobResponse = zod.object({
   "estimatedMinutes": zod.number().int(),
   "prerequisiteIds": zod.array(zod.string()),
   "content": zod.object({
+  "sections": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "explanation": zod.string(),
+  "workedExample": zod.string(),
+  "simplerExplanation": zod.string(),
+  "takeaways": zod.string(),
+  "exerciseIds": zod.array(zod.string())
+})).optional(),
   "explanation": zod.string(),
   "workedExample": zod.string(),
   "simplerExplanation": zod.string(),
   "completionSummary": zod.string(),
   "exercises": zod.array(zod.object({
+  "interaction": zod.enum(['single_choice', 'sequencing', 'short_explanation']).optional(),
+  "assessmentCriteria": zod.array(zod.string()).optional(),
   "id": zod.string(),
   "kind": zod.enum(['knowledge', 'scenario']),
   "prompt": zod.string(),
@@ -320,6 +392,10 @@ export const GetLearningJobResponse = zod.object({
   "progress": zod.object({
   "currentExerciseId": zod.string().optional(),
   "exercises": zod.record(zod.string(), zod.object({
+  "firstAttemptCorrect": zod.boolean().optional(),
+  "firstAttemptHints": zod.number().int().optional(),
+  "responseText": zod.string().optional(),
+  "optionFeedback": zod.array(zod.string()).optional(),
   "selectedId": zod.string().optional(),
   "attempts": zod.number().int(),
   "correct": zod.boolean(),
@@ -333,11 +409,22 @@ export const GetLearningJobResponse = zod.object({
   "history": zod.array(zod.object({
   "archivedAt": zod.string(),
   "content": zod.object({
+  "sections": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "explanation": zod.string(),
+  "workedExample": zod.string(),
+  "simplerExplanation": zod.string(),
+  "takeaways": zod.string(),
+  "exerciseIds": zod.array(zod.string())
+})).optional(),
   "explanation": zod.string(),
   "workedExample": zod.string(),
   "simplerExplanation": zod.string(),
   "completionSummary": zod.string(),
   "exercises": zod.array(zod.object({
+  "interaction": zod.enum(['single_choice', 'sequencing', 'short_explanation']).optional(),
+  "assessmentCriteria": zod.array(zod.string()).optional(),
   "id": zod.string(),
   "kind": zod.enum(['knowledge', 'scenario']),
   "prompt": zod.string(),
@@ -353,6 +440,10 @@ export const GetLearningJobResponse = zod.object({
   "progress": zod.object({
   "currentExerciseId": zod.string().optional(),
   "exercises": zod.record(zod.string(), zod.object({
+  "firstAttemptCorrect": zod.boolean().optional(),
+  "firstAttemptHints": zod.number().int().optional(),
+  "responseText": zod.string().optional(),
+  "optionFeedback": zod.array(zod.string()).optional(),
   "selectedId": zod.string().optional(),
   "attempts": zod.number().int(),
   "correct": zod.boolean(),
@@ -403,10 +494,13 @@ export const UpdateLearningJobBody = zod.object({
   "model": zod.string(),
   "roleSummary": zod.string(),
   "skills": zod.array(zod.object({
+  "category": zod.string().optional(),
+  "basis": zod.enum(['explicit', 'inferred']).optional(),
+  "requirementType": zod.enum(['skill', 'eligibility']).optional(),
   "id": zod.string(),
   "name": zod.string(),
   "importance": zod.enum(['required', 'preferred', 'unclear']),
-  "status": zod.enum(['potential_gap', 'transferable', 'unknown']),
+  "status": zod.enum(['potential_gap', 'transferable', 'unknown', 'demonstrated']),
   "jobQuote": zod.string(),
   "backgroundQuote": zod.string(),
   "rationale": zod.string(),
@@ -425,6 +519,8 @@ export const UpdateLearningJobBody = zod.object({
 })).optional()
 }),
   "corrections": zod.record(zod.string(), zod.object({
+  "experience": zod.enum(['none', 'some', 'proficient', 'unconfirmed', 'irrelevant']).optional(),
+  "practiceRequested": zod.boolean().optional(),
   "status": zod.enum(['needs_learning', 'have_experience', 'unsure', 'reject']),
   "level": zod.enum(['beginner', 'intermediate']),
   "addedExperience": zod.string().max(updateLearningJobBodyOneSnapshotCorrectionsAddedExperienceMax),
@@ -465,10 +561,13 @@ export const UpdateLearningJobResponse = zod.object({
   "model": zod.string(),
   "roleSummary": zod.string(),
   "skills": zod.array(zod.object({
+  "category": zod.string().optional(),
+  "basis": zod.enum(['explicit', 'inferred']).optional(),
+  "requirementType": zod.enum(['skill', 'eligibility']).optional(),
   "id": zod.string(),
   "name": zod.string(),
   "importance": zod.enum(['required', 'preferred', 'unclear']),
-  "status": zod.enum(['potential_gap', 'transferable', 'unknown']),
+  "status": zod.enum(['potential_gap', 'transferable', 'unknown', 'demonstrated']),
   "jobQuote": zod.string(),
   "backgroundQuote": zod.string(),
   "rationale": zod.string(),
@@ -487,6 +586,8 @@ export const UpdateLearningJobResponse = zod.object({
 })).optional()
 }),
   "corrections": zod.record(zod.string(), zod.object({
+  "experience": zod.enum(['none', 'some', 'proficient', 'unconfirmed', 'irrelevant']).optional(),
+  "practiceRequested": zod.boolean().optional(),
   "status": zod.enum(['needs_learning', 'have_experience', 'unsure', 'reject']),
   "level": zod.enum(['beginner', 'intermediate']),
   "addedExperience": zod.string().max(updateLearningJobResponseSnapshotCorrectionsAddedExperienceMax),
@@ -495,12 +596,20 @@ export const UpdateLearningJobResponse = zod.object({
   "practice": zod.record(zod.string(), zod.unknown())
 }),
   "plans": zod.array(zod.object({
+  "backlog": zod.array(zod.string()).optional(),
   "id": zod.string(),
   "sourceRevision": zod.number().int(),
   "createdAt": zod.string(),
   "introduction": zod.string(),
   "source": zod.enum(['live', 'no_learning_needs']),
   "modules": zod.array(zod.object({
+  "outline": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "objectives": zod.array(zod.string()),
+  "prerequisites": zod.array(zod.string()),
+  "purpose": zod.string()
+})).optional(),
   "id": zod.string(),
   "title": zod.string(),
   "skillIds": zod.array(zod.string()),
@@ -510,11 +619,22 @@ export const UpdateLearningJobResponse = zod.object({
   "estimatedMinutes": zod.number().int(),
   "prerequisiteIds": zod.array(zod.string()),
   "content": zod.object({
+  "sections": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "explanation": zod.string(),
+  "workedExample": zod.string(),
+  "simplerExplanation": zod.string(),
+  "takeaways": zod.string(),
+  "exerciseIds": zod.array(zod.string())
+})).optional(),
   "explanation": zod.string(),
   "workedExample": zod.string(),
   "simplerExplanation": zod.string(),
   "completionSummary": zod.string(),
   "exercises": zod.array(zod.object({
+  "interaction": zod.enum(['single_choice', 'sequencing', 'short_explanation']).optional(),
+  "assessmentCriteria": zod.array(zod.string()).optional(),
   "id": zod.string(),
   "kind": zod.enum(['knowledge', 'scenario']),
   "prompt": zod.string(),
@@ -530,6 +650,10 @@ export const UpdateLearningJobResponse = zod.object({
   "progress": zod.object({
   "currentExerciseId": zod.string().optional(),
   "exercises": zod.record(zod.string(), zod.object({
+  "firstAttemptCorrect": zod.boolean().optional(),
+  "firstAttemptHints": zod.number().int().optional(),
+  "responseText": zod.string().optional(),
+  "optionFeedback": zod.array(zod.string()).optional(),
   "selectedId": zod.string().optional(),
   "attempts": zod.number().int(),
   "correct": zod.boolean(),
@@ -543,11 +667,22 @@ export const UpdateLearningJobResponse = zod.object({
   "history": zod.array(zod.object({
   "archivedAt": zod.string(),
   "content": zod.object({
+  "sections": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "explanation": zod.string(),
+  "workedExample": zod.string(),
+  "simplerExplanation": zod.string(),
+  "takeaways": zod.string(),
+  "exerciseIds": zod.array(zod.string())
+})).optional(),
   "explanation": zod.string(),
   "workedExample": zod.string(),
   "simplerExplanation": zod.string(),
   "completionSummary": zod.string(),
   "exercises": zod.array(zod.object({
+  "interaction": zod.enum(['single_choice', 'sequencing', 'short_explanation']).optional(),
+  "assessmentCriteria": zod.array(zod.string()).optional(),
   "id": zod.string(),
   "kind": zod.enum(['knowledge', 'scenario']),
   "prompt": zod.string(),
@@ -563,6 +698,10 @@ export const UpdateLearningJobResponse = zod.object({
   "progress": zod.object({
   "currentExerciseId": zod.string().optional(),
   "exercises": zod.record(zod.string(), zod.object({
+  "firstAttemptCorrect": zod.boolean().optional(),
+  "firstAttemptHints": zod.number().int().optional(),
+  "responseText": zod.string().optional(),
+  "optionFeedback": zod.array(zod.string()).optional(),
   "selectedId": zod.string().optional(),
   "attempts": zod.number().int(),
   "correct": zod.boolean(),
@@ -596,6 +735,8 @@ export const GenerateLearningPlanParams = zod.object({
 
 
 export const GenerateLearningPlanBody = zod.object({
+  "sectionId": zod.string().optional(),
+  "skillIds": zod.array(zod.string()).optional(),
   "expectedRevision": zod.number().int().min(1),
   "regenerate": zod.boolean(),
   "acknowledgeReset": zod.boolean()
@@ -629,10 +770,13 @@ export const GenerateLearningPlanResponse = zod.object({
   "model": zod.string(),
   "roleSummary": zod.string(),
   "skills": zod.array(zod.object({
+  "category": zod.string().optional(),
+  "basis": zod.enum(['explicit', 'inferred']).optional(),
+  "requirementType": zod.enum(['skill', 'eligibility']).optional(),
   "id": zod.string(),
   "name": zod.string(),
   "importance": zod.enum(['required', 'preferred', 'unclear']),
-  "status": zod.enum(['potential_gap', 'transferable', 'unknown']),
+  "status": zod.enum(['potential_gap', 'transferable', 'unknown', 'demonstrated']),
   "jobQuote": zod.string(),
   "backgroundQuote": zod.string(),
   "rationale": zod.string(),
@@ -651,6 +795,8 @@ export const GenerateLearningPlanResponse = zod.object({
 })).optional()
 }),
   "corrections": zod.record(zod.string(), zod.object({
+  "experience": zod.enum(['none', 'some', 'proficient', 'unconfirmed', 'irrelevant']).optional(),
+  "practiceRequested": zod.boolean().optional(),
   "status": zod.enum(['needs_learning', 'have_experience', 'unsure', 'reject']),
   "level": zod.enum(['beginner', 'intermediate']),
   "addedExperience": zod.string().max(generateLearningPlanResponseSnapshotCorrectionsAddedExperienceMax),
@@ -659,12 +805,20 @@ export const GenerateLearningPlanResponse = zod.object({
   "practice": zod.record(zod.string(), zod.unknown())
 }),
   "plans": zod.array(zod.object({
+  "backlog": zod.array(zod.string()).optional(),
   "id": zod.string(),
   "sourceRevision": zod.number().int(),
   "createdAt": zod.string(),
   "introduction": zod.string(),
   "source": zod.enum(['live', 'no_learning_needs']),
   "modules": zod.array(zod.object({
+  "outline": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "objectives": zod.array(zod.string()),
+  "prerequisites": zod.array(zod.string()),
+  "purpose": zod.string()
+})).optional(),
   "id": zod.string(),
   "title": zod.string(),
   "skillIds": zod.array(zod.string()),
@@ -674,11 +828,22 @@ export const GenerateLearningPlanResponse = zod.object({
   "estimatedMinutes": zod.number().int(),
   "prerequisiteIds": zod.array(zod.string()),
   "content": zod.object({
+  "sections": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "explanation": zod.string(),
+  "workedExample": zod.string(),
+  "simplerExplanation": zod.string(),
+  "takeaways": zod.string(),
+  "exerciseIds": zod.array(zod.string())
+})).optional(),
   "explanation": zod.string(),
   "workedExample": zod.string(),
   "simplerExplanation": zod.string(),
   "completionSummary": zod.string(),
   "exercises": zod.array(zod.object({
+  "interaction": zod.enum(['single_choice', 'sequencing', 'short_explanation']).optional(),
+  "assessmentCriteria": zod.array(zod.string()).optional(),
   "id": zod.string(),
   "kind": zod.enum(['knowledge', 'scenario']),
   "prompt": zod.string(),
@@ -694,6 +859,10 @@ export const GenerateLearningPlanResponse = zod.object({
   "progress": zod.object({
   "currentExerciseId": zod.string().optional(),
   "exercises": zod.record(zod.string(), zod.object({
+  "firstAttemptCorrect": zod.boolean().optional(),
+  "firstAttemptHints": zod.number().int().optional(),
+  "responseText": zod.string().optional(),
+  "optionFeedback": zod.array(zod.string()).optional(),
   "selectedId": zod.string().optional(),
   "attempts": zod.number().int(),
   "correct": zod.boolean(),
@@ -707,11 +876,22 @@ export const GenerateLearningPlanResponse = zod.object({
   "history": zod.array(zod.object({
   "archivedAt": zod.string(),
   "content": zod.object({
+  "sections": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "explanation": zod.string(),
+  "workedExample": zod.string(),
+  "simplerExplanation": zod.string(),
+  "takeaways": zod.string(),
+  "exerciseIds": zod.array(zod.string())
+})).optional(),
   "explanation": zod.string(),
   "workedExample": zod.string(),
   "simplerExplanation": zod.string(),
   "completionSummary": zod.string(),
   "exercises": zod.array(zod.object({
+  "interaction": zod.enum(['single_choice', 'sequencing', 'short_explanation']).optional(),
+  "assessmentCriteria": zod.array(zod.string()).optional(),
   "id": zod.string(),
   "kind": zod.enum(['knowledge', 'scenario']),
   "prompt": zod.string(),
@@ -727,6 +907,10 @@ export const GenerateLearningPlanResponse = zod.object({
   "progress": zod.object({
   "currentExerciseId": zod.string().optional(),
   "exercises": zod.record(zod.string(), zod.object({
+  "firstAttemptCorrect": zod.boolean().optional(),
+  "firstAttemptHints": zod.number().int().optional(),
+  "responseText": zod.string().optional(),
+  "optionFeedback": zod.array(zod.string()).optional(),
   "selectedId": zod.string().optional(),
   "attempts": zod.number().int(),
   "correct": zod.boolean(),
@@ -754,6 +938,8 @@ export const GenerateLearningModuleParams = zod.object({
 
 
 export const GenerateLearningModuleBody = zod.object({
+  "sectionId": zod.string().optional(),
+  "skillIds": zod.array(zod.string()).optional(),
   "expectedRevision": zod.number().int().min(1),
   "regenerate": zod.boolean(),
   "acknowledgeReset": zod.boolean()
@@ -787,10 +973,13 @@ export const GenerateLearningModuleResponse = zod.object({
   "model": zod.string(),
   "roleSummary": zod.string(),
   "skills": zod.array(zod.object({
+  "category": zod.string().optional(),
+  "basis": zod.enum(['explicit', 'inferred']).optional(),
+  "requirementType": zod.enum(['skill', 'eligibility']).optional(),
   "id": zod.string(),
   "name": zod.string(),
   "importance": zod.enum(['required', 'preferred', 'unclear']),
-  "status": zod.enum(['potential_gap', 'transferable', 'unknown']),
+  "status": zod.enum(['potential_gap', 'transferable', 'unknown', 'demonstrated']),
   "jobQuote": zod.string(),
   "backgroundQuote": zod.string(),
   "rationale": zod.string(),
@@ -809,6 +998,8 @@ export const GenerateLearningModuleResponse = zod.object({
 })).optional()
 }),
   "corrections": zod.record(zod.string(), zod.object({
+  "experience": zod.enum(['none', 'some', 'proficient', 'unconfirmed', 'irrelevant']).optional(),
+  "practiceRequested": zod.boolean().optional(),
   "status": zod.enum(['needs_learning', 'have_experience', 'unsure', 'reject']),
   "level": zod.enum(['beginner', 'intermediate']),
   "addedExperience": zod.string().max(generateLearningModuleResponseSnapshotCorrectionsAddedExperienceMax),
@@ -817,12 +1008,20 @@ export const GenerateLearningModuleResponse = zod.object({
   "practice": zod.record(zod.string(), zod.unknown())
 }),
   "plans": zod.array(zod.object({
+  "backlog": zod.array(zod.string()).optional(),
   "id": zod.string(),
   "sourceRevision": zod.number().int(),
   "createdAt": zod.string(),
   "introduction": zod.string(),
   "source": zod.enum(['live', 'no_learning_needs']),
   "modules": zod.array(zod.object({
+  "outline": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "objectives": zod.array(zod.string()),
+  "prerequisites": zod.array(zod.string()),
+  "purpose": zod.string()
+})).optional(),
   "id": zod.string(),
   "title": zod.string(),
   "skillIds": zod.array(zod.string()),
@@ -832,11 +1031,22 @@ export const GenerateLearningModuleResponse = zod.object({
   "estimatedMinutes": zod.number().int(),
   "prerequisiteIds": zod.array(zod.string()),
   "content": zod.object({
+  "sections": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "explanation": zod.string(),
+  "workedExample": zod.string(),
+  "simplerExplanation": zod.string(),
+  "takeaways": zod.string(),
+  "exerciseIds": zod.array(zod.string())
+})).optional(),
   "explanation": zod.string(),
   "workedExample": zod.string(),
   "simplerExplanation": zod.string(),
   "completionSummary": zod.string(),
   "exercises": zod.array(zod.object({
+  "interaction": zod.enum(['single_choice', 'sequencing', 'short_explanation']).optional(),
+  "assessmentCriteria": zod.array(zod.string()).optional(),
   "id": zod.string(),
   "kind": zod.enum(['knowledge', 'scenario']),
   "prompt": zod.string(),
@@ -852,6 +1062,10 @@ export const GenerateLearningModuleResponse = zod.object({
   "progress": zod.object({
   "currentExerciseId": zod.string().optional(),
   "exercises": zod.record(zod.string(), zod.object({
+  "firstAttemptCorrect": zod.boolean().optional(),
+  "firstAttemptHints": zod.number().int().optional(),
+  "responseText": zod.string().optional(),
+  "optionFeedback": zod.array(zod.string()).optional(),
   "selectedId": zod.string().optional(),
   "attempts": zod.number().int(),
   "correct": zod.boolean(),
@@ -865,11 +1079,22 @@ export const GenerateLearningModuleResponse = zod.object({
   "history": zod.array(zod.object({
   "archivedAt": zod.string(),
   "content": zod.object({
+  "sections": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "explanation": zod.string(),
+  "workedExample": zod.string(),
+  "simplerExplanation": zod.string(),
+  "takeaways": zod.string(),
+  "exerciseIds": zod.array(zod.string())
+})).optional(),
   "explanation": zod.string(),
   "workedExample": zod.string(),
   "simplerExplanation": zod.string(),
   "completionSummary": zod.string(),
   "exercises": zod.array(zod.object({
+  "interaction": zod.enum(['single_choice', 'sequencing', 'short_explanation']).optional(),
+  "assessmentCriteria": zod.array(zod.string()).optional(),
   "id": zod.string(),
   "kind": zod.enum(['knowledge', 'scenario']),
   "prompt": zod.string(),
@@ -885,6 +1110,10 @@ export const GenerateLearningModuleResponse = zod.object({
   "progress": zod.object({
   "currentExerciseId": zod.string().optional(),
   "exercises": zod.record(zod.string(), zod.object({
+  "firstAttemptCorrect": zod.boolean().optional(),
+  "firstAttemptHints": zod.number().int().optional(),
+  "responseText": zod.string().optional(),
+  "optionFeedback": zod.array(zod.string()).optional(),
   "selectedId": zod.string().optional(),
   "attempts": zod.number().int(),
   "correct": zod.boolean(),
@@ -908,10 +1137,13 @@ export const RecordLearningEventParams = zod.object({
   "moduleId": zod.coerce.string()
 })
 
+export const recordLearningEventBodyResponseTextMax = 3000;
+
 
 
 
 export const RecordLearningEventBody = zod.object({
+  "responseText": zod.string().max(recordLearningEventBodyResponseTextMax).optional(),
   "expectedRevision": zod.number().int().min(1),
   "action": zod.enum(['open', 'select', 'answer', 'hint', 'simpler']),
   "exerciseId": zod.string().optional(),
@@ -946,10 +1178,13 @@ export const RecordLearningEventResponse = zod.object({
   "model": zod.string(),
   "roleSummary": zod.string(),
   "skills": zod.array(zod.object({
+  "category": zod.string().optional(),
+  "basis": zod.enum(['explicit', 'inferred']).optional(),
+  "requirementType": zod.enum(['skill', 'eligibility']).optional(),
   "id": zod.string(),
   "name": zod.string(),
   "importance": zod.enum(['required', 'preferred', 'unclear']),
-  "status": zod.enum(['potential_gap', 'transferable', 'unknown']),
+  "status": zod.enum(['potential_gap', 'transferable', 'unknown', 'demonstrated']),
   "jobQuote": zod.string(),
   "backgroundQuote": zod.string(),
   "rationale": zod.string(),
@@ -968,6 +1203,8 @@ export const RecordLearningEventResponse = zod.object({
 })).optional()
 }),
   "corrections": zod.record(zod.string(), zod.object({
+  "experience": zod.enum(['none', 'some', 'proficient', 'unconfirmed', 'irrelevant']).optional(),
+  "practiceRequested": zod.boolean().optional(),
   "status": zod.enum(['needs_learning', 'have_experience', 'unsure', 'reject']),
   "level": zod.enum(['beginner', 'intermediate']),
   "addedExperience": zod.string().max(recordLearningEventResponseSnapshotCorrectionsAddedExperienceMax),
@@ -976,12 +1213,20 @@ export const RecordLearningEventResponse = zod.object({
   "practice": zod.record(zod.string(), zod.unknown())
 }),
   "plans": zod.array(zod.object({
+  "backlog": zod.array(zod.string()).optional(),
   "id": zod.string(),
   "sourceRevision": zod.number().int(),
   "createdAt": zod.string(),
   "introduction": zod.string(),
   "source": zod.enum(['live', 'no_learning_needs']),
   "modules": zod.array(zod.object({
+  "outline": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "objectives": zod.array(zod.string()),
+  "prerequisites": zod.array(zod.string()),
+  "purpose": zod.string()
+})).optional(),
   "id": zod.string(),
   "title": zod.string(),
   "skillIds": zod.array(zod.string()),
@@ -991,11 +1236,22 @@ export const RecordLearningEventResponse = zod.object({
   "estimatedMinutes": zod.number().int(),
   "prerequisiteIds": zod.array(zod.string()),
   "content": zod.object({
+  "sections": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "explanation": zod.string(),
+  "workedExample": zod.string(),
+  "simplerExplanation": zod.string(),
+  "takeaways": zod.string(),
+  "exerciseIds": zod.array(zod.string())
+})).optional(),
   "explanation": zod.string(),
   "workedExample": zod.string(),
   "simplerExplanation": zod.string(),
   "completionSummary": zod.string(),
   "exercises": zod.array(zod.object({
+  "interaction": zod.enum(['single_choice', 'sequencing', 'short_explanation']).optional(),
+  "assessmentCriteria": zod.array(zod.string()).optional(),
   "id": zod.string(),
   "kind": zod.enum(['knowledge', 'scenario']),
   "prompt": zod.string(),
@@ -1011,6 +1267,10 @@ export const RecordLearningEventResponse = zod.object({
   "progress": zod.object({
   "currentExerciseId": zod.string().optional(),
   "exercises": zod.record(zod.string(), zod.object({
+  "firstAttemptCorrect": zod.boolean().optional(),
+  "firstAttemptHints": zod.number().int().optional(),
+  "responseText": zod.string().optional(),
+  "optionFeedback": zod.array(zod.string()).optional(),
   "selectedId": zod.string().optional(),
   "attempts": zod.number().int(),
   "correct": zod.boolean(),
@@ -1024,11 +1284,22 @@ export const RecordLearningEventResponse = zod.object({
   "history": zod.array(zod.object({
   "archivedAt": zod.string(),
   "content": zod.object({
+  "sections": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "explanation": zod.string(),
+  "workedExample": zod.string(),
+  "simplerExplanation": zod.string(),
+  "takeaways": zod.string(),
+  "exerciseIds": zod.array(zod.string())
+})).optional(),
   "explanation": zod.string(),
   "workedExample": zod.string(),
   "simplerExplanation": zod.string(),
   "completionSummary": zod.string(),
   "exercises": zod.array(zod.object({
+  "interaction": zod.enum(['single_choice', 'sequencing', 'short_explanation']).optional(),
+  "assessmentCriteria": zod.array(zod.string()).optional(),
   "id": zod.string(),
   "kind": zod.enum(['knowledge', 'scenario']),
   "prompt": zod.string(),
@@ -1044,6 +1315,10 @@ export const RecordLearningEventResponse = zod.object({
   "progress": zod.object({
   "currentExerciseId": zod.string().optional(),
   "exercises": zod.record(zod.string(), zod.object({
+  "firstAttemptCorrect": zod.boolean().optional(),
+  "firstAttemptHints": zod.number().int().optional(),
+  "responseText": zod.string().optional(),
+  "optionFeedback": zod.array(zod.string()).optional(),
   "selectedId": zod.string().optional(),
   "attempts": zod.number().int(),
   "correct": zod.boolean(),
@@ -1107,10 +1382,13 @@ export const ReportLearningModuleResponse = zod.object({
   "model": zod.string(),
   "roleSummary": zod.string(),
   "skills": zod.array(zod.object({
+  "category": zod.string().optional(),
+  "basis": zod.enum(['explicit', 'inferred']).optional(),
+  "requirementType": zod.enum(['skill', 'eligibility']).optional(),
   "id": zod.string(),
   "name": zod.string(),
   "importance": zod.enum(['required', 'preferred', 'unclear']),
-  "status": zod.enum(['potential_gap', 'transferable', 'unknown']),
+  "status": zod.enum(['potential_gap', 'transferable', 'unknown', 'demonstrated']),
   "jobQuote": zod.string(),
   "backgroundQuote": zod.string(),
   "rationale": zod.string(),
@@ -1129,6 +1407,8 @@ export const ReportLearningModuleResponse = zod.object({
 })).optional()
 }),
   "corrections": zod.record(zod.string(), zod.object({
+  "experience": zod.enum(['none', 'some', 'proficient', 'unconfirmed', 'irrelevant']).optional(),
+  "practiceRequested": zod.boolean().optional(),
   "status": zod.enum(['needs_learning', 'have_experience', 'unsure', 'reject']),
   "level": zod.enum(['beginner', 'intermediate']),
   "addedExperience": zod.string().max(reportLearningModuleResponseSnapshotCorrectionsAddedExperienceMax),
@@ -1137,12 +1417,20 @@ export const ReportLearningModuleResponse = zod.object({
   "practice": zod.record(zod.string(), zod.unknown())
 }),
   "plans": zod.array(zod.object({
+  "backlog": zod.array(zod.string()).optional(),
   "id": zod.string(),
   "sourceRevision": zod.number().int(),
   "createdAt": zod.string(),
   "introduction": zod.string(),
   "source": zod.enum(['live', 'no_learning_needs']),
   "modules": zod.array(zod.object({
+  "outline": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "objectives": zod.array(zod.string()),
+  "prerequisites": zod.array(zod.string()),
+  "purpose": zod.string()
+})).optional(),
   "id": zod.string(),
   "title": zod.string(),
   "skillIds": zod.array(zod.string()),
@@ -1152,11 +1440,22 @@ export const ReportLearningModuleResponse = zod.object({
   "estimatedMinutes": zod.number().int(),
   "prerequisiteIds": zod.array(zod.string()),
   "content": zod.object({
+  "sections": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "explanation": zod.string(),
+  "workedExample": zod.string(),
+  "simplerExplanation": zod.string(),
+  "takeaways": zod.string(),
+  "exerciseIds": zod.array(zod.string())
+})).optional(),
   "explanation": zod.string(),
   "workedExample": zod.string(),
   "simplerExplanation": zod.string(),
   "completionSummary": zod.string(),
   "exercises": zod.array(zod.object({
+  "interaction": zod.enum(['single_choice', 'sequencing', 'short_explanation']).optional(),
+  "assessmentCriteria": zod.array(zod.string()).optional(),
   "id": zod.string(),
   "kind": zod.enum(['knowledge', 'scenario']),
   "prompt": zod.string(),
@@ -1172,6 +1471,10 @@ export const ReportLearningModuleResponse = zod.object({
   "progress": zod.object({
   "currentExerciseId": zod.string().optional(),
   "exercises": zod.record(zod.string(), zod.object({
+  "firstAttemptCorrect": zod.boolean().optional(),
+  "firstAttemptHints": zod.number().int().optional(),
+  "responseText": zod.string().optional(),
+  "optionFeedback": zod.array(zod.string()).optional(),
   "selectedId": zod.string().optional(),
   "attempts": zod.number().int(),
   "correct": zod.boolean(),
@@ -1185,11 +1488,22 @@ export const ReportLearningModuleResponse = zod.object({
   "history": zod.array(zod.object({
   "archivedAt": zod.string(),
   "content": zod.object({
+  "sections": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "explanation": zod.string(),
+  "workedExample": zod.string(),
+  "simplerExplanation": zod.string(),
+  "takeaways": zod.string(),
+  "exerciseIds": zod.array(zod.string())
+})).optional(),
   "explanation": zod.string(),
   "workedExample": zod.string(),
   "simplerExplanation": zod.string(),
   "completionSummary": zod.string(),
   "exercises": zod.array(zod.object({
+  "interaction": zod.enum(['single_choice', 'sequencing', 'short_explanation']).optional(),
+  "assessmentCriteria": zod.array(zod.string()).optional(),
   "id": zod.string(),
   "kind": zod.enum(['knowledge', 'scenario']),
   "prompt": zod.string(),
@@ -1205,6 +1519,10 @@ export const ReportLearningModuleResponse = zod.object({
   "progress": zod.object({
   "currentExerciseId": zod.string().optional(),
   "exercises": zod.record(zod.string(), zod.object({
+  "firstAttemptCorrect": zod.boolean().optional(),
+  "firstAttemptHints": zod.number().int().optional(),
+  "responseText": zod.string().optional(),
+  "optionFeedback": zod.array(zod.string()).optional(),
   "selectedId": zod.string().optional(),
   "attempts": zod.number().int(),
   "correct": zod.boolean(),
@@ -1292,10 +1610,13 @@ export const AnalyzeSkillsResponse = zod.object({
   "model": zod.string(),
   "roleSummary": zod.string(),
   "skills": zod.array(zod.object({
+  "category": zod.string().optional(),
+  "basis": zod.enum(['explicit', 'inferred']).optional(),
+  "requirementType": zod.enum(['skill', 'eligibility']).optional(),
   "id": zod.string(),
   "name": zod.string(),
   "importance": zod.enum(['required', 'preferred', 'unclear']),
-  "status": zod.enum(['potential_gap', 'transferable', 'unknown']),
+  "status": zod.enum(['potential_gap', 'transferable', 'unknown', 'demonstrated']),
   "jobQuote": zod.string(),
   "backgroundQuote": zod.string(),
   "rationale": zod.string(),

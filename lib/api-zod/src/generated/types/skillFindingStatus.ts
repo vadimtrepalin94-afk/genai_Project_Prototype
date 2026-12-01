@@ -13,4 +13,5 @@ export const SkillFindingStatus = {
   potential_gap: 'potential_gap',
   transferable: 'transferable',
   unknown: 'unknown',
+  demonstrated: 'demonstrated',
 } as const;

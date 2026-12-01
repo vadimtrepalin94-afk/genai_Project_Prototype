@@ -41,11 +41,22 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe("real component DOM integration with mocked API (not browser tests)", () => {
+  it("keeps a long posting and explains incomplete analysis with part-by-part recovery", async () => {
+    render(<SpcSlice />);
+    fireEvent.click(screen.getByTestId("button-load-sample"));
+    const text="Synthetic process engineering responsibility with documentation. ".repeat(250);
+    fireEvent.change(screen.getByTestId("input-job"),{target:{value:text}});
+    fireEvent.click(screen.getByTestId("checkbox-consent"));
+    fireEvent.click(screen.getByTestId("button-submit-target"));
+    expect((screen.getByTestId("input-job") as HTMLTextAreaElement).value).toBe(text);
+    expect(screen.getByText(/full posting exceeds/).textContent).toContain("No text was truncated");
+    expect(request).not.toHaveBeenCalled();
+  });
   it("shows findings after submission and lets a corrected unknown leave the gap plan", async () => {
     render(<SpcSlice />);
     await analyzeFixture();
     expect((screen.getByTestId("button-generate-plan") as HTMLButtonElement).disabled).toBe(true);
-    fireEvent.click(screen.getByTestId("radio-status-python-have_experience"));
+    fireEvent.click(screen.getByTestId("radio-experience-python-proficient"));
     fireEvent.change(screen.getByTestId("input-added-python"), { target: { value: "I wrote instrument-control scripts" } });
     await confirmPlan();
     expect(screen.getByTestId("plan-strength-python").textContent).toContain("I wrote instrument-control scripts");

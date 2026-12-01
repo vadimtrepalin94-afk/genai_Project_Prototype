@@ -8,6 +8,8 @@
 import type { LearningEventAction } from './learningEventAction';
 
 export interface LearningEvent {
+  /** @maxLength 3000 */
+  responseText?: string;
   /** @minimum 1 */
   expectedRevision: number;
   action: LearningEventAction;

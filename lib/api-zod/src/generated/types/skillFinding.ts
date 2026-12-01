@@ -6,10 +6,15 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { SkillFindingActivity } from './skillFindingActivity';
+import type { SkillFindingBasis } from './skillFindingBasis';
 import type { SkillFindingImportance } from './skillFindingImportance';
+import type { SkillFindingRequirementType } from './skillFindingRequirementType';
 import type { SkillFindingStatus } from './skillFindingStatus';
 
 export interface SkillFinding {
+  category?: string;
+  basis?: SkillFindingBasis;
+  requirementType?: SkillFindingRequirementType;
   id: string;
   name: string;
   importance: SkillFindingImportance;

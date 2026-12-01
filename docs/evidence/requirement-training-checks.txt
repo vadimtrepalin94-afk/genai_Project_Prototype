@@ -1,0 +1,32 @@
+
+> @workspace/spc-learning-slice@0.0.0 test /home/runner/workspace/artifacts/spc-learning-slice
+> node --test tests/logic.test.mjs && vitest run --config vitest.config.ts
+
+✔ sample beginner's correct introductory answers are accepted (0.639327ms)
+✔ self-reported experience sets challenge independently of diagnostic (0.12396ms)
+✔ empty fields return helpful field-specific recovery (0.289271ms)
+✔ changed text is unsupported, rather than semantically analyzed (0.113574ms)
+✔ fictional values and supplied limits match the educational brief (0.646063ms)
+✔ all diagnostic answers get the specified recommendation (0.120056ms)
+✔ each question has one correct choice and distinct prepared feedback (0.344725ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 231.66564
+
+ RUN  v5.1.2 /home/runner/workspace/artifacts/spc-learning-slice
+
+
+ Test Files  6 passed (6)
+      Tests  65 passed (65)
+   Start at  02:53:44
+   Duration  6.54s (environment 64%, import 18%, transform 11%, tests 7%)
+
+Environment  jsdom was created 6 times · 10.61s total, 64% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

@@ -14,7 +14,7 @@ function docProblem(d: DocumentSource, noun: string): string | undefined {
   if (d.busy) return `Wait for the ${noun} file to finish extracting, or cancel it.`;
   if (!d.extracted) return `Upload a ${noun} file, or choose another input method.`;
   if (!d.extracted.text.trim()) return `The extracted ${noun} text is empty. Edit it, or choose another method.`;
-  if (d.extracted.text.length > MAX) return `Trim the extracted ${noun} text to ${MAX.toLocaleString()} characters or fewer (now ${d.extracted.text.length.toLocaleString()}).`;
+  if (d.extracted.text.length > MAX) return `Analysis has not started. The extracted ${noun} exceeds ${MAX.toLocaleString()} characters (now ${d.extracted.text.length.toLocaleString()}); nothing was truncated. For a long posting, analyze labeled parts separately and continue with the next part as a separate target. Each result covers only its supplied part. Your extracted text is kept for editing.`;
   if (!d.reviewed) return `Review the extracted ${noun} text and tick the confirmation.`;
   return undefined;
 }
@@ -68,13 +68,13 @@ export function useAnalysisSources(init?: SourcesInit) {
     const e: SourceErrors = {};
     if (jobMethod === "text") {
       if (!job.trim()) e.job = "Enter the target job description.";
-      else if (job.length > MAX) e.job = `Shorten the job description to ${MAX.toLocaleString()} characters or fewer.`;
+      else if (job.length > MAX) e.job = `Analysis has not started; the full posting exceeds ${MAX.toLocaleString()} characters. No text was truncated. Continue by analyzing labeled parts separately (each within the limit), then add the next part as a separate target. Each result covers only that part, not the complete posting. Keep your full original text.`;
     } else if (jobMethod === "upload") e.job = docProblem(jobDoc, "job description");
     else if (link.busy) e.job = "Wait for the link import to finish, or cancel it.";
     else if (!link.result) e.job = "Import the job link, or paste or upload the job description instead.";
     else if (link.stale) e.job = "The link changed after import. Import it again before analysis.";
     else if (!link.result.text.trim()) e.job = "The imported job text is empty. Paste or upload instead.";
-    else if (link.result.text.length > MAX) e.job = `Trim the imported job text to ${MAX.toLocaleString()} characters or fewer.`;
+    else if (link.result.text.length > MAX) e.job = `The complete imported posting exceeds ${MAX.toLocaleString()} characters; no analysis has run or text been truncated. Analyze labeled parts separately within the limit and continue with the next part as a separate target. Each result covers that part only. Your import is kept.`;
     else if (!link.reviewed) e.job = "Review the imported job text and tick the confirmation.";
     if (bgMethod === "text") {
       if (!bg.trim()) e.background = "Enter a short background summary.";

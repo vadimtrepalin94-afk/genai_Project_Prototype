@@ -6,9 +6,12 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { ExerciseChoice } from './exerciseChoice';
+import type { GeneratedExerciseInteraction } from './generatedExerciseInteraction';
 import type { GeneratedExerciseKind } from './generatedExerciseKind';
 
 export interface GeneratedExercise {
+  interaction?: GeneratedExerciseInteraction;
+  assessmentCriteria?: string[];
   id: string;
   kind: GeneratedExerciseKind;
   prompt: string;

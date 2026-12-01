@@ -1,7 +1,7 @@
 import { Router, type IRouter } from "express";
 import { AnalyzeSkillsBody } from "@workspace/api-zod";
 import { analyzeLive, ANALYSIS_MODEL, isAIConfigured, UnsuitableInput } from "../lib/analysis-provider";
-import { inputProblem } from "../lib/analysis-safety";
+import { GroundingFailure, inputProblem } from "../lib/analysis-safety";
 import { PREPARED_JOB, PREPARED_BACKGROUND, preparedAnalysis } from "../lib/prepared-analysis";
 
 const router: IRouter = Router();
@@ -22,7 +22,7 @@ router.post("/analysis", async (req, res): Promise<void> => {
   const parsed = AnalyzeSkillsBody.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({
-      code: "INVALID_INPUT", error: "Provide both fields, choose a mode, and keep each input under 12,000 characters.",
+      code: "INVALID_INPUT", error: "Analysis did not start. Provide both fields and a mode, within 12,000 characters each. No input is silently truncated. For a longer posting analyze labeled parts separately, continuing with the next part; each result covers only that part, not the whole posting.",
       fields: {
         job: typeof req.body?.job !== "string" || !req.body.job.trim() ? "Enter a job description." : undefined,
         background: typeof req.body?.background !== "string" || !req.body.background.trim() ? "Enter a background summary." : undefined,
@@ -73,7 +73,7 @@ router.post("/analysis", async (req, res): Promise<void> => {
       // Never log submitted text, provider content, error bodies, or credentials.
       req.log.warn({
         event: "analysis_failed",
-        category: error instanceof Error ? error.name : "UnknownFailure",
+        category: error instanceof GroundingFailure ? error.message : error instanceof Error ? error.name : "UnknownFailure",
       }, "AI analysis did not complete safely");
       res.status(502).json({ code: "AI_FAILED", error: "AI analysis could not be completed or safely validated. No prepared response was substituted. Your inputs are kept; please retry." });
     }

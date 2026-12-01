@@ -1,0 +1,1394 @@
+{
+  "executedAt": "2026-12-01T02:48:15.215Z",
+  "method": "Live managed OpenAI; actual API calls using real Clerk ticket-authenticated cookie sessions and PostgreSQL. Named browser checks use Chromium. Private synthetic answer keys read only inside runner to exercise grading, not learner knowledge.",
+  "input": {
+    "job": "Fictional role: Optical Process Development Engineer at Synthetic Photonics.\nRequired responsibilities:\nDevelop Python instrument-control routines.\nAcquire spectroscopy measurements.\nAlign optical systems.\nUse statistical process control to monitor repeatability.\nPerform gauge repeatability and reproducibility studies.\nMaintain calibration records.\nInvestigate root causes of unusual measurements.\nDesign experiments to compare process factors.\nQuery measurement records with SQL.\nVersion-control scripts with Git.\nWrite technical investigation reports.\nCollaborate with manufacturing engineers.\nApply laboratory chemical safety procedures.\nDevelop Python instrument-control routines.\nPreferred: use spectroscopic ellipsometry.\nEligibility: a degree in chemistry, physics or engineering.",
+    "background": "Synthetic final-year chemistry PhD with hands-on spectroscopy and optical alignment experience. I design experiments and analyze laboratory data. I have not stated experience with the other listed skills. I have no formal statistical process control training."
+  },
+  "criteriaDocument": "docs/requirement-training-revision.md",
+  "cases": [
+    {
+      "test": "Long posting limit",
+      "method": "actual API, no provider call expected",
+      "successCriterion": "Explicit limit, no truncated success; actionable continuation",
+      "result": "Pass",
+      "actual": {
+        "status": 400,
+        "body": {
+          "code": "INVALID_INPUT",
+          "error": "Analysis did not start. Provide both fields and a mode, within 12,000 characters each. No input is silently truncated. For a longer posting analyze labeled parts separately, continuing with the next part; each result covers only that part, not the whole posting.",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "test": "Fourteen competencies with subset background",
+      "method": "actual live model API",
+      "successCriterion": "All 14 seeded skills represented, >=3 groups, traceable, omissions unknown, duplicate Python consolidated",
+      "result": "Pass",
+      "actual": {
+        "seeded": 14,
+        "missing": [],
+        "groups": [
+          "Automation and software",
+          "Metrology and measurement",
+          "Optical setup and alignment",
+          "Statistical process control",
+          "Metrology and measurement system analysis",
+          "Documentation and quality records",
+          "Root cause analysis",
+          "Experimental design and analysis",
+          "Data querying and databases",
+          "Software version control",
+          "Technical writing and reporting",
+          "Cross-functional collaboration",
+          "Laboratory safety",
+          "Optical characterization",
+          "Education"
+        ],
+        "returned": 15
+      }
+    },
+    {
+      "test": "Correction, save, retained backlog",
+      "method": "real Clerk/API/PostgreSQL/live AI plan",
+      "successCriterion": "Known records retained outside deficits, eligibility excluded, all unused needs backlog, selected intermediate/beginner levels authoritative",
+      "result": "Pass",
+      "actual": {
+        "modules": [
+          {
+            "id": "46eb1f56-2e09-4c45-a2a2-33839f3f1cf9",
+            "title": "Python for instrument control in a lab setting",
+            "level": "intermediate",
+            "objectives": [
+              "Understand the basic structure of Python routines used to communicate with laboratory instruments.",
+              "Learn how to organize code for setup, measurement, error handling, and data saving.",
+              "Recognize common safety and reliability concerns when automating instrument actions.",
+              "Read and modify simple control logic for routine measurement tasks."
+            ]
+          },
+          {
+            "id": "87d18f3c-dc3e-43f2-9ec5-e87c0bab5d4c",
+            "title": "Statistical process control for repeatability monitoring",
+            "level": "beginner",
+            "objectives": [
+              "Understand the purpose of statistical process control in monitoring measurement stability and repeatability.",
+              "Interpret basic control-chart concepts and common sources of variation.",
+              "Distinguish between normal variation and signals that may need follow-up.",
+              "Learn how repeatability tracking supports decisions about process consistency."
+            ]
+          }
+        ],
+        "backlogCount": 9,
+        "knownRecordsRetained": true
+      }
+    },
+    {
+      "test": "intermediate progressive module",
+      "method": "actual live model outline/sections + separate live quality review; actual API assessment",
+      "successCriterion": "3–5 substantive sections where justified; varied answerable activities; wrong/hint/retry; partial before full; stable reopen",
+      "result": "Pass",
+      "actual": {
+        "level": "intermediate",
+        "sectionCount": 4,
+        "activityCount": 12,
+        "interactionTypes": [
+          "single_choice",
+          "sequencing"
+        ],
+        "wrongHintRetry": true,
+        "completed": true,
+        "persistedHash": "d0bf334b869e1133f77e8d415eb0833f3188e4348659dd96b3b47eb4d7769798",
+        "initialOrderHash": "2a63ebcf6c2279b0626327ff33d33a9140b7daf0b7b5035684578e6334626702"
+      }
+    },
+    {
+      "test": "beginner progressive module",
+      "method": "actual live model outline/sections + separate live quality review; actual API assessment",
+      "successCriterion": "3–5 substantive sections where justified; varied answerable activities; wrong/hint/retry; partial before full; stable reopen",
+      "result": "Fail",
+      "actual": {
+        "error": "Activity variety missing"
+      }
+    },
+    {
+      "test": "Browser summary and independent session resume",
+      "method": "actual Chromium, actual Clerk second cookie session",
+      "successCriterion": "Dedicated summary visible, full vs partial correct, saved content identical, 390px no overflow",
+      "result": "Pass",
+      "actual": {
+        "summaryVisible": true,
+        "independentSessionSameContent": true,
+        "mobileOverflow": false
+      }
+    },
+    {
+      "test": "Known correction invalidates deficits without deleting review record",
+      "method": "actual authenticated API/PostgreSQL",
+      "successCriterion": "Known skill retained, plan exclusion and previous content preserved",
+      "result": "Pass",
+      "actual": {
+        "knownRecordRetained": true,
+        "priorPlansUnchanged": true,
+        "knownExcluded": true
+      }
+    }
+  ],
+  "analysis": {
+    "source": "live",
+    "model": "gpt-5.4-mini",
+    "roleSummary": "Optical process development role focused on spectroscopy, optical alignment, measurement quality control, Python-based instrument control, and documentation in a manufacturing context.",
+    "skills": [
+      {
+        "category": "Automation and software",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-1",
+        "name": "Develop Python instrument-control routines",
+        "importance": "required",
+        "status": "unknown",
+        "jobQuote": "Develop Python instrument-control routines.",
+        "backgroundQuote": "",
+        "rationale": "This is a core role requirement, but the background only says the learner has spectroscopy and alignment experience and has not stated Python instrument-control work.",
+        "clarification": "Have you written Python code that directly controls instruments or automated measurements, not just analyzed data in Python?",
+        "beginnerObjectives": [
+          "Learn the basic structure of instrument-control scripts for common lab hardware.",
+          "Practice sending simple commands to a simulated or benchtop instrument and reading responses."
+        ],
+        "intermediateObjectives": [
+          "Build a small script that starts a measurement, logs parameters, and saves results.",
+          "Add basic error handling and connection checks to an instrument-control workflow."
+        ],
+        "nextSteps": [
+          "Review example Python instrument-control libraries used with lab instruments.",
+          "Read a vendor manual for command syntax and connection setup.",
+          "Practice with a safe mock or test instrument before any real hardware."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Metrology and measurement",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-2",
+        "name": "Acquire spectroscopy measurements",
+        "importance": "required",
+        "status": "demonstrated",
+        "jobQuote": "Acquire spectroscopy measurements.",
+        "backgroundQuote": "Synthetic final-year chemistry PhD with hands-on spectroscopy and optical alignment experience.",
+        "rationale": "The background explicitly states hands-on spectroscopy experience, which is directly relevant to acquiring spectroscopy measurements.",
+        "clarification": "Have you used spectroscopy in a way that involved routine measurement collection, method setup, or instrument operation, or mainly analysis of existing data?",
+        "beginnerObjectives": [
+          "Refresh core steps for setting up a spectroscopy run and checking data quality.",
+          "Practice documenting acquisition settings and sample conditions consistently."
+        ],
+        "intermediateObjectives": [
+          "Compare repeated acquisitions to judge signal quality and reproducibility.",
+          "Adjust measurement parameters to improve signal-to-noise while preserving sample integrity."
+        ],
+        "nextSteps": [
+          "Review the main acquisition parameters for the spectroscopy method you know best.",
+          "Practice describing how you would check baseline quality, alignment, and repeatability.",
+          "Summarize one spectroscopy workflow you have used and identify any missing steps for production work."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Optical setup and alignment",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-3",
+        "name": "Align optical systems",
+        "importance": "required",
+        "status": "demonstrated",
+        "jobQuote": "Align optical systems.",
+        "backgroundQuote": "Synthetic final-year chemistry PhD with hands-on spectroscopy and optical alignment experience.",
+        "rationale": "The background explicitly states optical alignment experience, which matches this job requirement.",
+        "clarification": "What kinds of optical systems have you aligned, and did you do so independently or with supervision?",
+        "beginnerObjectives": [
+          "Review the practical sequence for aligning an optical path safely and systematically.",
+          "Practice identifying obvious misalignment from signal changes or beam behavior."
+        ],
+        "intermediateObjectives": [
+          "Develop a repeatable alignment checklist for a spectroscopy setup.",
+          "Learn how to confirm alignment quality using measured signal metrics rather than only visual checks."
+        ],
+        "nextSteps": [
+          "Write down the alignment steps you have used in the lab and where they might differ for a production setting.",
+          "Review safe laser or optical safety practices before any alignment work.",
+          "Practice explaining how you would detect and correct a drift in alignment."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Statistical process control",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-4",
+        "name": "Use statistical process control to monitor repeatability",
+        "importance": "required",
+        "status": "potential_gap",
+        "jobQuote": "Use statistical process control to monitor repeatability.",
+        "backgroundQuote": "I have no formal statistical process control training.",
+        "rationale": "The job explicitly requires SPC, and the background explicitly states no formal SPC training, indicating a likely learning need.",
+        "clarification": "Have you used control charts, process monitoring, or repeatability tracking in any informal or academic setting, even without formal SPC training?",
+        "beginnerObjectives": [
+          "Learn the purpose of control charts and how they relate to repeatability monitoring.",
+          "Practice distinguishing common-cause variation from unusual variation in a small data set."
+        ],
+        "intermediateObjectives": [
+          "Create a simple control chart from repeated measurements and interpret basic signals.",
+          "Relate process limits to measurement stability and repeatability over time."
+        ],
+        "nextSteps": [
+          "Study an introductory explanation of SPC terminology and control charts.",
+          "Work through a small example dataset and calculate basic variation measures.",
+          "Compare repeated measurements from a spectroscopy method you know with a simple charting exercise."
+        ],
+        "activity": "spc"
+      },
+      {
+        "category": "Metrology and measurement system analysis",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-5",
+        "name": "Perform gauge repeatability and reproducibility studies",
+        "importance": "required",
+        "status": "unknown",
+        "jobQuote": "Perform gauge repeatability and reproducibility studies.",
+        "backgroundQuote": "",
+        "rationale": "This is a specific measurement-system-analysis task, but the background does not state any Gage R&R experience or equivalent work.",
+        "clarification": "Have you ever done a Gage R&R study or any formal measurement system analysis, even in a research context?",
+        "beginnerObjectives": [
+          "Learn what repeatability and reproducibility measure in a measurement system.",
+          "Practice identifying the roles of operator, part, and instrument in a simple study design."
+        ],
+        "intermediateObjectives": [
+          "Set up a basic Gage R&R exercise and interpret whether variation is mainly from the instrument, operator, or sample.",
+          "Compare results from repeated measurements to assess consistency across runs or users."
+        ],
+        "nextSteps": [
+          "Read a short overview of Gage R&R terminology and workflow.",
+          "Look at an example dataset and practice separating within-operator and between-operator variation.",
+          "Note which parts of a spectroscopy workflow could create measurement variation in a production environment."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Documentation and quality records",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-6",
+        "name": "Maintain calibration records",
+        "importance": "required",
+        "status": "unknown",
+        "jobQuote": "Maintain calibration records.",
+        "backgroundQuote": "",
+        "rationale": "Calibration recordkeeping is required for the role, but the background does not state any experience with calibration records or quality documentation.",
+        "clarification": "Have you maintained calibration logs, instrument qualification records, or similar quality records before?",
+        "beginnerObjectives": [
+          "Learn what information typically belongs in a calibration record and why it matters.",
+          "Practice recording dates, standards, and outcomes in a consistent format."
+        ],
+        "intermediateObjectives": [
+          "Draft a simple calibration-tracking template for an instrument or sensor.",
+          "Learn how to flag overdue calibrations or missing traceability information."
+        ],
+        "nextSteps": [
+          "Review an example calibration record and identify the essential fields.",
+          "Practice writing a short note that captures calibration status and any follow-up needed.",
+          "Think about which instruments in your lab required routine calibration or checks."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Root cause analysis",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-7",
+        "name": "Investigate root causes of unusual measurements",
+        "importance": "required",
+        "status": "unknown",
+        "jobQuote": "Investigate root causes of unusual measurements.",
+        "backgroundQuote": "I design experiments and analyze laboratory data.",
+        "rationale": "The background shows experimental analysis experience, which is relevant to investigating anomalies, but it does not explicitly state root-cause investigation of unusual measurements in a process or manufacturing context.",
+        "clarification": "Have you investigated anomalous or out-of-spec measurements before? If so, what was your role and what evidence did you use?",
+        "beginnerObjectives": [
+          "Learn a simple troubleshooting workflow for anomalous measurements: verify setup, check controls, and isolate variables.",
+          "Practice documenting hypotheses, tests, and conclusions for a measurement anomaly."
+        ],
+        "intermediateObjectives": [
+          "Use a structured root-cause method such as 5 Whys or fishbone analysis on a lab measurement issue.",
+          "Compare suspect measurements against reference standards, calibration history, and recent process changes."
+        ],
+        "nextSteps": [
+          "Review one recent lab result that looked unusual and map possible causes before looking at the answer.",
+          "Draft a short root-cause template with sections for symptom, checks performed, evidence, and conclusion.",
+          "Read about common optical measurement error sources such as alignment drift, contamination, and instrument instability."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Experimental design and analysis",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-8",
+        "name": "Design experiments to compare process factors",
+        "importance": "required",
+        "status": "demonstrated",
+        "jobQuote": "Design experiments to compare process factors.",
+        "backgroundQuote": "I design experiments and analyze laboratory data.",
+        "rationale": "The background explicitly states that the learner designs experiments and analyzes laboratory data, which directly matches the role's experiment-design responsibility.",
+        "clarification": "",
+        "beginnerObjectives": [
+          "Review how to define factors, responses, and controls in a simple comparison experiment.",
+          "Practice writing a clear experimental question and analysis plan before collecting data."
+        ],
+        "intermediateObjectives": [
+          "Design a small factorial or screening study to compare two or more process factors.",
+          "Plan how to interpret interaction effects and measurement variability in the results."
+        ],
+        "nextSteps": [
+          "Sketch an example experiment from your PhD work and label factors, responses, and controls.",
+          "Read a short guide on factorial design and experimental replication.",
+          "Practice explaining how you would compare two process settings while keeping other variables constant."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Data querying and databases",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-9",
+        "name": "Query measurement records with SQL",
+        "importance": "required",
+        "status": "unknown",
+        "jobQuote": "Query measurement records with SQL.",
+        "backgroundQuote": "",
+        "rationale": "The background does not mention SQL or database querying, so there is not enough evidence to judge this skill.",
+        "clarification": "Have you used SQL or queried measurement data from a database, even informally or in a research setting?",
+        "beginnerObjectives": [
+          "Learn basic SELECT, WHERE, ORDER BY, and GROUP BY queries on a sample table.",
+          "Practice retrieving a subset of measurement records by date, instrument, or sample ID."
+        ],
+        "intermediateObjectives": [
+          "Write joins and aggregations to combine measurement tables with metadata tables.",
+          "Practice checking data quality with SQL filters for missing values and outliers."
+        ],
+        "nextSteps": [
+          "Work through a beginner SQL tutorial using a small sample dataset.",
+          "Create a mock measurement table and practice simple queries on it.",
+          "Compare how the same dataset would be explored in SQL versus a spreadsheet."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Software version control",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-10",
+        "name": "Version-control scripts with Git",
+        "importance": "required",
+        "status": "unknown",
+        "jobQuote": "Version-control scripts with Git.",
+        "backgroundQuote": "",
+        "rationale": "The background does not state any Git use or script version-control experience.",
+        "clarification": "Have you used Git to track changes to scripts or analysis files, or would this be new to you?",
+        "beginnerObjectives": [
+          "Learn the basic Git workflow: init, add, commit, and status.",
+          "Practice saving and describing changes to a small script in separate commits."
+        ],
+        "intermediateObjectives": [
+          "Use branches to compare alternate script changes without overwriting work.",
+          "Practice resolving a simple merge conflict and reviewing commit history."
+        ],
+        "nextSteps": [
+          "Set up a local Git repository and make a few practice commits.",
+          "Read about why version control helps when scripts are revised over time.",
+          "Try tracking one small analysis script and note each change in the commit message."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Technical writing and reporting",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-11",
+        "name": "Write technical investigation reports",
+        "importance": "required",
+        "status": "unknown",
+        "jobQuote": "Write technical investigation reports.",
+        "backgroundQuote": "",
+        "rationale": "The background does not explicitly mention technical report writing, so the level of experience is unclear.",
+        "clarification": "Have you written technical investigation or troubleshooting reports as part of your research?",
+        "beginnerObjectives": [
+          "Learn a simple report structure: problem, method, results, conclusion, and next actions.",
+          "Practice turning experimental notes into a concise technical summary."
+        ],
+        "intermediateObjectives": [
+          "Write a report that clearly separates observations from interpretation.",
+          "Practice making recommendations that follow directly from the data."
+        ],
+        "nextSteps": [
+          "Review one of your lab reports and rewrite the key findings in a shorter investigation style.",
+          "Read examples of concise technical memos or problem reports.",
+          "Practice explaining a result to a non-specialist audience in clear, direct language."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Cross-functional collaboration",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-12",
+        "name": "Collaborate with manufacturing engineers",
+        "importance": "required",
+        "status": "unknown",
+        "jobQuote": "Collaborate with manufacturing engineers.",
+        "backgroundQuote": "",
+        "rationale": "The background does not state collaboration with manufacturing engineers or an equivalent industrial team, so this remains unconfirmed.",
+        "clarification": "Have you worked with engineers, technicians, or other non-academic stakeholders on shared technical work?",
+        "beginnerObjectives": [
+          "Learn how to communicate a technical issue clearly to a non-academic audience.",
+          "Practice summarizing your work, constraints, and needs in plain language."
+        ],
+        "intermediateObjectives": [
+          "Prepare a short update that includes goals, current status, risks, and needed decisions.",
+          "Practice adapting your explanation based on the listener’s role and priorities."
+        ],
+        "nextSteps": [
+          "Write a one-minute summary of your PhD project for an engineer who is not in your field.",
+          "Identify one example of collaboration in your research and note how decisions were coordinated.",
+          "Read about practical communication habits for cross-functional teams, such as concise updates and action items."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Laboratory safety",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-13",
+        "name": "Apply laboratory chemical safety procedures",
+        "importance": "required",
+        "status": "unknown",
+        "jobQuote": "Apply laboratory chemical safety procedures.",
+        "backgroundQuote": "",
+        "rationale": "This is a required lab safety responsibility, but the background does not state whether the learner has specific chemical safety training or practice in a work setting. The absence of a statement is not evidence of a gap.",
+        "clarification": "Please state whether you have specific laboratory chemical safety training or experience using those procedures in practice.",
+        "beginnerObjectives": [
+          "Review core chemical hygiene, PPE, labeling, and waste-handling rules used in wet-chemistry labs.",
+          "Practice identifying hazards and choosing the correct control measures for common laboratory tasks."
+        ],
+        "intermediateObjectives": [
+          "Learn how to document and follow a site-specific chemical safety procedure during routine work.",
+          "Work through case examples of spill response, exposure response, and incompatible-chemical storage."
+        ],
+        "nextSteps": [
+          "Refresh your lab's chemical hygiene plan and standard hazard symbols.",
+          "Rehearse PPE, waste segregation, and emergency response steps for common reagents.",
+          "If possible, ask a lab safety officer or supervisor to walk through local procedures."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Optical characterization",
+        "basis": "explicit",
+        "requirementType": "skill",
+        "id": "skill-14",
+        "name": "Use spectroscopic ellipsometry",
+        "importance": "preferred",
+        "status": "unknown",
+        "jobQuote": "Preferred: use spectroscopic ellipsometry.",
+        "backgroundQuote": "",
+        "rationale": "This is a preferred technique, not required. The background mentions spectroscopy and optical alignment, but it does not state ellipsometry experience specifically, so it remains unconfirmed.",
+        "clarification": "Have you used spectroscopic ellipsometry, or have you only worked with other spectroscopy or optical characterization methods?",
+        "beginnerObjectives": [
+          "Learn the purpose of spectroscopic ellipsometry and the basic quantities it measures.",
+          "Practice interpreting typical ellipsometry outputs such as thickness and optical-constant trends."
+        ],
+        "intermediateObjectives": [
+          "Compare ellipsometry with other spectroscopy methods you already know, focusing on what data each can and cannot provide.",
+          "Review how sample preparation and alignment affect ellipsometry quality."
+        ],
+        "nextSteps": [
+          "Read an introductory guide to ellipsometry measurement principles and terminology.",
+          "Look at example spectra and practice explaining what changes in the sample could alter them.",
+          "If available, observe a real ellipsometry setup or training demo."
+        ],
+        "activity": "recommendation_only"
+      },
+      {
+        "category": "Education",
+        "basis": "explicit",
+        "requirementType": "eligibility",
+        "id": "skill-15",
+        "name": "a degree in chemistry, physics or engineering",
+        "importance": "required",
+        "status": "demonstrated",
+        "jobQuote": "Eligibility: a degree in chemistry, physics or engineering.",
+        "backgroundQuote": "Synthetic final-year chemistry PhD with hands-on spectroscopy and optical alignment experience.",
+        "rationale": "The background explicitly states a chemistry PhD, which satisfies the stated degree eligibility.",
+        "clarification": "",
+        "beginnerObjectives": [],
+        "intermediateObjectives": [],
+        "nextSteps": [],
+        "activity": "recommendation_only"
+      }
+    ],
+    "notes": [
+      "AI suggestions can be incomplete or wrong. Review every status before making a plan.",
+      "Missing information is not missing competence. Unknown items remain clarification tasks unless you choose otherwise.",
+      "Job-first inventory: every extracted requirement was compared; AI extraction can still miss or misinterpret items. Review coverage is not a hiring-fit score.",
+      "Saved plans and progressive lessons are separately generated by AI. Prepared SPC practice follows reviewed rules.",
+      "Unverifiable job citations are excluded; unverifiable background citations become unknown rather than gaps. Review for missed requirements."
+    ],
+    "coverLetterReview": []
+  },
+  "coverage": {
+    "seeded": 14,
+    "missing": [],
+    "groups": [
+      "Automation and software",
+      "Metrology and measurement",
+      "Optical setup and alignment",
+      "Statistical process control",
+      "Metrology and measurement system analysis",
+      "Documentation and quality records",
+      "Root cause analysis",
+      "Experimental design and analysis",
+      "Data querying and databases",
+      "Software version control",
+      "Technical writing and reporting",
+      "Cross-functional collaboration",
+      "Laboratory safety",
+      "Optical characterization",
+      "Education"
+    ],
+    "returned": 15
+  },
+  "plan": {
+    "backlog": [
+      "skill-5",
+      "skill-6",
+      "skill-7",
+      "skill-9",
+      "skill-10",
+      "skill-11",
+      "skill-12",
+      "skill-13",
+      "skill-14"
+    ],
+    "id": "cb05f465-6afc-48f1-9939-ee0dbad2fb50",
+    "sourceRevision": 1,
+    "createdAt": "2026-12-01T02:48:46.602Z",
+    "introduction": "This plan focuses only on the reviewed learning needs for the role and does not treat unconfirmed items as gaps. It prioritizes the required skills you confirmed need development.",
+    "source": "live",
+    "modules": [
+      {
+        "id": "46eb1f56-2e09-4c45-a2a2-33839f3f1cf9",
+        "title": "Python for instrument control in a lab setting",
+        "skillIds": [
+          "skill-1"
+        ],
+        "level": "intermediate",
+        "objectives": [
+          "Understand the basic structure of Python routines used to communicate with laboratory instruments.",
+          "Learn how to organize code for setup, measurement, error handling, and data saving.",
+          "Recognize common safety and reliability concerns when automating instrument actions.",
+          "Read and modify simple control logic for routine measurement tasks."
+        ],
+        "relevance": "Directly supports the required responsibility to develop Python instrument-control routines for spectroscopy and other lab measurements.",
+        "estimatedMinutes": 12,
+        "prerequisiteIds": [],
+        "progress": {
+          "exercises": {},
+          "completed": false,
+          "simplerShown": false,
+          "rejected": false
+        },
+        "history": [],
+        "reports": []
+      },
+      {
+        "id": "87d18f3c-dc3e-43f2-9ec5-e87c0bab5d4c",
+        "title": "Statistical process control for repeatability monitoring",
+        "skillIds": [
+          "skill-4"
+        ],
+        "level": "beginner",
+        "objectives": [
+          "Understand the purpose of statistical process control in monitoring measurement stability and repeatability.",
+          "Interpret basic control-chart concepts and common sources of variation.",
+          "Distinguish between normal variation and signals that may need follow-up.",
+          "Learn how repeatability tracking supports decisions about process consistency."
+        ],
+        "relevance": "Directly supports the required responsibility to use statistical process control to monitor repeatability.",
+        "estimatedMinutes": 15,
+        "prerequisiteIds": [],
+        "progress": {
+          "exercises": {},
+          "completed": false,
+          "simplerShown": false,
+          "rejected": false
+        },
+        "history": [],
+        "reports": []
+      }
+    ],
+    "clarifications": [
+      "a degree in chemistry, physics or engineering (required): "
+    ]
+  },
+  "generatedModules": [
+    {
+      "outline": [
+        {
+          "id": "section-1",
+          "title": "Section 1: Foundations of Python instrument-control routines",
+          "objectives": [
+            "Build a shared vocabulary for instrument-control workflows, including device connection, command/response cycles, measurement sequencing, and data logging.",
+            "Identify the main parts of a simple control script: initialization, configuration, execution, data capture, and shutdown.",
+            "Recognize reliability and safety considerations when automating laboratory instruments, including fail-safe behavior and respecting laboratory procedures."
+          ],
+          "prerequisites": [],
+          "purpose": "Establish the terminology and mental model needed to understand Python-based laboratory instrument control before writing or modifying routines."
+        },
+        {
+          "id": "section-2",
+          "title": "Section 2: Guided reading of simple measurement scripts",
+          "objectives": [
+            "Trace the flow of a basic Python routine that connects to an instrument, applies settings, performs a measurement, and saves results.",
+            "Interpret simple control logic such as conditionals, loops, retries, and status checks in the context of routine measurements.",
+            "Identify where error handling, logging, and cleanup belong in a script to support robust operation."
+          ],
+          "prerequisites": [
+            "Section 1: Foundations of Python instrument-control routines"
+          ],
+          "purpose": "Develop the ability to read and explain straightforward instrument-control code and understand how routine measurement tasks are structured."
+        },
+        {
+          "id": "section-3",
+          "title": "Section 3: Supported practice in modifying control logic",
+          "objectives": [
+            "Make small, controlled edits to measurement routines, such as changing acquisition parameters, adding a save step, or adjusting a retry condition.",
+            "Distinguish between measurement logic, device communication, and file-handling responsibilities within a script.",
+            "Use examples to reason about how code changes affect measurement repeatability, traceability, and operational risk."
+          ],
+          "prerequisites": [
+            "Section 1: Foundations of Python instrument-control routines",
+            "Section 2: Guided reading of simple measurement scripts"
+          ],
+          "purpose": "Provide guided practice in adapting existing scripts for common lab tasks while maintaining safe and traceable operation."
+        },
+        {
+          "id": "section-4",
+          "title": "Section 4: Troubleshooting, data integrity, and role application",
+          "objectives": [
+            "Analyze common sources of script failure or unexpected instrument behavior, such as connection issues, invalid settings, timeouts, or incomplete saves.",
+            "Connect instrument-control routines to broader lab responsibilities including data integrity, repeatability, calibration awareness, and documentation.",
+            "Apply Python-control concepts to the fictional role of Optical Process Development Engineer by considering how scripts support spectroscopy measurements and process monitoring."
+          ],
+          "prerequisites": [
+            "Section 1: Foundations of Python instrument-control routines",
+            "Section 2: Guided reading of simple measurement scripts",
+            "Section 3: Supported practice in modifying control logic"
+          ],
+          "purpose": "Prepare the learner to diagnose routine problems and connect Python instrument-control skills to the job context and adjacent laboratory responsibilities."
+        }
+      ],
+      "id": "46eb1f56-2e09-4c45-a2a2-33839f3f1cf9",
+      "title": "Python for instrument control in a lab setting",
+      "skillIds": [
+        "skill-1"
+      ],
+      "level": "intermediate",
+      "objectives": [
+        "Understand the basic structure of Python routines used to communicate with laboratory instruments.",
+        "Learn how to organize code for setup, measurement, error handling, and data saving.",
+        "Recognize common safety and reliability concerns when automating instrument actions.",
+        "Read and modify simple control logic for routine measurement tasks."
+      ],
+      "relevance": "Directly supports the required responsibility to develop Python instrument-control routines for spectroscopy and other lab measurements.",
+      "estimatedMinutes": 12,
+      "prerequisiteIds": [],
+      "content": {
+        "sections": [
+          {
+            "id": "section-1",
+            "title": "Section 1: Foundations of Python instrument-control routines",
+            "explanation": "In laboratory automation, a Python instrument-control routine is usually organized as a sequence of clear responsibilities: connect to the device, configure it, trigger or start a measurement, read back results, save the data, and then shut the system down safely. This structure helps you separate measurement logic from file handling and from device communication.\n\nA simple routine often includes setup values such as integration time, wavelength range, or number of repeats; execution steps such as sending a start command; data capture such as reading intensity or spectrum arrays; and logging such as writing timestamps, settings, and results to a file. Good routines also handle reliability concerns: check that the instrument responds before proceeding, avoid unexpected parameter changes, and ensure a safe stop or disconnect even if a measurement fails.\n\nFor a fictional spectroscopy example, suppose a script sets integration time to 0.50 s, collects 3 scans, and stores the averaged absorbance values at 450 nm, 500 nm, and 550 nm as 0.182, 0.214, and 0.198 AU. The routine should also record the acquisition settings and date/time so the result can be traced later. If communication fails after configuration, the script should stop rather than continue with incomplete data.\n\nThe key idea is that a robust control script is not just “send commands”; it is a controlled workflow with setup, measurement, data integrity, and shutdown all represented explicitly.",
+            "workedExample": "Synthetic hypothetical example — not an employer procedure.\nSynthetic example: A Python routine for a benchtop spectrometer might do the following:\n1) Connect to the device over USB or LAN.\n2) Set parameters: integration_time = 0.50 s, averages = 3.\n3) Confirm the instrument is ready.\n4) Trigger a scan.\n5) Read back wavelengths [450, 500, 550] nm and absorbance [0.182, 0.214, 0.198] AU.\n6) Save the data with a timestamp and the settings used.\n7) Close the connection.\n\nWhy this order matters: if you try to measure before configuration, the result may not match the intended method. If you save data without recording settings, you lose traceability. If you do not close the connection, the instrument may remain locked for the next user.\n\nA simple mental model is: connect -> configure -> measure -> save -> shut down.",
+            "simplerExplanation": "Think of the script like a careful checklist for a lab instrument. First, it opens communication. Next, it sets the correct measurement options. Then it tells the instrument to take a reading. After that, it saves the result with useful details like time and settings. Last, it closes the connection safely. If something goes wrong, the script should stop instead of guessing or forcing a bad measurement.",
+            "takeaways": "You should now be able to name the main parts of a basic instrument-control routine, explain why order matters, and recognize why safe shutdown and data logging are part of reliable automation.",
+            "exerciseIds": [
+              "section-1-exercise-1",
+              "section-1-exercise-2",
+              "section-1-exercise-3"
+            ]
+          },
+          {
+            "id": "section-2",
+            "title": "Section 2: Guided reading of simple measurement scripts",
+            "explanation": "In a simple Python instrument-control routine, the script usually follows a predictable structure: connect to the device, configure settings, check status, run the measurement, store the result, handle any errors, and then close the session cleanly. For optical measurements, this matters because a routine should not assume the instrument is ready or that a scan completed successfully. Status checks and retries help avoid collecting unusable data, while error handling prevents the script from leaving the device in an unknown state. Cleanup is especially important when the instrument is shared or when a partially completed run could affect the next measurement.\n\nWhen reading code, separate three responsibilities: device communication, measurement logic, and file handling. Communication includes opening the connection and sending commands. Measurement logic decides what to measure, how many times, and under what conditions to stop. File handling saves results and metadata so the run can be traced later. In practice, even a small routine benefits from recording settings such as integration time, number of scans, date/time, and file name.\n\nSynthetic example: a spectrometer routine sets integration_time_ms = 50, averages = 3, and sample_id = \"A17\". It checks that the instrument reports ready before starting a scan. If the scan returns 2048 intensity values across wavelength points from 400 nm to 800 nm, the script saves the values together with the settings and a timestamp. If the device times out, the script logs the error, attempts a controlled reconnect, and exits without saving a partial file.\n\nA simpler way to think about it: connect, verify, measure, save, and close. If any step fails, the script should fail safely rather than continue blindly.",
+            "workedExample": "Synthetic hypothetical example — not an employer procedure.\nSynthetic worked example:\nA Python routine for a benchtop spectrometer does the following:\n1) Connects to the instrument.\n2) Sets integration_time_ms = 100 and scans = 5.\n3) Checks a ready flag before acquisition.\n4) Starts one measurement.\n5) Saves intensity data at 1024 wavelength points from 450 nm to 750 nm.\n6) Writes metadata: sample_id = \"M-08\", timestamp, integration time, and scan count.\n7) Closes the session.\n\nInterpretation:\n- Steps 1–2 are initialization/configuration.\n- Step 3 is a safety/reliability gate.\n- Step 4 is execution.\n- Step 5–6 are data capture and traceability.\n- Step 7 is cleanup.\n\nIf the ready flag were false, the correct action would be to stop or retry according to the script logic, not to force a measurement.",
+            "simplerExplanation": "Think of the script like a checklist: open the instrument, set the settings, make sure it is ready, take the measurement, save everything important, and then close it. If something goes wrong, the script should stop safely instead of guessing.",
+            "takeaways": "You should now be able to follow the basic flow of a measurement script, identify the roles of setup, checking, acquisition, saving, and cleanup, and spot why status checks and metadata logging improve reliability and traceability.",
+            "exerciseIds": [
+              "section-2-exercise-1",
+              "section-2-exercise-2",
+              "section-2-exercise-3"
+            ]
+          },
+          {
+            "id": "section-3",
+            "title": "Section 3: Supported practice in modifying control logic",
+            "explanation": "When you edit a control script, keep the responsibilities separated. Device communication code should only talk to the instrument: open the connection, send commands, read responses, and close the session. Measurement logic decides what to measure and in what order, such as selecting parameters, checking readiness, starting a scan, and deciding whether to retry or stop. File-handling code should save the output, add metadata, and confirm that the record is complete. For reliability, a good script checks status before taking data, handles timeouts or invalid settings, and logs what happened so a later reviewer can trace the result. For safety, it should stop instead of forcing an action when the instrument is not ready or the setup is inconsistent.\n\nSynthetic example: A routine for an ellipsometer is set to collect 5 scans at 2.0 s integration time and save the result with sample ID, date, and settings. If the readiness check fails, it logs the issue and exits before acquisition. If the scan succeeds, it saves the data and metadata together, then closes the connection. This supports repeatability because the same acquisition settings are recorded, and it supports traceability because the saved file can be linked back to the exact run.\n\nA simpler way to think about it: connect, check, measure, save, close. If something is wrong, log it and stop cleanly rather than guessing.\n\nTakeaway: small code changes should preserve three things at once: correct measurement behavior, clear data records, and safe cleanup.",
+            "workedExample": "Synthetic hypothetical example — not an employer procedure.\nSynthetic worked example:\n\nYou have this simplified routine goal for a spectrometer:\n- open the device connection\n- set wavelength range to 400 nm to 700 nm\n- verify ready status\n- acquire 3 scans at 1.5 s each\n- save the spectrum plus sample ID and scan settings\n- close the connection\n\nA safe change request is: increase scans from 3 to 5 and keep the save step unchanged.\n\nWhy this is appropriate:\n- Measurement logic changes: scans 3 -> 5\n- Device communication stays the same: open, status check, close\n- File handling stays the same: save data and metadata\n\nUnits and data:\n- Wavelength range: 400 nm to 700 nm\n- Integration time: 1.5 s\n- Scan count: 5\n- Sample ID: S-024\n\nResulting record should still include the old metadata plus the new scan count, so the file clearly shows what changed between runs.",
+            "simplerExplanation": "Think of the script as three blocks.\n1) Talk to the instrument.\n2) Decide what measurement to do.\n3) Save the result.\n\nIf the instrument is not ready, stop and log it. Do not collect data from an unready setup.\n\nIf you change a measurement setting, like scan count or integration time, make sure the saved record also shows that new setting. That way the data can be understood later.",
+            "takeaways": "You practiced modifying simple instrument-control logic while keeping communication, measurement steps, and saving responsibilities separate. You also reviewed why readiness checks, logging, and metadata matter for safe and traceable measurements.",
+            "exerciseIds": [
+              "section-3-exercise-1",
+              "section-3-exercise-2",
+              "section-3-exercise-3"
+            ]
+          },
+          {
+            "id": "section-4",
+            "title": "Section 4: Troubleshooting, data integrity, and role application",
+            "explanation": "In instrument-control work, failure analysis starts with the script flow and the measurement record. A typical routine should connect to the device, confirm the instrument is ready, apply valid settings, acquire data, save the results with key metadata, and then close the session. If a script skips a readiness check, uses invalid parameters, or saves data without important context, it can produce incomplete or misleading results. In a spectroscopy environment, that matters because the same sample may look different if the integration time, scan count, or instrument state changed. For the fictional Optical Process Development Engineer role, Python routines are not just about taking a scan: they support repeatable measurements, calibration awareness, and traceable records that can be reviewed later.\n\nWhen something looks wrong, first separate communication problems from measurement problems. For example, a timeout may mean the instrument never responded; an unexpected spectrum may mean the settings were accepted but were not appropriate for the sample. Good scripts usually log what happened, save the settings used, and stop safely if a critical check fails. That makes troubleshooting easier and reduces the risk of collecting unusable data. The same discipline also supports process monitoring, where repeatability and documentation matter as much as the measurement itself.",
+            "workedExample": "Synthetic hypothetical example — not an employer procedure.\nSynthetic example: A reflectance measurement routine is set to acquire one spectrum at 5 ms integration time and 3 scans. The script connects successfully, but the instrument responds with an invalid wavelength-range error when asked to use 350–1100 nm. Because the script checks the instrument response before scanning, it logs: \"invalid setting: wavelength range out of bounds,\" skips acquisition, and closes the connection. The correct next step is to verify the instrument’s allowed range, update the configuration, rerun the measurement, and record the final settings in the saved file. This prevents a false assumption that a failed run produced valid data.\n\nA more complete data record might include: sample ID, timestamp, instrument ID, wavelength range in nm, integration time in ms, scan count, and operator initials. Those details help link the spectrum to the exact measurement conditions.",
+            "simplerExplanation": "Think of the script as a safe checklist: connect, check ready, set valid options, measure, save what happened, and close. If any important check fails, stop instead of forcing a scan. That protects the instrument, the sample, and the data record.",
+            "takeaways": "You should now be able to spot likely causes of routine control-script problems, explain why logging and metadata matter, and relate simple Python control logic to spectroscopy repeatability and traceable lab records.",
+            "exerciseIds": [
+              "section-4-exercise-1",
+              "section-4-exercise-2",
+              "section-4-exercise-3"
+            ]
+          }
+        ],
+        "explanation": "Progressive AI-generated practice. Complete each section in order.",
+        "workedExample": "Examples within each section are synthetic.",
+        "simplerExplanation": "Think of the script like a careful checklist for a lab instrument. First, it opens communication. Next, it sets the correct measurement options. Then it tells the instrument to take a reading. After that, it saves the result with useful details like time and settings. Last, it closes the connection safely. If something goes wrong, the script should stop instead of guessing or forcing a bad measurement.",
+        "completionSummary": "Practiced the stated objectives through the completed activities; this is not professional certification.",
+        "exercises": [
+          {
+            "interaction": "single_choice",
+            "assessmentCriteria": [],
+            "id": "section-1-exercise-1",
+            "kind": "scenario",
+            "prompt": "Scenario: A Python script for an optical measurement system connects to the instrument, sets the acquisition parameters, starts a scan, stores the returned data, and then closes the session. Which workflow order best matches the intended control logic?",
+            "choices": [
+              {
+                "id": "b",
+                "text": "Save data -> measure -> configure -> connect -> close"
+              },
+              {
+                "id": "a",
+                "text": "Connect -> configure -> measure -> save data -> close"
+              },
+              {
+                "id": "d",
+                "text": "Measure -> connect -> configure -> close -> save data"
+              },
+              {
+                "id": "c",
+                "text": "Configure -> save data -> connect -> measure -> close"
+              }
+            ],
+            "hints": [
+              "Think about what has to happen before the instrument can respond to commands.",
+              "Data capture and file saving usually occur after the measurement has finished."
+            ],
+            "optional": false,
+            "objectiveIndexes": [
+              0,
+              1
+            ]
+          },
+          {
+            "interaction": "single_choice",
+            "assessmentCriteria": [],
+            "id": "section-1-exercise-2",
+            "kind": "scenario",
+            "prompt": "Scenario: A routine includes a check that stops the script if the instrument does not report a ready status after configuration. Why is this a useful reliability step?",
+            "choices": [
+              {
+                "id": "c",
+                "text": "It guarantees the measurement will always succeed."
+              },
+              {
+                "id": "b",
+                "text": "It makes the measurement faster by skipping communication with the instrument."
+              },
+              {
+                "id": "d",
+                "text": "It removes the need to record settings with the result."
+              },
+              {
+                "id": "a",
+                "text": "It prevents the script from continuing with a measurement when the instrument may be in an unknown state."
+              }
+            ],
+            "hints": [
+              "Ask what could happen if the script keeps going even though the device is not ready.",
+              "Focus on preventing bad measurements rather than increasing speed."
+            ],
+            "optional": false,
+            "objectiveIndexes": [
+              2
+            ]
+          },
+          {
+            "interaction": "single_choice",
+            "assessmentCriteria": [],
+            "id": "section-1-exercise-3",
+            "kind": "scenario",
+            "prompt": "Scenario: You are reviewing a synthetic control routine that saves wavelength and absorbance values but does not record the integration time or scan count. Which improvement best supports traceability?",
+            "choices": [
+              {
+                "id": "c",
+                "text": "Rename the output file without changing its contents."
+              },
+              {
+                "id": "a",
+                "text": "Add a log entry for the acquisition settings used for that measurement."
+              },
+              {
+                "id": "b",
+                "text": "Remove the saved wavelengths to reduce file size."
+              },
+              {
+                "id": "d",
+                "text": "Repeat the measurement without saving any metadata."
+              }
+            ],
+            "hints": [
+              "Traceability means a later reader can tell how the result was generated.",
+              "Think about what metadata is missing, not just what numerical results were stored."
+            ],
+            "optional": false,
+            "objectiveIndexes": [
+              1,
+              2
+            ]
+          },
+          {
+            "interaction": "single_choice",
+            "assessmentCriteria": [
+              "Select the only workflow that preserves setup before measurement and cleanup at the end."
+            ],
+            "id": "section-2-exercise-1",
+            "kind": "scenario",
+            "prompt": "Scenario: A synthetic Python routine for a UV-Vis spectrometer first opens the connection, then sets the wavelength range, checks whether the instrument is ready, starts the scan, saves the spectrum, and finally closes the connection. Which workflow order best matches this routine?",
+            "choices": [
+              {
+                "id": "b",
+                "text": "Start scan -> save spectrum -> open connection -> set range -> close connection -> check ready"
+              },
+              {
+                "id": "a",
+                "text": "Open connection -> set range -> check ready -> start scan -> save spectrum -> close connection"
+              },
+              {
+                "id": "c",
+                "text": "Set range -> save spectrum -> check ready -> open connection -> start scan -> close connection"
+              },
+              {
+                "id": "d",
+                "text": "Open connection -> start scan -> close connection -> set range -> save spectrum -> check ready"
+              }
+            ],
+            "hints": [
+              "Look for the steps that must happen before a valid scan can start.",
+              "A safe routine usually verifies status before measurement and closes the session last."
+            ],
+            "optional": false,
+            "objectiveIndexes": [
+              0,
+              1
+            ]
+          },
+          {
+            "interaction": "single_choice",
+            "assessmentCriteria": [
+              "Choose the explanation that links readiness checks to preventing invalid measurement runs."
+            ],
+            "id": "section-2-exercise-2",
+            "kind": "scenario",
+            "prompt": "Scenario: A script includes this logic: if the instrument does not report ready after configuration, the routine writes a message to the log and exits without collecting data. Why is this a useful reliability step?",
+            "choices": [
+              {
+                "id": "d",
+                "text": "It makes the measurement faster by skipping configuration."
+              },
+              {
+                "id": "b",
+                "text": "It guarantees the instrument will always produce the same spectrum."
+              },
+              {
+                "id": "c",
+                "text": "It replaces the need to save any metadata about the run."
+              },
+              {
+                "id": "a",
+                "text": "It prevents the script from continuing with a device state that may produce invalid or incomplete measurements."
+              }
+            ],
+            "hints": [
+              "Ask what could happen if acquisition starts before the instrument is actually ready.",
+              "The best answer should mention protecting data quality or avoiding invalid runs."
+            ],
+            "optional": false,
+            "objectiveIndexes": [
+              2
+            ]
+          },
+          {
+            "interaction": "single_choice",
+            "assessmentCriteria": [
+              "Identify the option that adds run conditions needed to interpret and reproduce the measurement."
+            ],
+            "id": "section-2-exercise-3",
+            "kind": "scenario",
+            "prompt": "Scenario: You are reviewing a synthetic control script. It saves the measured spectrum as a CSV file, but it does not record the integration time, scan count, or sample ID. Which improvement best supports traceability?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Add metadata fields for integration time, scan count, sample ID, and timestamp to the saved record."
+              },
+              {
+                "id": "c",
+                "text": "Replace the CSV file with a shorter file name."
+              },
+              {
+                "id": "d",
+                "text": "Increase the number of printed status messages during the run."
+              },
+              {
+                "id": "b",
+                "text": "Remove the file save step so the script only displays results on the screen."
+              }
+            ],
+            "hints": [
+              "Traceability means a later reader can understand how the measurement was taken.",
+              "Think about which run conditions should be preserved with the data file."
+            ],
+            "optional": false,
+            "objectiveIndexes": [
+              0,
+              2
+            ]
+          },
+          {
+            "interaction": "single_choice",
+            "assessmentCriteria": [
+              "Chooses the option that adds traceability without changing the acquisition sequence.",
+              "Avoids options that merge responsibilities or remove reliability checks."
+            ],
+            "id": "section-3-exercise-1",
+            "kind": "scenario",
+            "prompt": "Scenario: A synthetic Python routine for a benchtop spectrometer should keep its communication code separate from its measurement and saving steps. Which change best fits that goal if the team wants to record an extra field without changing how the scan is taken?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Add sample ID and scan settings to the saved output file after the measurement finishes."
+              },
+              {
+                "id": "b",
+                "text": "Move the entire measurement into the file-saving function so one function does everything."
+              },
+              {
+                "id": "d",
+                "text": "Change the wavelength range and leave the saved file unchanged."
+              },
+              {
+                "id": "c",
+                "text": "Remove the status check so the scan starts faster."
+              }
+            ],
+            "hints": [
+              "Look for a change that improves records without altering acquisition behavior.",
+              "Keep communication, measurement, and file handling separate."
+            ],
+            "optional": false,
+            "objectiveIndexes": [
+              0,
+              1
+            ]
+          },
+          {
+            "interaction": "sequencing",
+            "assessmentCriteria": [
+              "Places the actions in dependency order from connection to cleanup.",
+              "Recognizes that measurement must occur before saving."
+            ],
+            "id": "section-3-exercise-2",
+            "kind": "scenario",
+            "prompt": "Scenario: A synthetic control script for an optical measurement follows this intended flow:\n1. open the instrument connection\n2. check whether the instrument is ready\n3. if ready, start the scan\n4. save the measured data\n5. close the connection\n\nYou want to reorder the actions from first to last. Which order is correct?",
+            "choices": [
+              {
+                "id": "c",
+                "text": "start scan"
+              },
+              {
+                "id": "d",
+                "text": "save data"
+              },
+              {
+                "id": "a",
+                "text": "open connection"
+              },
+              {
+                "id": "b",
+                "text": "check ready status"
+              }
+            ],
+            "hints": [
+              "Think about dependency: connection must come before readiness, and readiness must come before scanning.",
+              "Save only after the measurement exists."
+            ],
+            "optional": false,
+            "objectiveIndexes": [
+              0,
+              1
+            ]
+          },
+          {
+            "interaction": "single_choice",
+            "assessmentCriteria": [
+              "Identifies that the stop-and-log behavior protects data quality and traceability.",
+              "Rejects claims of absolute success or faster execution as the main purpose."
+            ],
+            "id": "section-3-exercise-3",
+            "kind": "scenario",
+            "prompt": "Scenario: A synthetic routine has this logic: if the instrument does not report ready after configuration, the script writes an error to the log and exits before starting the scan. What is the best reason for this behavior?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "It prevents the routine from collecting data under an uncertain setup and leaves a record of the problem."
+              },
+              {
+                "id": "d",
+                "text": "It replaces the need to save metadata with the scan."
+              },
+              {
+                "id": "c",
+                "text": "It improves speed by skipping all checks."
+              },
+              {
+                "id": "b",
+                "text": "It guarantees that every scan will succeed."
+              }
+            ],
+            "hints": [
+              "Focus on the purpose of stopping before acquisition starts.",
+              "The key ideas are safety, traceability, and avoiding bad data."
+            ],
+            "optional": false,
+            "objectiveIndexes": [
+              2,
+              3
+            ]
+          },
+          {
+            "interaction": "single_choice",
+            "assessmentCriteria": [],
+            "id": "section-4-exercise-1",
+            "kind": "scenario",
+            "prompt": "Scenario: A synthetic spectroscopy script connects to the instrument, sets the wavelength range to 800–900 nm, and then gets an error saying the range is unsupported. Which action is the best immediate response?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Ignore the error and continue to the scan because the instrument is connected."
+              },
+              {
+                "id": "d",
+                "text": "Restart the computer without checking the instrument message."
+              },
+              {
+                "id": "c",
+                "text": "Save the partial file and treat the measurement as complete."
+              },
+              {
+                "id": "b",
+                "text": "Verify the supported wavelength limits, correct the setting, and rerun the configuration step before scanning."
+              }
+            ],
+            "hints": [
+              "Focus on whether the issue is connection, configuration, or acquisition.",
+              "A rejected parameter should be corrected before data collection starts."
+            ],
+            "optional": false,
+            "objectiveIndexes": [
+              0,
+              1
+            ]
+          },
+          {
+            "interaction": "single_choice",
+            "assessmentCriteria": [],
+            "id": "section-4-exercise-2",
+            "kind": "scenario",
+            "prompt": "Scenario: A script is used to monitor repeatability in a synthetic process study. Which data fields are most important to save with each spectrum so later review can compare runs reliably?",
+            "choices": [
+              {
+                "id": "c",
+                "text": "Only the operator’s name, because that identifies the run."
+              },
+              {
+                "id": "d",
+                "text": "A short note that the data looked normal."
+              },
+              {
+                "id": "a",
+                "text": "Only the final spectrum file, because the file already contains all needed context."
+              },
+              {
+                "id": "b",
+                "text": "Sample ID, timestamp, instrument ID, integration time, scan count, and the measured data."
+              }
+            ],
+            "hints": [
+              "Think about what would let someone compare two runs months later.",
+              "Include both the result and the conditions used to produce it."
+            ],
+            "optional": false,
+            "objectiveIndexes": [
+              1,
+              2
+            ]
+          },
+          {
+            "interaction": "single_choice",
+            "assessmentCriteria": [],
+            "id": "section-4-exercise-3",
+            "kind": "scenario",
+            "prompt": "Scenario: You are reviewing a synthetic Python routine. It logs an error, closes the instrument connection, and exits when a timeout occurs during a scan. Why is that behavior preferable to retrying forever?",
+            "choices": [
+              {
+                "id": "c",
+                "text": "It proves the instrument is calibrated."
+              },
+              {
+                "id": "d",
+                "text": "It removes the need to record the settings used."
+              },
+              {
+                "id": "b",
+                "text": "It guarantees the measurement was successful."
+              },
+              {
+                "id": "a",
+                "text": "It reduces the chance of leaving the instrument in an uncertain state and makes the failure visible for troubleshooting."
+              }
+            ],
+            "hints": [
+              "Consider both instrument safety and later troubleshooting.",
+              "A controlled stop is better than uncontrolled repeated attempts."
+            ],
+            "optional": false,
+            "objectiveIndexes": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "progress": {
+        "currentExerciseId": "section-4-exercise-3",
+        "exercises": {
+          "section-1-exercise-1": {
+            "firstAttemptCorrect": false,
+            "firstAttemptHints": 0,
+            "optionFeedback": [
+              "Save data -> measure -> configure -> connect -> close: Incorrect. Data cannot be saved before it exists, and configuration normally happens before measurement.",
+              "Connect -> configure -> measure -> save data -> close: Correct. This order separates setup, acquisition, capture, and shutdown in a traceable workflow.",
+              "Measure -> connect -> configure -> close -> save data: Incorrect. The measurement step cannot reliably happen before connection and setup.",
+              "Configure -> save data -> connect -> measure -> close: Incorrect. The instrument must be connected before configuration and measurement, and saving comes after data acquisition."
+            ],
+            "selectedId": "a",
+            "attempts": 2,
+            "correct": true,
+            "hintsUsed": 1,
+            "feedback": "Correct. This order separates setup, acquisition, capture, and shutdown in a traceable workflow."
+          },
+          "section-1-exercise-2": {
+            "firstAttemptCorrect": true,
+            "firstAttemptHints": 0,
+            "optionFeedback": [
+              "It guarantees the measurement will always succeed.: Incorrect. A readiness check improves reliability, but it cannot guarantee success.",
+              "It makes the measurement faster by skipping communication with the instrument.: Incorrect. A status check adds a small control step; it does not replace communication.",
+              "It removes the need to record settings with the result.: Incorrect. Readiness checks do not replace traceability or data logging.",
+              "It prevents the script from continuing with a measurement when the instrument may be in an unknown state.: Correct. A readiness check reduces the chance of collecting invalid or incomplete data."
+            ],
+            "selectedId": "a",
+            "attempts": 1,
+            "correct": true,
+            "hintsUsed": 0,
+            "feedback": "Correct. A readiness check reduces the chance of collecting invalid or incomplete data."
+          },
+          "section-1-exercise-3": {
+            "firstAttemptCorrect": true,
+            "firstAttemptHints": 0,
+            "optionFeedback": [
+              "Rename the output file without changing its contents.: Incorrect. A file name change alone does not add the missing method information.",
+              "Add a log entry for the acquisition settings used for that measurement.: Correct. Recording settings helps others interpret and reproduce the result later.",
+              "Remove the saved wavelengths to reduce file size.: Incorrect. Wavelengths are part of the measurement record and should not be removed casually.",
+              "Repeat the measurement without saving any metadata.: Incorrect. Repeating without metadata still leaves traceability incomplete."
+            ],
+            "selectedId": "a",
+            "attempts": 1,
+            "correct": true,
+            "hintsUsed": 0,
+            "feedback": "Correct. Recording settings helps others interpret and reproduce the result later."
+          },
+          "section-2-exercise-1": {
+            "firstAttemptCorrect": true,
+            "firstAttemptHints": 0,
+            "optionFeedback": [
+              "Start scan -> save spectrum -> open connection -> set range -> close connection -> check ready: This puts acquisition before setup and readiness checks, which would not support a reliable routine.",
+              "Open connection -> set range -> check ready -> start scan -> save spectrum -> close connection: Correct. This matches the normal sequence of communication, verification, acquisition, saving, and cleanup.",
+              "Set range -> save spectrum -> check ready -> open connection -> start scan -> close connection: Saving before measurement and checking readiness after saving reverses the intended control logic.",
+              "Open connection -> start scan -> close connection -> set range -> save spectrum -> check ready: This order closes the session before configuration and saving, which would break the measurement flow."
+            ],
+            "selectedId": "a",
+            "attempts": 1,
+            "correct": true,
+            "hintsUsed": 0,
+            "feedback": "Correct. This matches the normal sequence of communication, verification, acquisition, saving, and cleanup."
+          },
+          "section-2-exercise-2": {
+            "firstAttemptCorrect": true,
+            "firstAttemptHints": 0,
+            "optionFeedback": [
+              "It makes the measurement faster by skipping configuration.: The logic does not skip configuration; it stops when the instrument is not ready.",
+              "It guarantees the instrument will always produce the same spectrum.: A readiness check improves reliability, but it cannot guarantee identical measurement results.",
+              "It replaces the need to save any metadata about the run.: No. Logging readiness does not remove the need for metadata and traceability.",
+              "It prevents the script from continuing with a device state that may produce invalid or incomplete measurements.: Correct. A readiness check helps avoid collecting unreliable data from an unprepared instrument."
+            ],
+            "selectedId": "a",
+            "attempts": 1,
+            "correct": true,
+            "hintsUsed": 0,
+            "feedback": "Correct. A readiness check helps avoid collecting unreliable data from an unprepared instrument."
+          },
+          "section-2-exercise-3": {
+            "firstAttemptCorrect": true,
+            "firstAttemptHints": 0,
+            "optionFeedback": [
+              "Add metadata fields for integration time, scan count, sample ID, and timestamp to the saved record.: Correct. Those details make it possible to interpret and reproduce the measurement later.",
+              "Replace the CSV file with a shorter file name.: A shorter file name does not address missing measurement context.",
+              "Increase the number of printed status messages during the run.: More messages may help debugging, but they do not replace saved metadata.",
+              "Remove the file save step so the script only displays results on the screen.: That would reduce traceability, because the result would not be stored for later review."
+            ],
+            "selectedId": "a",
+            "attempts": 1,
+            "correct": true,
+            "hintsUsed": 0,
+            "feedback": "Correct. Those details make it possible to interpret and reproduce the measurement later."
+          },
+          "section-3-exercise-1": {
+            "firstAttemptCorrect": true,
+            "firstAttemptHints": 0,
+            "optionFeedback": [
+              "Add sample ID and scan settings to the saved output file after the measurement finishes.: Correct: this changes the recordkeeping without altering how the instrument is controlled during acquisition.",
+              "Move the entire measurement into the file-saving function so one function does everything.: This mixes responsibilities and makes the routine harder to maintain and review.",
+              "Change the wavelength range and leave the saved file unchanged.: This changes the measurement but does not improve traceability of the run.",
+              "Remove the status check so the scan starts faster.: This weakens reliability because the routine can try to measure before the instrument is ready."
+            ],
+            "selectedId": "a",
+            "attempts": 1,
+            "correct": true,
+            "hintsUsed": 0,
+            "feedback": "Correct: this changes the recordkeeping without altering how the instrument is controlled during acquisition."
+          },
+          "section-3-exercise-2": {
+            "firstAttemptCorrect": true,
+            "firstAttemptHints": 0,
+            "responseText": "a,b,c,d",
+            "optionFeedback": [
+              "start scan: This must occur only after the readiness check passes.",
+              "save data: This happens after measurement, and the connection is closed afterward.",
+              "open connection: This is the first step because the script cannot check or control the instrument before connecting.",
+              "check ready status: This comes after connection, because the instrument must be reachable before readiness can be checked."
+            ],
+            "attempts": 1,
+            "correct": true,
+            "hintsUsed": 0,
+            "feedback": "Your sequence matches the explained dependencies."
+          },
+          "section-3-exercise-3": {
+            "firstAttemptCorrect": true,
+            "firstAttemptHints": 0,
+            "optionFeedback": [
+              "It prevents the routine from collecting data under an uncertain setup and leaves a record of the problem.: Correct: a logged stop is safer and more traceable than forcing a scan when readiness is not confirmed.",
+              "It replaces the need to save metadata with the scan.: A readiness check is not a substitute for recording settings and run details.",
+              "It improves speed by skipping all checks.: Skipping checks can speed up the script, but it weakens reliability and traceability.",
+              "It guarantees that every scan will succeed.: A readiness check reduces risk, but it cannot guarantee success for every run."
+            ],
+            "selectedId": "a",
+            "attempts": 1,
+            "correct": true,
+            "hintsUsed": 0,
+            "feedback": "Correct: a logged stop is safer and more traceable than forcing a scan when readiness is not confirmed."
+          },
+          "section-4-exercise-1": {
+            "firstAttemptCorrect": true,
+            "firstAttemptHints": 0,
+            "optionFeedback": [
+              "Ignore the error and continue to the scan because the instrument is connected.: Not best. A rejected setting should be corrected before continuing, or the measurement may be invalid.",
+              "Restart the computer without checking the instrument message.: Not best. The message should be used to diagnose the configuration problem first.",
+              "Save the partial file and treat the measurement as complete.: Not best. A failed setup does not support a complete, trustworthy measurement record.",
+              "Verify the supported wavelength limits, correct the setting, and rerun the configuration step before scanning.: Correct. The immediate task is to fix the invalid parameter before attempting acquisition."
+            ],
+            "selectedId": "b",
+            "attempts": 1,
+            "correct": true,
+            "hintsUsed": 0,
+            "feedback": "Correct. The immediate task is to fix the invalid parameter before attempting acquisition."
+          },
+          "section-4-exercise-2": {
+            "firstAttemptCorrect": true,
+            "firstAttemptHints": 0,
+            "optionFeedback": [
+              "Only the operator’s name, because that identifies the run.: Not enough. Operator identity alone does not describe the measurement conditions.",
+              "A short note that the data looked normal.: Not enough. Qualitative notes do not replace structured metadata.",
+              "Only the final spectrum file, because the file already contains all needed context.: Not enough. The file alone may not capture all measurement conditions needed for comparison.",
+              "Sample ID, timestamp, instrument ID, integration time, scan count, and the measured data.: Correct. These fields support traceability and repeatability review."
+            ],
+            "selectedId": "b",
+            "attempts": 1,
+            "correct": true,
+            "hintsUsed": 0,
+            "feedback": "Correct. These fields support traceability and repeatability review."
+          },
+          "section-4-exercise-3": {
+            "firstAttemptCorrect": true,
+            "firstAttemptHints": 0,
+            "optionFeedback": [
+              "It proves the instrument is calibrated.: Not correct. Timeout handling is about control flow, not calibration status.",
+              "It removes the need to record the settings used.: Not correct. Even failed runs should preserve useful diagnostic information.",
+              "It guarantees the measurement was successful.: Not correct. A timeout means the scan failed; logging does not turn it into a valid measurement.",
+              "It reduces the chance of leaving the instrument in an uncertain state and makes the failure visible for troubleshooting.: Correct. Safe exit and clear logging support reliability and investigation."
+            ],
+            "selectedId": "a",
+            "attempts": 1,
+            "correct": true,
+            "hintsUsed": 0,
+            "feedback": "Correct. Safe exit and clear logging support reliability and investigation."
+          }
+        },
+        "completed": true,
+        "simplerShown": false,
+        "rejected": false
+      },
+      "history": [],
+      "reports": []
+    }
+  ],
+  "cleanup": {
+    "jobsRemoved": 1,
+    "accountsRemoved": 1,
+    "failures": []
+  }
+}

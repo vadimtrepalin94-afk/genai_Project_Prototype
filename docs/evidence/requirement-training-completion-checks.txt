@@ -1,0 +1,58 @@
+
+> @workspace/spc-learning-slice@0.0.0 test /home/runner/workspace/artifacts/spc-learning-slice
+> node --test tests/logic.test.mjs && vitest run --config vitest.config.ts
+
+✔ sample beginner's correct introductory answers are accepted (1.010895ms)
+✔ self-reported experience sets challenge independently of diagnostic (0.212665ms)
+✔ empty fields return helpful field-specific recovery (0.333773ms)
+✔ changed text is unsupported, rather than semantically analyzed (0.226298ms)
+✔ fictional values and supplied limits match the educational brief (0.920136ms)
+✔ all diagnostic answers get the specified recommendation (0.274629ms)
+✔ each question has one correct choice and distinct prepared feedback (0.49336ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 388.81459
+
+ RUN  v5.1.2 /home/runner/workspace/artifacts/spc-learning-slice
+
+
+ Test Files  6 passed (6)
+      Tests  68 passed (68)
+   Start at  03:16:11
+   Duration  7.60s (environment 60%, import 20%, tests 10%, transform 9%)
+
+Environment  jsdom was created 6 times · 10.54s total, 60% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+
+> @workspace/api-server@0.0.0 typecheck /home/runner/workspace/artifacts/api-server
+> tsc -p tsconfig.json --noEmit
+
+
+> @workspace/spc-learning-slice@0.0.0 typecheck /home/runner/workspace/artifacts/spc-learning-slice
+> tsc -p tsconfig.json --noEmit
+
+
+> @workspace/spc-learning-slice@0.0.0 build /home/runner/workspace/artifacts/spc-learning-slice
+> vite build --config vite.config.ts
+
+vite v7.3.6 building client environment for production...
+transforming...
+✓ 245 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/public/index.html                   1.83 kB │ gzip:   0.70 kB
+dist/public/assets/index-CpyqM1Pu.css  122.85 kB │ gzip:  21.16 kB
+dist/public/assets/index-CtgarbJ3.js   543.72 kB │ gzip: 161.88 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 3.72s

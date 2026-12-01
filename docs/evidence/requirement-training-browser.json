@@ -1,0 +1,31 @@
+{
+  "executedAt": "2026-12-01T03:02:43.429Z",
+  "method": "Actual Chromium interface with analysis HTTP response explicitly replayed from prior actual live-model evidence. No new live-model call and no authentication in these guest UI checks.",
+  "analysisReplay": "docs/evidence/requirement-training-final.json",
+  "cases": [
+    {
+      "test": "Long pasted posting retains exact text",
+      "successCriterion": "Before submission limit: no clipping; actionable incomplete-analysis recovery; stays Step 1",
+      "result": "Pass",
+      "actual": {
+        "retainedCharacters": 19800,
+        "message": "Analysis has not started; the full posting exceeds 12,000 characters. No text was truncated. Continue by analyzing labeled parts separately (each within the limit), then add the next part as a separate target. Each result covers only that part, not the complete posting. Keep your full original text.",
+        "step": 1
+      }
+    },
+    {
+      "test": "Grouped complete review and authoritative correction",
+      "successCriterion": "Five groups, 15 records, reviewed counts, omitted no-experience enters local plan; known record stays outside deficits",
+      "result": "Pass",
+      "actual": {
+        "groups": 5,
+        "records": 15,
+        "coverage": "15 of 15 findings confirmed · 0 still to review",
+        "knownRecordRetained": true,
+        "knownExcludedFromDeficits": true,
+        "confirmedOmissionInPlan": true,
+        "mobileOverflow": false
+      }
+    }
+  ]
+}

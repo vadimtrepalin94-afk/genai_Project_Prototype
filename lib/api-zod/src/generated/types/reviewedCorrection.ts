@@ -5,10 +5,13 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { ReviewedCorrectionExperience } from './reviewedCorrectionExperience';
 import type { ReviewedCorrectionLevel } from './reviewedCorrectionLevel';
 import type { ReviewedCorrectionStatus } from './reviewedCorrectionStatus';
 
 export interface ReviewedCorrection {
+  experience?: ReviewedCorrectionExperience;
+  practiceRequested?: boolean;
   status: ReviewedCorrectionStatus;
   level: ReviewedCorrectionLevel;
   /** @maxLength 2000 */

@@ -26,7 +26,7 @@ export function SourceInputs({ src, prepared, errJob, errBg, errCover }: Props) 
         {src.jobMethod === "text" && (
           <>
             <label htmlFor="job">Target job description</label>
-            <textarea id="job" value={job} maxLength={MAX + 500} onChange={(e) => src.setJob(e.target.value)}
+            <textarea id="job" value={job} onChange={(e) => src.setJob(e.target.value)}
               aria-invalid={!!errJob} aria-describedby={`job-count${errJob ? " job-err" : ""}`} data-testid="input-job" />
             <p className={`count${job.length > MAX ? " over" : ""}`} id="job-count">{job.length.toLocaleString()} / {MAX.toLocaleString()}</p>
           </>

@@ -1,14 +1,14 @@
 import { z } from "zod";
 import { randomUUID } from "node:crypto";
-import { ANALYSIS_MODEL } from "../analysis-provider";
+export const LEARNING_MODEL = "gpt-5.4";
 import { fail, freshProgress, lessonSchema, validatedLesson, type Snapshot, type StoredPlan, type StoredModule } from "./domain";
 
 const planSchema = z.object({
   introduction: z.string().min(20).max(1200),
   modules: z.array(z.object({
     title: z.string().min(5).max(140),
-    skillIds: z.array(z.string()).min(1).max(10),
-    objectives: z.array(z.string().min(10).max(500)).min(1).max(2),
+    skillIds: z.array(z.string()).min(1),
+    objectives: z.array(z.string().min(10).max(500)).min(1).max(6),
     relevance: z.string().min(15).max(900),
     estimatedMinutes: z.number().int().min(3).max(45),
     prerequisiteIndexes: z.array(z.number().int().min(0).max(2)).max(2),
@@ -20,23 +20,32 @@ Use original concise content and hypothetical examples explicitly labeled "Hypot
 async function request<T extends z.ZodType>(schema: T, name: string, instruction: string, data: unknown): Promise<z.infer<T>> {
   const { openai, zodResponseFormat } = await import("@workspace/integrations-openai-ai-server");
   const response = await openai.chat.completions.create({
-    model: ANALYSIS_MODEL, max_completion_tokens: 10000,
+    model: LEARNING_MODEL, max_completion_tokens: 8192,
     response_format: zodResponseFormat(schema, name),
     messages: [{ role: "system", content: `${safety}\n${instruction}` }, { role: "user", content: JSON.stringify(data) }],
   }, { timeout: 60000, maxRetries: 1 });
   return schema.parse(JSON.parse(response.choices[0]?.message.content ?? ""));
 }
 export function learningNeeds(s: Snapshot) {
-  return s.analysis.skills.filter(f => s.corrections[f.id]?.reviewed && s.corrections[f.id]?.status === "needs_learning");
+  return s.analysis.skills.filter(f => {
+    const c = s.corrections[f.id];
+    if (f.requirementType === "eligibility" || !c?.reviewed || c.status === "reject") return false;
+    if (c.experience) return c.experience === "none" || (c.experience === "some" && c.practiceRequested === true);
+    return c.status === "needs_learning"; // compatible with older reviewed snapshots
+  });
 }
-export async function generatePlan(snapshot: Snapshot, sourceRevision: number, requestAI: typeof request = request): Promise<StoredPlan> {
-  const eligible = learningNeeds(snapshot);
+export async function generatePlan(snapshot: Snapshot, sourceRevision: number, requestAI: typeof request = request, selectedIds?: string[]): Promise<StoredPlan> {
+  const allNeeds = learningNeeds(snapshot);
+  const eligible = selectedIds?.length ? allNeeds.filter(f => selectedIds.includes(f.id)) : allNeeds;
+  if (selectedIds?.some(id => !eligible.some(f => f.id === id))) fail(400, "REVIEW_SCOPE", "Choose only confirmed learning needs or requested practice from your backlog.");
   const clarifications = snapshot.analysis.skills.filter(f => snapshot.corrections[f.id]?.status === "unsure")
     .map(f => `${f.name} (${f.importance}): ${f.clarification}`);
   const base = { id: randomUUID(), sourceRevision, createdAt: new Date().toISOString(), clarifications };
   if (!eligible.length) return { ...base, source: "no_learning_needs", introduction: "No user-confirmed learning needs remain. Clarify unknown experience if useful; no AI learning deficits were invented.", modules: [] };
-  const output = await requestAI(planSchema, "personal_learning_plan",
-    `Generate up to three prioritized small modules, fewer if there are fewer distinct needs. Map ONLY to allowed skillIds. Prioritize required over preferred. Each has 1–2 objectives for the chosen level, role relevance, estimated study minutes and prerequisiteIndexes referring only to EARLIER modules (zero based). Do not generate lessons yet. Do not add extra skills.`, {
+  const maximum = Math.min(3, eligible.length);
+  const scopedSchema = planSchema.extend({ modules: z.array(planSchema.shape.modules.element).min(1).max(maximum) });
+  const output = await requestAI(scopedSchema, "personal_learning_plan",
+    `Generate AT MOST ${maximum} prioritized focused modules from the ${eligible.length} allowed reviewed needs, fewer if appropriate. Never create more modules than distinct allowed skills. Map ONLY to allowed skillIds, each allowed ID in at most ONE module. Prioritize required over preferred. Each has 3–6 main objectives where justified, role relevance, estimated study minutes and prerequisiteIndexes referring only to EARLIER modules (zero based). Do not make unrelated skills prerequisites just because one module is earlier. Respect chosen level: BEGINNER foundations and simple applications; INTERMEDIATE objectives must require interpreting evidence, debugging, calculations or multi-step decisions, NOT merely understanding basic terminology. A full module will later have 3–5 progressive sections and about 8–12 meaningful activities where justified. Do not generate lessons yet. Do not add extra skills. Requested practice is not a deficit.`, {
       job: snapshot.job, background: snapshot.background,
       reviewedNeeds: eligible.map(f => ({ id: f.id, name: f.name, importance: f.importance, jobQuote: f.jobQuote, correction: snapshot.corrections[f.id] })),
       notLearningDeficits: snapshot.analysis.skills.filter(f => !eligible.some(e => e.id === f.id)).map(f => ({ name: f.name, status: snapshot.corrections[f.id]?.status })),
@@ -53,7 +62,7 @@ export async function generatePlan(snapshot: Snapshot, sourceRevision: number, r
       estimatedMinutes: m.estimatedMinutes, prerequisiteIds: m.prerequisiteIndexes.map(p => ids[p]!), level,
       progress: freshProgress(), history: [], reports: [] };
   });
-  return { ...base, introduction: output.introduction, source: "live", modules };
+  return { ...base, introduction: output.introduction, source: "live", modules, backlog: allNeeds.filter(f => !assigned.has(f.id)).map(f => f.id) };
 }
 export async function generateLesson(snapshot: Snapshot, module: StoredModule) {
   const raw = await request(lessonSchema, "interactive_learning_module",
