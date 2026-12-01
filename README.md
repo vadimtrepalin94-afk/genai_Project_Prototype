@@ -12,6 +12,8 @@ Repository: https://github.com/vadimtrepalin94-afk/genai_Project_Prototype .
 - [Reviewed-input evidence: documents, public links, cover letters, browser checks and failures](docs/input-revision-evidence.md)
 - [Personal-learning evidence: real sign-in, durable saving, AI modules, assessment, ownership and failures](docs/personal-learning-revision.md)
 - [Job-first coverage and progressive-training revision: feedback, decisions, evaluation criteria and outcomes](docs/requirement-training-revision.md)
+- [December 1 five-case evaluation: preserved failures, exact inputs and reliability retests](docs/assignment-evaluation-2026-12-01.md)
+- [Latest reliability results: T1/T3/T4/T5 passed; live lesson completion remains Partial](docs/reliability-retest-results.md)
 - [Anonymized peer feedback decisions, correction-risk safeguard, draft AI-use disclosure and pending human work](docs/peer-feedback-decisions.md)
 
 ## Open and use
@@ -64,7 +66,7 @@ Cover-letter aspirations are not demonstrated skills. Supplemental claims and qu
 
 ## Known Limitations
 
-1. **Provisional AI and bounded imports:** live outputs vary and may be wrong or fail validation; contradiction detection and HTML extraction are imperfect. The earlier three optical trials included one 502 failure. Sample mode supports only its exact prepared inputs. Files have size/page/text limits, no OCR, and restricted encodings; inaccessible/expired/login/anti-bot or JavaScript-only job pages require paste/upload recovery.
+1. **Provisional AI and bounded imports:** live outputs vary and may be wrong or fail bounded validation. The [versioned evaluation](docs/assignment-evaluation-2026-12-01.md) preserves earlier optical failures, subsequent passes and lesson-quality rejections; three successful benchmark calls do not guarantee arbitrary-input reliability. Contradiction detection and HTML extraction are imperfect. Sample mode supports only its exact prepared inputs. Files have size/page/text limits, no OCR, and restricted encodings; inaccessible/expired/login/anti-bot or JavaScript-only job pages require paste/upload recovery.
 2. **Educational, not professional validation:** AI modules beyond SPC are generated and fallible, not an expert-reviewed course catalog. Model question review can miss errors; written-response keyword criteria do not reliably assess meaning. Only original SPC chart activities are prepared/reviewed. Practice does not establish stability, diagnose a real fault, certify a skill, or demonstrate workplace/hands-on proficiency.
 3. **Saving and validation boundaries:** accounts are required for durable saves; ordinary guest work and original files are not retained after reload. Prepared-practice/input changes require explicit saving; generated lesson actions save automatically. There is no offline synchronization or automatic merge of concurrent edits. Human email/OAuth journeys, physical devices, domain-expert review and broader usability remain pending; stored history has a bounded size.
 
@@ -80,6 +82,10 @@ Explanations are original concise teaching text. Background reading:
 - [NIST: Control charts](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm)
 
 ## Test Results
+
+**Latest reliability evaluation:** [final results, methods, actual outputs and blocker](docs/reliability-retest-results.md): **T1 Pass, T2 Partial, T3 Pass, T4 Pass, T5 Pass**. All three exact optical live calls passed. Real guest handoff/UI saving passed; seeded browser completion/resume passed, but **not** full live-generated lesson completion. [Historical record](docs/assignment-evaluation-2026-12-01.md) retains the original **T1 Fail, T2 Partial, T3 Pass, T4 Partial, T5 Pass**, exact failures and the user's independent manual failure report. Older tables below do not mean every current journey passed. No publishing or pushing was performed.
+
+Final checks: **91 local tests** (7 Node + 84 Vitest), **21 import API assertions**, type checks and production build passed. Mocked provider tests and seeded lesson checks are explicitly separated from real AI/browser/authentication observations. Human signup, independent expert validation, broader usability and the demo video remain pending; the live lesson-authoring blocker must be resolved before claiming a complete evaluation pass.
 
 ### Job-first review and progressive-training revision
 

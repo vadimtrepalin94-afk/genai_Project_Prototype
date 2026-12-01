@@ -4,7 +4,7 @@ import { learningNeeds, generatePlan } from "../../api-server/src/lib/learning/g
 import { groundFindings, inputProblem } from "../../api-server/src/lib/analysis-safety";
 import { summarizeModule } from "../src/lib/module-summary";
 import { buildLearningPlan, initialCorrections } from "../src/lib/learning-plan";
-import { validateSection } from "../../api-server/src/lib/learning/progressive";
+import { compileSection, validateSection } from "../../api-server/src/lib/learning/progressive";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { ModuleHistory } from "../src/components/learning/module-history";
 import { ExerciseCard } from "../src/components/learning/exercise-card";
@@ -37,6 +37,14 @@ const moduleFixture = (): StoredModule => ({
   },
 });
 describe("expanded inventory and progressive persistence logic (synthetic, no browser or AI)", () => {
+  it("compiles the same written rubric into displayed criteria and executable groups", () => {
+    const m=moduleFixture(), e:any={...m.content!.exercises[0],interaction:"short_explanation",correctOrder:[],rubric:[{criterion:"Check the baseline first.",acceptedTerms:["verify","check"]}]};
+    const c=compileSection({exercises:[e]} as any);
+    expect(c.exercises[0].assessmentCriteria).toEqual(["Check the baseline first. Accepted keywords/phrases: verify; check."]);
+    expect(c.exercises[0].requiredTerms).toEqual([["verify","check"]]);
+    expect(()=>compileSection({exercises:[{...e,rubric:[{criterion:"Check the baseline.",acceptedTerms:["UCL','LCL"]}]}]} as any)).toThrow();
+    expect(()=>compileSection({exercises:[{...e,rubric:[]}]} as any)).toThrow(/Rubric/);
+  });
   it("retains fourteen grounded requirements, omissions unknown and no cap on save", () => {
     const s = snapshot();
     expect(groundFindings(s.analysis.skills,s.job,s.background)).toHaveLength(14);
@@ -80,9 +88,11 @@ describe("expanded inventory and progressive persistence logic (synthetic, no br
     expect(()=>validateSection(raw,{...m,content:undefined})).toThrow(/Duplicate/);
     const seq:any={...e,interaction:"sequencing",correctOrder:["a","b","c"],prompt:"Put these in order:\n1. Record.\n2. Review."};
     expect(()=>validateSection({exercises:[seq,e]} as any,{...m,content:undefined})).toThrow(/numbered/);
+    expect(()=>validateSection({exercises:[{...seq,prompt:"Put the statements in the most sensible order for explaining SPC basics."},e]} as any,{...m,content:undefined})).toThrow(/presentation order/);
     expect(()=>validateSection({exercises:[e,e]} as any,{...m,content:undefined},1)).toThrow(/Guided practice/);
     const written={...e,interaction:"short_explanation",assessmentCriteria:["Mention a raw response."],requiredTerms:[["raw"],["response"]]};
     expect(()=>validateSection({exercises:[written,e]} as any,{...m,content:undefined})).toThrow(/own example answer/);
+    expect(()=>validateSection({workedExample:"An Xbar chart shows subgroup means. Product specifications are 97 to 103 nm.",exercises:[e,e]} as any,{...m,content:undefined})).toThrow(/individuals or means/);
   });
   it("opening and a correct first section do not complete pending sections", () => {
     const m=moduleFixture(); applyEvent(m,"open");

@@ -42,7 +42,14 @@ export class LearningError extends Error {
 export function fail(status: number, code: string, message: string): never { throw new LearningError(status, code, message); }
 export const freshProgress = (): Progress => ({ exercises: {}, completed: false, simplerShown: false, rejected: false });
 export function matchesRubric(response: string, groups: string[][]) {
-  return groups.length > 0 && groups.every(group => group.some(term => response.toLowerCase().includes(term.toLowerCase())));
+  const normalize = (value: string) => value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const words = ` ${normalize(response)} `;
+  // "uncertainty" must not pass a "certainty" criterion, nor "unchecked"
+  // a "check" criterion. This remains disclosed keyword, not semantic grading.
+  return groups.length > 0 && groups.every(group => group.some(term => {
+    const phrase = normalize(term);
+    return !!phrase && words.includes(` ${phrase} `);
+  }));
 }
 export function validateSnapshot(s: Snapshot) {
   for (const f of s.analysis.skills) {

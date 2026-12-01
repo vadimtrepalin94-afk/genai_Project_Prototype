@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { PersonalizedModule, PersonalizedPlan } from "@workspace/api-client-react";
 import { nextStep, summarizeModule } from "@/lib/module-summary";
 
@@ -6,10 +7,13 @@ export function ModuleSummaryView({ module: m, plan, onOpenModule, onOpenBacklog
 }) {
   const s = summarizeModule(m);
   const nx = nextStep(plan, m.id);
+  // Both the lesson and the hidden job-summary tab may be mounted. Their
+  // headings must not share an HTML id even though they show the same module.
+  const headingId = `sum-${m.id}-${useId()}`;
   return (
-    <section className="summary" aria-labelledby={`sum-${m.id}`} data-testid={`panel-summary-${m.id}`}>
+    <section className="summary" aria-labelledby={headingId} data-testid={`panel-summary-${m.id}`}>
       <header className="sum-h">
-        <h4 id={`sum-${m.id}`} tabIndex={-1}>{m.title}: summary</h4>
+        <h4 id={headingId} data-summary-heading={m.id} tabIndex={-1}>{m.title}: summary</h4>
         <span className={`chip ${s.full ? "done" : "warn"}`} data-testid={`text-summary-state-${m.id}`}>{s.full ? "Fully completed" : s.started ? "Partially completed" : "Not started"}</span>
       </header>
       <p className="sub">{s.full ? "Every outline section was generated and every required activity was answered correctly." : "Not complete yet: full completion needs every outline section generated and every required activity answered correctly."} This records practice in this app only; it is not a certification.</p>

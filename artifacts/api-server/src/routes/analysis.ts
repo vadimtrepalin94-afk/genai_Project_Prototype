@@ -1,6 +1,6 @@
 import { Router, type IRouter } from "express";
 import { AnalyzeSkillsBody } from "@workspace/api-zod";
-import { analyzeLive, ANALYSIS_MODEL, isAIConfigured, UnsuitableInput } from "../lib/analysis-provider";
+import { analyzeLive, ANALYSIS_MODEL, isAIConfigured, UnsuitableInput, ModelResponseFailure } from "../lib/analysis-provider";
 import { GroundingFailure, inputProblem } from "../lib/analysis-safety";
 import { PREPARED_JOB, PREPARED_BACKGROUND, preparedAnalysis } from "../lib/prepared-analysis";
 
@@ -69,6 +69,9 @@ router.post("/analysis", async (req, res): Promise<void> => {
   } catch (error) {
     if (error instanceof UnsuitableInput) {
       res.status(400).json({ code: "UNSUITABLE_INPUT", error: error.message });
+    } else if (error instanceof ModelResponseFailure) {
+      req.log.warn({ event: "analysis_failed", category: "ModelResponseFailure" }, "AI comparison failed validation");
+      res.status(502).json({ code: "AI_RESPONSE_INVALID", error: "The AI returned an incomplete or inconsistent comparison. This is not a problem with your text. No partial analysis was accepted and your inputs are kept. Please retry." });
     } else {
       // Never log submitted text, provider content, error bodies, or credentials.
       req.log.warn({

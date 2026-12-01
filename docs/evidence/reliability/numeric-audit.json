@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-01T04:53:00.830683+00:00",
+  "method": "Actual Python arithmetic on retained synthetic worked examples; not independent expert review",
+  "criteria": "Check sums, means, sample standard deviation, range and beyond-limit comparisons against displayed examples",
+  "historicalEightValueExample": {
+    "sum": 800.0,
+    "mean": 100.0,
+    "sampleSD": 0.6391959234627727,
+    "displayedApproxSD": 0.64,
+    "roundedSDMatches": true
+  },
+  "currentBeginnerExample": {
+    "sum": 500,
+    "mean": 100,
+    "range": 4,
+    "noBeyondSuppliedLimits": true,
+    "withinIndividualSpecification": true
+  },
+  "acceptedIntermediateExample": {
+    "subgroupMean": 102.4,
+    "suppliedUCL": 102,
+    "aboveUCLnm": 0.4,
+    "scopeCaveat": "Comparing a subgroup mean with individual-film specifications does not establish conformance of individual films; original accepted text did not identify specification scope."
+  },
+  "result": "Arithmetic checks pass; old limit-estimation justification and intermediate specification scope require the documented content safeguards"
+}

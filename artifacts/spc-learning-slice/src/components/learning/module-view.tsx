@@ -20,7 +20,7 @@ export function ModuleView({ job, plan, module: m, isCurrent, runner, onOpenModu
   const [view, setView] = useState<"lesson" | "summary">(full ? "summary" : "lesson");
   const wasFull = useRef(full);
   useEffect(() => {
-    if (full && !wasFull.current) { setView("summary"); setTimeout(() => document.getElementById(`sum-${m.id}`)?.focus(), 0); }
+    if (full && !wasFull.current) { setView("summary"); setTimeout(() => document.querySelector<HTMLElement>(`[data-testid="panel-module-${m.id}"] [data-summary-heading]`)?.focus(), 0); }
     wasFull.current = full;
   }, [full, m.id]);
   const [showOptional, setShowOptional] = useState(false);

@@ -17,6 +17,6 @@ export function explain(p: ApiProblem): string {
   if (p.status === 409) return "This job changed in another tab or request. The latest saved version was loaded; your unsaved work here was kept.";
   if (p.status === 429) return "Too many requests. Wait a moment, then retry.";
   if (p.status === 400 || p.status === 422) return p.message;
-  if (p.status === 503) return "The AI service is unavailable right now. Nothing was changed.";
+  if (p.status === 503) return "The service is temporarily unavailable. Your work here is kept; retry shortly.";
   return `The server could not be reached or failed. Nothing was lost here. ${p.status ? `(${p.status})` : ""}`.trim();
 }
