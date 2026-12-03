@@ -58,9 +58,9 @@ PDF/DOCX/TXT: **5 MiB/file**, PDF **20 pages**, extracted text **100,000 charact
 
 ## Demo Video
 
-**Pending — no recording or video link exists yet. Overall submission is not complete.**
+[Watch the narrated prototype demo (MP4) on Google Drive](https://drive.google.com/file/d/1yNiEcu_R-PCxoFfrFOkW1myS7K2sHXWd/view?usp=sharing).
 
-Follow the [unrecorded 2–3 minute MP4/MOV outline and checklist](docs/demo-video-checklist.md). Grant Drive viewing to Emelia Hughes and Samuel Huang at the course addresses listed there; verify access and add the actual video link here. Upload the **video file** to Canvas alongside the repository URL. Agent has not recorded, shared or submitted a video.
+For the Canvas submission, upload the same MP4 directly alongside the public repository URL.
 
 ## Development setup and checks
 
