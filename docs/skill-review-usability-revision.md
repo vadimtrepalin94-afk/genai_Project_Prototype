@@ -1,5 +1,7 @@
 # Focused skill-review usability revision
 
+> **Captured December 3 before committing.** Its 22 source fingerprints subsequently matched `6a9f99097eabc3f445c2dc07442fc337c0080ab3` and `b2d31afb824f399656dc9375e803e132fd9c1cb7`. “No push” and uncommitted labels below preserve capture-time facts. See the [current submission/version record](submission-validation.md) for the later authorized documentation push.
+
 ## Feedback and purpose
 
 **User-reported, not independently reproduced:** the user manually encountered **51 skill items**, including redundant/near-duplicate ones, and found verification overwhelming and the assignment demo too long. The exact job/background and encounter timestamp were not supplied. The synthetic 51-item fixture below is not their input; it tests the design, not a claimed reproduction or measured improvement in their completion time.

@@ -1,0 +1,71 @@
+{
+  "dateUTC": "2026-12-03",
+  "scope": "Written submission preparation; application behavior unchanged",
+  "applicationCommit": "b2d31afb824f399656dc9375e803e132fd9c1cb7",
+  "initialWorkingTree": "clean",
+  "shortlistImplementationCommit": "6a9f99097eabc3f445c2dc07442fc337c0080ab3",
+  "shortlistFingerprintMatch": { "matched": 22, "total": 22 },
+  "reliabilityFingerprintMapping": {
+    "commit": "de4339d7cff9a1a9ca03561851e06d2336c41327",
+    "matched": 8,
+    "total": 8,
+    "currentMatched": 7,
+    "subsequentlyChanged": ["artifacts/api-server/src/lib/learning/domain.ts"]
+  },
+  "checks": [
+    {
+      "command": "pnpm --filter @workspace/spc-learning-slice test",
+      "startedAt": "2026-12-03T04:35:49.067049+00:00",
+      "finishedAt": "2026-12-03T04:35:59.293620+00:00",
+      "exitCode": 0,
+      "nodeTests": 7,
+      "vitestTests": 100,
+      "vitestFiles": 9,
+      "method": "Local rules/DOM/contracts; no live model calls"
+    },
+    {
+      "command": "pnpm run typecheck",
+      "startedAt": "2026-12-03T04:35:59.293687+00:00",
+      "finishedAt": "2026-12-03T04:36:05.921097+00:00",
+      "exitCode": 0
+    },
+    {
+      "command": "PORT=5173 BASE_PATH=/ pnpm --filter @workspace/spc-learning-slice build",
+      "startedAt": "2026-12-03T04:36:05.921983+00:00",
+      "finishedAt": "2026-12-03T04:36:10.071623+00:00",
+      "exitCode": 0,
+      "advisory": "Some minified chunks exceed 500 kB; build succeeded"
+    }
+  ],
+  "readOnlyAccess": {
+    "publicEntry": { "url": "https://genai-VT-Project.replit.app/", "httpStatus": 200, "ownerAuthenticationUsed": false },
+    "publicAnalysisStatus": { "httpStatus": 200, "configured": true, "provider": "Replit AI Integrations / OpenAI", "model": "gpt-5.4-mini", "modelCallMade": false },
+    "publicBundle": { "httpStatus": 200, "sha256": "a2bba74a47adf96a678809146d0358e67fe977f3354546625239c49bd9949f3e", "reviewRemainingLabelPresent": true, "prioritizedReviewLabelPresent": true, "exactDeployedCommit": "Unverified" },
+    "developmentEntry": { "url": "https://dc8e9dc8-d50c-46fb-911c-591a8ebcd75f-00-1dsmww861wey2.riker.replit.dev/", "httpStatus": 200 },
+    "githubRepository": { "httpStatus": 200, "fullName": "vadimtrepalin94-afk/genai_Project_Prototype", "private": false, "defaultBranch": "main" },
+    "fullReviewerBrowserJourney": "Not run"
+  },
+  "gitBeforeSubmission": {
+    "remoteMain": "4c9fb149b15e3612c594dead8682e2619d37566b",
+    "localOnlyCommits": 2,
+    "remoteOnlyCommits": 0,
+    "pushAuthorizedByOwner": true,
+    "method": "Normal push only; result verified separately after commit"
+  },
+  "documentationReview": {
+    "relativeLinksChecked": 116,
+    "missingLocalTargets": 0,
+    "requiredContentChecks": 11,
+    "requiredContentChecksPassed": 11,
+    "matchedSensitivePatterns": 0,
+    "unexpectedTrackedUploadDependencyBuildOrGeneratedPaths": 0,
+    "method": "Local Markdown target resolution, explicit required-section presence checks, tracked/nonignored text pattern scan; not an independent privacy audit"
+  },
+  "unchangedLimitations": [
+    "Live T2 lesson authoring Partial",
+    "Current signed-in shortlist browser resume Not run",
+    "Human signup, expert/human usability validation pending",
+    "Video and Canvas delivery pending",
+    "Public exact source version/end-to-end parity unverified"
+  ]
+}

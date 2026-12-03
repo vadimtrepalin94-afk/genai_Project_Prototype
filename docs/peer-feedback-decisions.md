@@ -1,5 +1,7 @@
 # Anonymized peer feedback and revision decisions
 
+> **Earlier feedback/disclosure record.** Statements below about only SPC being interactive and reviewing every finding describe earlier stages. Current generated-module capabilities, their Partial live-authoring result, selected-review scope and the complete disclosure are in the [submission](prototype-revision-submission.md) and [AI-use disclosure](ai-use-disclosure.md). Original feedback is preserved, not presented as a new study.
+
 Source: feedback themes supplied by the project owner. These are anonymized summaries, not invented quotations, participant counts, interview transcripts, or a claim of a new usability study.
 
 | Feedback theme | Decision for this revision | Evidence / boundary |

@@ -1,5 +1,7 @@
 # Personal learning revision — evaluation record
 
+> **Historical stage record.** Results below apply to that version, including its actual failures and test-fixture boundaries. Use the [Prototype Revision submission](prototype-revision-submission.md) for current chronology, the later live-authoring blocker and shortlist verification. No older Pass is silently promoted to a current all-feature pass.
+
 Earlier baseline and evaluation records remain unchanged. This revision adds real account-scoped saving and AI-generated interactive learning; it does not retroactively change earlier tests or their methods.
 
 ## Criteria declared before execution

@@ -1,5 +1,7 @@
 # Reliability revision — actual results and remaining blocker
 
+> **Captured December 1, before the fixes were committed.** “Uncommitted/not pushed” below describes capture time. Its final eight-file fingerprint later matched commit `de4339d7cff9a1a9ca03561851e06d2336c41327`. Current version/access/Git publication belongs to the [submission record](submission-validation.md); the later shortlist did not rerun this entire five-case suite.
+
 ## Status and tested versions
 
 **Partially resolved, not a fully passed submission evaluation.** Analysis reliability and controlled UI/persistence checks passed; complete live-generated lesson authoring remains a blocker. No more live retries were made after the final bounded failures.

@@ -1,5 +1,7 @@
 # Job-first coverage and progressive learning revision
 
+> **Historical stage record.** Later reliability/content auditing retained failures and later prioritized review changed initial display expectations, not full inventory coverage. See the [current written submission](prototype-revision-submission.md). Earlier generation successes do not establish reliable completion on later versions.
+
 ## User-observed problems
 
 The user reported that resume-led analysis omitted job requirements absent from learner documents, the review was arbitrarily short, modules were too shallow, completion lacked a useful summary, and multiple-choice distractors were implausible or predictable. These are user-reported observations, not newly performed usability testing.

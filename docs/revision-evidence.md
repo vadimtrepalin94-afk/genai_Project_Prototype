@@ -1,5 +1,7 @@
 # Revision evidence — live analysis, corrections, and navigation
 
+> **Historical stage record.** Preserve these results and limitations as observed then. For the current Prototype Revision, later saved learning, shortlist behavior and submission status, start with the [written submission](prototype-revision-submission.md). Earlier “not pushed/published” statements are time-bound, not current Git status.
+
 ## Preserved pre-change baseline
 
 This entry was persisted **before altering existing functionality**.

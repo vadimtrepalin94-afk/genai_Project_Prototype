@@ -1,5 +1,7 @@
 # Reviewed inputs revision — evaluation evidence
 
+> **Historical stage record.** These import checks retain their original methods and outcomes. Current product/evaluation and delivery status are in the [Prototype Revision submission](prototype-revision-submission.md); do not treat earlier no-push/no-publish statements as a current status check.
+
 This revision preserves the earlier [live-analysis revision record](revision-evidence.md), including failed attempts and all three optical baseline requests. It does not overwrite or rerun that exact baseline.
 
 ## Criteria recorded before execution
