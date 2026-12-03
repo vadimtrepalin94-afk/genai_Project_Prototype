@@ -1,3 +1,4 @@
 - [Grounded AI suggestions](grounded-ai-suggestions.md) — schema-valid output can still have bad citations; validate evidence without disguising failures as prepared analysis.
 - [Prioritized skill review](skill-review-scope.md) — user-reported 51-item overload; reduce first-review burden without losing coverage, corrections or progress.
 - [Development preview quirks](development-jsx-transform.md) — JSX instrumentation and stale dependency prebundles can break the browser despite passing package/type checks.
+- [Public evidence links](public-evidence-links.md) — verify committed/public targets, not local existence; globally ignored logs need tracked sanitized summaries.

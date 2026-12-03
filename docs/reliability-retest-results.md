@@ -91,8 +91,8 @@ The final intermediate attempt **04:46:30–04:47:52** still failed bounded chec
 
 ## Regression checks and evidence
 
-- **91 deterministic tests passed:** 7 Node + 84 Vitest. Includes six explicitly **mocked** provider-contract tests, complete-reference/retry rejection, rubric compilation, whole-term grading, summary IDs and non-unique sequencing. [Final log](evidence/reliability/regression-tests.log).
-- Backend/frontend type checks passed. Frontend production build passed with a nonfatal bundle-size advisory. Initial bare build lacked required `PORT`; rerun with workflow-compatible `PORT`/`BASE_PATH` passed. [Build log](evidence/reliability/frontend-build.log).
+- **91 deterministic tests passed:** 7 Node + 84 Vitest. Includes six explicitly **mocked** provider-contract tests, complete-reference/retry rejection, rubric compilation, whole-term grading, summary IDs and non-unique sequencing. [Tracked sanitized test summary](evidence/check-summaries.json); the original local log is globally Git-ignored.
+- Backend/frontend type checks passed. Frontend production build passed with a nonfatal bundle-size advisory. Initial bare build lacked required `PORT`; rerun with workflow-compatible `PORT`/`BASE_PATH` passed. [Tracked sanitized build summary](evidence/check-summaries.json), not compiled output or a raw trace.
 - **21 actual import API checks passed:** synthetic PDF/DOCX/TXT; empty, oversized, malformed, scanned, encrypted, unsupported files; unsafe/private URL and cover-context boundaries. No live AI in these assertions.
 - Actual **390 × 844 Chromium emulation** passed prepared introduction, wrong/retry, challenge, review and protected restart. [Screenshot](evidence/reliability/prepared-spc-mobile.jpg). Not a physical-phone, screen-reader or full-keyboard walkthrough.
 - Managed OpenAI and Clerk were genuinely available. No new credential/setup/purchase/upgrade required for these checks. Managed workflows restarted after code batches and served requests. No public deployment was tested, published or pushed.

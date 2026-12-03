@@ -1,0 +1,46 @@
+{
+  "preparedOnUTC": "2026-12-03",
+  "method": "Sanitized essentials transcribed from existing retained local logs; no new test/model run",
+  "reason": "Global Git ignore excludes *.log. Public-link verification after the initial submission push exposed four links to untracked logs. This tracked summary preserves essential observed results without uploading raw traces or compiled output.",
+  "reliability": {
+    "evaluationDateUTC": "2026-12-01",
+    "method": "Deterministic Node and Vitest checks; mocked provider-contract cases, not live-model results",
+    "command": "pnpm --filter @workspace/spc-learning-slice test",
+    "nodeTestsPassed": 7,
+    "vitestTestsPassed": 84,
+    "vitestFilesPassed": 8,
+    "totalPassed": 91,
+    "observedTestExcerpt": "Test Files  8 passed (8); Tests  84 passed (84)",
+    "frontendBuild": {
+      "command": "Frontend package build, with workflow-compatible PORT/BASE_PATH as recorded in the historical report",
+      "observedExcerpt": "built in 3.73s",
+      "advisory": "Some chunks are larger than 500 kB after minification",
+      "result": "Pass with nonfatal advisory; not deployment"
+    },
+    "internalOnlyLogLocations": [
+      "docs/evidence/reliability/regression-tests.log",
+      "docs/evidence/reliability/frontend-build.log"
+    ]
+  },
+  "shortlist": {
+    "evaluationDateUTC": "2026-12-03",
+    "method": "Deterministic Node and Vitest/React DOM; mocked plan/provider cases, not live AI",
+    "command": "pnpm --filter @workspace/spc-learning-slice test",
+    "nodeTestsPassed": 7,
+    "vitestTestsPassed": 100,
+    "vitestFilesPassed": 9,
+    "totalPassed": 107,
+    "observedTestExcerpt": "Test Files  9 passed (9); Tests  100 passed (100)",
+    "frontendBuild": {
+      "command": "Frontend package build, with configured PORT/BASE_PATH",
+      "observedExcerpt": "built in 5.67s",
+      "advisory": "Some chunks are larger than 500 kB after minification",
+      "result": "Pass with nonfatal advisory; not deployment"
+    },
+    "internalOnlyLogLocations": [
+      "docs/evidence/skill-review/tests.log",
+      "docs/evidence/skill-review/build.log"
+    ]
+  },
+  "limits": "Internal log locations are provenance pointers, not public links. This summary does not replace separately labeled live, browser, authentication or persistence evidence."
+}

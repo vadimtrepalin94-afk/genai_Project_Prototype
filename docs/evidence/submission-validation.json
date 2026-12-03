@@ -61,6 +61,15 @@
     "unexpectedTrackedUploadDependencyBuildOrGeneratedPaths": 0,
     "method": "Local Markdown target resolution, explicit required-section presence checks, tracked/nonignored text pattern scan; not an independent privacy audit"
   },
+  "initialPushVerificationAndCorrection": {
+    "verifiedPublicMain": "628394da551d64110170e757307263317a237afe",
+    "publicApiAndSevenRawFilesVerified": true,
+    "repositoryRelativeTargetsChecked": 116,
+    "missingPublicTargetsDiscovered": 4,
+    "rootCause": "Global /etc/.gitignore excludes *.log; local file existence did not establish tracked/public availability",
+    "fix": "Replace four historical log links with tracked docs/evidence/check-summaries.json; keep original logs locally",
+    "finalRemoteVerification": "Reported separately in final handoff after normal follow-up push"
+  },
   "unchangedLimitations": [
     "Live T2 lesson authoring Partial",
     "Current signed-in shortlist browser resume Not run",

@@ -45,6 +45,8 @@ Configured `origin` is the managed Git transport `https://github.replit.internal
 
 The owner explicitly authorized a normal push of the completed documentation plus current prototype history. No force-push, repository replacement or remote overwrite is authorized. The submission commit is identifiable in the [history for this file](https://github.com/vadimtrepalin94-afk/genai_Project_Prototype/commits/main/docs/submission-validation.md); this pre-push validation record does not invent its own commit hash. The final handoff reports the actual verified remote SHA after delivery.
 
+**Post-push correction:** initial submission commit `628394da551d64110170e757307263317a237afe` was successfully pushed and independently verified through public GitHub main/API and raw file downloads. The repository-visible link check then found **four missing targets**, despite the local 116-link check passing: `/etc/.gitignore` globally excludes `*.log`. The follow-up replaces those historical links with a [tracked sanitized check summary](evidence/check-summaries.json), leaving original ignored logs intact. This is a documentation-delivery defect and correction, not an application test rerun or erased historical failure. The follow-up is pushed normally; final remote/link verification is reported in the handoff.
+
 Public-safe preparation includes only synthetic/de-identified evidence and selected existing screenshots. No original uploads, database dump, session/ticket/cookie values, secrets, dependency directories, compiled bundles or ignored raw traces are added. Pattern screening is an additional check, not a guarantee against every possible sensitive value. Historical sanitized test logs remain evidence, not a substitute for their method labels.
 
 ## Still pending
