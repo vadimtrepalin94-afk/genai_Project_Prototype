@@ -1,0 +1,2514 @@
+{
+  "createdAt": "2026-12-03T03:37:56.077Z",
+  "baseCommit": "4c9fb149b15e3612c594dead8682e2619d37566b",
+  "version": "Uncommitted focused skill-review revision; source SHA256 identifies code",
+  "sourceHashes": {
+    "artifacts/api-server/src/lib/learning/domain.ts": "f63f2e3ce71c447fe403bc70d788d765cfe03d420ec19f6dc338fdc27838ebd0",
+    "artifacts/api-server/src/lib/learning/generation.ts": "0f3beeb4fa7525a76ac64aa1e8d7733e2f6eee8dc8683ad62bcecc58e6e84cf7",
+    "artifacts/api-server/src/routes/learning.ts": "f67ac250f82ea1c75e1a668b49ece017c9b3744bc4bc9776c9b85f93d7b5d30a",
+    "artifacts/spc-learning-slice/src/components/draft-save-panels.tsx": "e8eba77a49715c9eed8815574c4f91209357a58485a46d52b68fabbe0652b8bf",
+    "artifacts/spc-learning-slice/src/components/learning/plan-view.tsx": "2044d9bff8e239d99948dde6ecdee4bd7e1c5f0f01c8efa90cd84d7323d434ae",
+    "artifacts/spc-learning-slice/src/components/spc-slice.tsx": "c1aca49e562f2ebe1e2634e8a2109b950e24f432d69226f8f710a52adebc3ab6",
+    "artifacts/spc-learning-slice/src/lib/learning-plan.ts": "6e40fe15938f7f806f6063e1ad2c7dced34f7cb371eb191b570e345cefc58dea",
+    "artifacts/spc-learning-slice/src/pages/job.tsx": "2e807df4a9238211a97c34598432791bdf0998bc89981f0bb601e0dfa7a7df53",
+    "lib/api-client-react/src/generated/api.schemas.ts": "3953bd4f9b721c32888e192b4be46986bc7679bbc90a0292cbd2353335bbc635",
+    "lib/api-spec/openapi.yaml": "a46b1f009dda9c040ecb3d2975d2160af23cb1277228300d29eb844c151902df",
+    "lib/api-zod/src/generated/api.ts": "b716c8f25c86bf735c807aeda569c3ff92f62d23e001536b7a80f9a9784dbee1",
+    "lib/api-zod/src/generated/types/index.ts": "e1fcafd31bc8cc1afcbdc751d77f997c9013c4660be8ef2bb4446ccb884e4e14",
+    "lib/api-zod/src/generated/types/reviewedSnapshot.ts": "2a6cb4e1a32353fd1627bb5f15f9d828bbbb32377325af56597698c3bca4816d",
+    "artifacts/spc-learning-slice/src/components/skill-review-list.tsx": "445cf01cdc3f45e2885416b74cc61f78380b5baada26b563a01dd18039174d85",
+    "artifacts/spc-learning-slice/src/lib/review-inventory.ts": "9cb11a926b45a14f13c36b97bda82b68d5882cd837a9908a303df6b3643b7269",
+    "artifacts/spc-learning-slice/tests/skill-review.test.tsx": "2fd338c3c7ca9d6cfbe17120ee41ae0a522b7aa9466e44adfa41411351b48c94",
+    "lib/api-zod/src/generated/types/skillReviewGroup.ts": "fc24577a800607f5fac2f488112b3be0726c80f5de713be453a28173b84baeaf",
+    "lib/api-zod/src/generated/types/skillReviewGroupBucket.ts": "1e6163f835a5b3d51f8dc2b7435db1b5044a94d4a680c724b2beea1b4f324661",
+    "lib/api-zod/src/generated/types/skillReviewScope.ts": "c2d15fbc577130895e2e653e7a29c2512bd2c20c79d07346a9a56ca4949e7209",
+    "lib/api-zod/src/generated/types/skillReviewScopeVersion.ts": "290be934659db2d66270353f5a706988ddbc0ab7a9a75aadff41d36818111b12",
+    "artifacts/api-server/src/lib/analysis-provider.ts": "963d86dec589e71b39e99b0dc2f8bb3b6a3941f726072a55a6a1f96e686fd402",
+    "artifacts/api-server/src/lib/requirement-references.ts": "9b929133d7894aa2bcf1f7b00cf9f97305b7d93a9adce4e3b4962cd3ef39c36d"
+  },
+  "environment": "Development only; no publish or push",
+  "userReportedFeedback": "User manually encountered 51 skill items including redundant/near-duplicate entries and found verification overwhelming/demo too long. Exact input and encounter timestamp were not supplied. The synthetic 51-item fixture is NOT a reproduction of that input.",
+  "logic": {
+    "method": "Vitest logic/React DOM; deterministic synthetic fixtures; mocked AI plan only; no live model/auth/browser in these checks",
+    "criteriaEstablishedBeforeRun": "2026-12-03T03:28:20.211Z",
+    "criteria": [
+      "Correct per-category ceil/caps including empty categories",
+      "51 source entries deduplicated without loss; all deferred reachable",
+      "Unknown omissions never gaps; distinct near-related capabilities remain distinct",
+      "Reviewed-only plans and additive backlog preserve prior decisions/content/progress",
+      "Legacy full inventory and source-change invalidation remain valid"
+    ],
+    "checks": [
+      {
+        "case": "category counts",
+        "input": {
+          "c": 8,
+          "p": 5
+        },
+        "actual": {
+          "ec": 5,
+          "ep": 2
+        },
+        "result": "Pass"
+      },
+      {
+        "case": "category counts",
+        "input": {
+          "c": 30,
+          "p": 21
+        },
+        "actual": {
+          "ec": 10,
+          "ep": 6
+        },
+        "result": "Pass"
+      },
+      {
+        "case": "category counts",
+        "input": {
+          "c": 1,
+          "p": 0
+        },
+        "actual": {
+          "ec": 1,
+          "ep": 0
+        },
+        "result": "Pass"
+      },
+      {
+        "case": "category counts",
+        "input": {
+          "c": 0,
+          "p": 0
+        },
+        "actual": {
+          "ec": 0,
+          "ep": 0
+        },
+        "result": "Pass"
+      },
+      {
+        "case": "category counts",
+        "input": {
+          "c": 0,
+          "p": 4
+        },
+        "actual": {
+          "ec": 0,
+          "ep": 2
+        },
+        "result": "Pass"
+      },
+      {
+        "case": "51 fixture, not user input",
+        "beforeSourceEntries": 51,
+        "distinct": 34,
+        "initial": 15,
+        "deferred": 19,
+        "allReachable": true,
+        "result": "Pass"
+      },
+      {
+        "case": "React DOM continuation/remount",
+        "shownInitial": 15,
+        "shownBatch": 6,
+        "deferredAfter": 13,
+        "result": "Pass"
+      },
+      {
+        "case": "Retained actual T3 analysis, current logic projection; no new model call",
+        "fullCoverage": 12,
+        "initial": 8,
+        "deferred": 4,
+        "result": "Pass"
+      }
+    ],
+    "finishedAt": "2026-12-03T03:28:21.093Z",
+    "synthetic51": {
+      "job": "Fictional engineering role. Required: statistical process control; python instrument control; python data fitting; optical alignment; laser safety; scpi command use; data acquisition; calibration traceability; measurement uncertainty estimation; technical report writing; cross functional communication; specification interpretation; vacuum-system troubleshooting; experimental design; thin-film deposition; electrochemistry; chromatography; project planning; root cause investigation; measurement documentation; spc; instrument control in python; curve fitting with python; alignment of optical systems; laser safety procedures; scpi commands; daq; traceable calibration; estimating measurement uncertainty; writing technical reports. Preferred: spectroscopic ellipsometry; matlab; labview; sql; git; machine learning; raman spectroscopy; scanning electron microscopy; transmission electron microscopy; atomic force microscopy; cleanroom safety; solidworks; presentation; stakeholder management; ellipsometric spectroscopy; matlab programming; labview programming; structured query language; git version control; ml; raman spectroscopic measurements.",
+      "background": "Final-year PhD with spectroscopy experience; other experience not specified.",
+      "analysis": {
+        "source": "live",
+        "model": "DETERMINISTIC SYNTHETIC FIXTURE — NOT LIVE AI",
+        "roleSummary": "Synthetic role",
+        "notes": [],
+        "skills": [
+          {
+            "id": "requirement-1",
+            "name": "statistical process control",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "statistical process control",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-2",
+            "name": "python instrument control",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "python instrument control",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-3",
+            "name": "python data fitting",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "python data fitting",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-4",
+            "name": "optical alignment",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "optical alignment",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-5",
+            "name": "laser safety",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "laser safety",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-6",
+            "name": "scpi command use",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "scpi command use",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-7",
+            "name": "data acquisition",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "data acquisition",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-8",
+            "name": "calibration traceability",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "calibration traceability",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-9",
+            "name": "measurement uncertainty estimation",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "measurement uncertainty estimation",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-10",
+            "name": "technical report writing",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "technical report writing",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-11",
+            "name": "cross functional communication",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "cross functional communication",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-12",
+            "name": "specification interpretation",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "specification interpretation",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-13",
+            "name": "vacuum-system troubleshooting",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "vacuum-system troubleshooting",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-14",
+            "name": "experimental design",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "experimental design",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-15",
+            "name": "thin-film deposition",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "thin-film deposition",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-16",
+            "name": "electrochemistry",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "electrochemistry",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-17",
+            "name": "chromatography",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "chromatography",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-18",
+            "name": "project planning",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "project planning",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-19",
+            "name": "root cause investigation",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "root cause investigation",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-20",
+            "name": "measurement documentation",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "measurement documentation",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-21",
+            "name": "spc",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "spc",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-22",
+            "name": "instrument control in python",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "instrument control in python",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-23",
+            "name": "curve fitting with python",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "curve fitting with python",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-24",
+            "name": "alignment of optical systems",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "alignment of optical systems",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-25",
+            "name": "laser safety procedures",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "laser safety procedures",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-26",
+            "name": "scpi commands",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "scpi commands",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-27",
+            "name": "daq",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "daq",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-28",
+            "name": "traceable calibration",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "traceable calibration",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-29",
+            "name": "estimating measurement uncertainty",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "estimating measurement uncertainty",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-30",
+            "name": "writing technical reports",
+            "importance": "required",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "writing technical reports",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-31",
+            "name": "spectroscopic ellipsometry",
+            "importance": "preferred",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "spectroscopic ellipsometry",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-32",
+            "name": "matlab",
+            "importance": "preferred",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "matlab",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-33",
+            "name": "labview",
+            "importance": "preferred",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "labview",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-34",
+            "name": "sql",
+            "importance": "preferred",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "sql",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-35",
+            "name": "git",
+            "importance": "preferred",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "git",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-36",
+            "name": "machine learning",
+            "importance": "preferred",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "machine learning",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-37",
+            "name": "raman spectroscopy",
+            "importance": "preferred",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "raman spectroscopy",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-38",
+            "name": "scanning electron microscopy",
+            "importance": "preferred",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "scanning electron microscopy",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-39",
+            "name": "transmission electron microscopy",
+            "importance": "preferred",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "transmission electron microscopy",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-40",
+            "name": "atomic force microscopy",
+            "importance": "preferred",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "atomic force microscopy",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-41",
+            "name": "cleanroom safety",
+            "importance": "preferred",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "cleanroom safety",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-42",
+            "name": "solidworks",
+            "importance": "preferred",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "solidworks",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-43",
+            "name": "presentation",
+            "importance": "preferred",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "presentation",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-44",
+            "name": "stakeholder management",
+            "importance": "preferred",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "stakeholder management",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-45",
+            "name": "ellipsometric spectroscopy",
+            "importance": "preferred",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "ellipsometric spectroscopy",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-46",
+            "name": "matlab programming",
+            "importance": "preferred",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "matlab programming",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-47",
+            "name": "labview programming",
+            "importance": "preferred",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "labview programming",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-48",
+            "name": "structured query language",
+            "importance": "preferred",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "structured query language",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-49",
+            "name": "git version control",
+            "importance": "preferred",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "git version control",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-50",
+            "name": "ml",
+            "importance": "preferred",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "ml",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          },
+          {
+            "id": "requirement-51",
+            "name": "raman spectroscopic measurements",
+            "importance": "preferred",
+            "basis": "explicit",
+            "requirementType": "skill",
+            "status": "unknown",
+            "jobQuote": "raman spectroscopic measurements",
+            "backgroundQuote": "",
+            "rationale": "Requested in this fictional posting.",
+            "clarification": "Please confirm your experience.",
+            "beginnerObjectives": [
+              "Explain the foundational concept."
+            ],
+            "intermediateObjectives": [
+              "Apply this concept to supplied evidence."
+            ],
+            "nextSteps": [
+              "Read an introduction and try a synthetic example."
+            ],
+            "activity": "recommendation_only"
+          }
+        ]
+      },
+      "mode": "live",
+      "corrections": {
+        "requirement-1": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-2": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-3": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-4": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-5": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-6": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-7": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-8": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-9": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-10": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-11": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-12": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-13": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-14": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-15": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-16": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-17": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-18": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-19": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-20": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-21": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-22": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-23": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-24": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-25": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-26": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-27": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-28": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-29": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-30": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-31": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-32": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-33": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-34": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-35": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-36": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-37": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-38": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-39": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-40": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-41": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-42": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-43": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-44": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-45": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-46": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-47": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-48": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-49": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-50": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        },
+        "requirement-51": {
+          "experience": "unconfirmed",
+          "practiceRequested": false,
+          "status": "unsure",
+          "level": "beginner",
+          "addedExperience": "",
+          "reviewed": false
+        }
+      },
+      "practice": {
+        "step": 2
+      },
+      "reviewScope": {
+        "version": 1,
+        "groups": [
+          {
+            "id": "requirement-1",
+            "title": "statistical process control",
+            "bucket": "core",
+            "memberIds": [
+              "requirement-1",
+              "requirement-21"
+            ]
+          },
+          {
+            "id": "requirement-2",
+            "title": "python instrument control",
+            "bucket": "core",
+            "memberIds": [
+              "requirement-2",
+              "requirement-22"
+            ]
+          },
+          {
+            "id": "requirement-3",
+            "title": "python data fitting",
+            "bucket": "core",
+            "memberIds": [
+              "requirement-3",
+              "requirement-23"
+            ]
+          },
+          {
+            "id": "requirement-4",
+            "title": "optical alignment",
+            "bucket": "core",
+            "memberIds": [
+              "requirement-4",
+              "requirement-24"
+            ]
+          },
+          {
+            "id": "requirement-5",
+            "title": "laser safety",
+            "bucket": "core",
+            "memberIds": [
+              "requirement-5",
+              "requirement-25"
+            ]
+          },
+          {
+            "id": "requirement-6",
+            "title": "scpi command use",
+            "bucket": "core",
+            "memberIds": [
+              "requirement-6",
+              "requirement-26"
+            ]
+          },
+          {
+            "id": "requirement-7",
+            "title": "data acquisition",
+            "bucket": "core",
+            "memberIds": [
+              "requirement-7",
+              "requirement-27"
+            ]
+          },
+          {
+            "id": "requirement-8",
+            "title": "calibration traceability",
+            "bucket": "core",
+            "memberIds": [
+              "requirement-8",
+              "requirement-28"
+            ]
+          },
+          {
+            "id": "requirement-9",
+            "title": "measurement uncertainty estimation",
+            "bucket": "core",
+            "memberIds": [
+              "requirement-9",
+              "requirement-29"
+            ]
+          },
+          {
+            "id": "requirement-10",
+            "title": "technical report writing",
+            "bucket": "core",
+            "memberIds": [
+              "requirement-10",
+              "requirement-30"
+            ]
+          },
+          {
+            "id": "requirement-31",
+            "title": "spectroscopic ellipsometry",
+            "bucket": "preferred",
+            "memberIds": [
+              "requirement-31",
+              "requirement-45"
+            ]
+          },
+          {
+            "id": "requirement-32",
+            "title": "matlab",
+            "bucket": "preferred",
+            "memberIds": [
+              "requirement-32",
+              "requirement-46"
+            ]
+          },
+          {
+            "id": "requirement-33",
+            "title": "labview",
+            "bucket": "preferred",
+            "memberIds": [
+              "requirement-33",
+              "requirement-47"
+            ]
+          },
+          {
+            "id": "requirement-34",
+            "title": "sql",
+            "bucket": "preferred",
+            "memberIds": [
+              "requirement-34",
+              "requirement-48"
+            ]
+          },
+          {
+            "id": "requirement-35",
+            "title": "git",
+            "bucket": "preferred",
+            "memberIds": [
+              "requirement-35",
+              "requirement-49"
+            ]
+          },
+          {
+            "id": "requirement-36",
+            "title": "machine learning",
+            "bucket": "preferred",
+            "memberIds": [
+              "requirement-36",
+              "requirement-50"
+            ]
+          },
+          {
+            "id": "requirement-37",
+            "title": "raman spectroscopy",
+            "bucket": "preferred",
+            "memberIds": [
+              "requirement-37",
+              "requirement-51"
+            ]
+          },
+          {
+            "id": "requirement-11",
+            "title": "cross functional communication",
+            "bucket": "core",
+            "memberIds": [
+              "requirement-11"
+            ]
+          },
+          {
+            "id": "requirement-12",
+            "title": "specification interpretation",
+            "bucket": "core",
+            "memberIds": [
+              "requirement-12"
+            ]
+          },
+          {
+            "id": "requirement-13",
+            "title": "vacuum-system troubleshooting",
+            "bucket": "core",
+            "memberIds": [
+              "requirement-13"
+            ]
+          },
+          {
+            "id": "requirement-14",
+            "title": "experimental design",
+            "bucket": "core",
+            "memberIds": [
+              "requirement-14"
+            ]
+          },
+          {
+            "id": "requirement-15",
+            "title": "thin-film deposition",
+            "bucket": "core",
+            "memberIds": [
+              "requirement-15"
+            ]
+          },
+          {
+            "id": "requirement-16",
+            "title": "electrochemistry",
+            "bucket": "core",
+            "memberIds": [
+              "requirement-16"
+            ]
+          },
+          {
+            "id": "requirement-17",
+            "title": "chromatography",
+            "bucket": "core",
+            "memberIds": [
+              "requirement-17"
+            ]
+          },
+          {
+            "id": "requirement-18",
+            "title": "project planning",
+            "bucket": "core",
+            "memberIds": [
+              "requirement-18"
+            ]
+          },
+          {
+            "id": "requirement-19",
+            "title": "root cause investigation",
+            "bucket": "core",
+            "memberIds": [
+              "requirement-19"
+            ]
+          },
+          {
+            "id": "requirement-20",
+            "title": "measurement documentation",
+            "bucket": "core",
+            "memberIds": [
+              "requirement-20"
+            ]
+          },
+          {
+            "id": "requirement-38",
+            "title": "scanning electron microscopy",
+            "bucket": "preferred",
+            "memberIds": [
+              "requirement-38"
+            ]
+          },
+          {
+            "id": "requirement-39",
+            "title": "transmission electron microscopy",
+            "bucket": "preferred",
+            "memberIds": [
+              "requirement-39"
+            ]
+          },
+          {
+            "id": "requirement-40",
+            "title": "atomic force microscopy",
+            "bucket": "preferred",
+            "memberIds": [
+              "requirement-40"
+            ]
+          },
+          {
+            "id": "requirement-41",
+            "title": "cleanroom safety",
+            "bucket": "preferred",
+            "memberIds": [
+              "requirement-41"
+            ]
+          },
+          {
+            "id": "requirement-42",
+            "title": "solidworks",
+            "bucket": "preferred",
+            "memberIds": [
+              "requirement-42"
+            ]
+          },
+          {
+            "id": "requirement-43",
+            "title": "presentation",
+            "bucket": "preferred",
+            "memberIds": [
+              "requirement-43"
+            ]
+          },
+          {
+            "id": "requirement-44",
+            "title": "stakeholder management",
+            "bucket": "preferred",
+            "memberIds": [
+              "requirement-44"
+            ]
+          }
+        ],
+        "selectedIds": [
+          "requirement-1",
+          "requirement-2",
+          "requirement-3",
+          "requirement-4",
+          "requirement-5",
+          "requirement-6",
+          "requirement-7",
+          "requirement-8",
+          "requirement-9",
+          "requirement-10",
+          "requirement-31",
+          "requirement-32",
+          "requirement-33",
+          "requirement-34",
+          "requirement-35"
+        ],
+        "visibleIds": [
+          "requirement-1",
+          "requirement-2",
+          "requirement-3",
+          "requirement-4",
+          "requirement-5",
+          "requirement-6",
+          "requirement-7",
+          "requirement-8",
+          "requirement-9",
+          "requirement-10",
+          "requirement-31",
+          "requirement-32",
+          "requirement-33",
+          "requirement-34",
+          "requirement-35"
+        ]
+      }
+    }
+  },
+  "browser": {
+    "startedAt": "2026-12-03T03:30:16.086Z",
+    "environment": "Development only",
+    "url": "https://dc8e9dc8-d50c-46fb-911c-591a8ebcd75f-00-1dsmww861wey2.riker.replit.dev/",
+    "criteriaEstablishedBeforeExecution": "2026-12-03T03:30:16.086Z",
+    "criteria": [
+      "Actual guest UI shows 51→34 competencies,15 initially (10 core,5 preferred),19 deferred",
+      "Group confirmation preserves IDs, reviewed-only deterministic plan works",
+      "Six-item continuation then individual prioritization retains decisions and all requirements",
+      "Original exact optical input accepted by real analysis once, no prepared substitution"
+    ],
+    "methods": {
+      "browser": "Actual local Chromium; analysis response intercepted with explicitly synthetic 51-item fixture, NOT live AI",
+      "optical": "One actual live HTTP API call using exact historical T1; no browser/auth claim",
+      "auth": "Testing subagent failed to start: Unknown config kind: testing. Supported signInClerkUser was unavailable. No alternative authentication bypass attempted; current signed-in UI resume Not run."
+    },
+    "checks": {
+      "initialVisibleCounts": true,
+      "initialReviewedPlan": true,
+      "correctionPreserved": true,
+      "pendingBatchDoesNotReaskReviewed": true,
+      "batchesAndSelection": true,
+      "mobileLayout": true,
+      "noReanalysisDuringContinuation": true
+    },
+    "result": "Pass — mocked-analysis actual guest browser only",
+    "initial": "51 source entries → 34 distinct competencies · 15 shown now · 19 deferred · 0 reviewed",
+    "core": "10 shown · 20 distinct total · 10 deferred · 0 reviewed",
+    "preferred": "5 shown · 14 distinct total · 9 deferred · 0 reviewed",
+    "reviewedOnlyPlan": "Built by fixed rules from your confirmed corrections, reusing the objectives the analysis suggested. Required items come first. It is a set of recommendations, not completed courses.\n\nOnly reviewed competencies are assessed here; 49 source entries remain unreviewed. Deferred items are neither confirmed gaps nor assumed strengths.\n\nLearning priorities\nstatistical process control\nRequired\nBeginner\n\nWhy it matters: Requested in this fictional posting.\n\nObjectives\n\nExplain the foundational concept.\n\nNext steps\n\nRead an introduction and try a synthetic example.\n\nRecommendation only. No interactive exercise in this prototype.\n\nRevise corrections\nContinue to review",
+    "batch": "51 source entries → 34 distinct competencies · 6 shown now · 13 deferred · 1 reviewed",
+    "secondBatch": "51 source entries → 34 distinct competencies · 6 shown now · 7 deferred · 1 reviewed",
+    "prioritized": "51 source entries → 34 distinct competencies · 1 shown now · 6 deferred · 1 reviewed",
+    "selectedDeferred": "scanning electron microscopy · Preferred",
+    "mobileNoHorizontalOverflow": true,
+    "analysisRequests": 1,
+    "finishedAt": "2026-12-03T03:30:27.771Z"
+  },
+  "storage": {
+    "startedAt": "2026-12-03T03:23:46.243Z",
+    "method": "Actual owner-scoped store functions and PostgreSQL round trips; direct integration test, NOT HTTP/authentication or browser resume. Explicit deterministic plan/progress fixture, NOT AI generation.",
+    "criteriaEstablishedBeforeExecution": "2026-12-03T03:23:46.245Z",
+    "criteria": [
+      "Partial review scope saves full 51-entry inventory",
+      "Scope/batch/corrections survive a fresh DB load",
+      "Additive review keeps sourceRevision/module content/progress and extends backlog",
+      "Source/prior-decision changes invalidate current recommendations"
+    ],
+    "checks": {
+      "partialSaveAndFreshRead": true,
+      "additiveBacklogWithoutProgressLoss": true,
+      "scopeAndCorrectionsResume": true,
+      "sourceChangeInvalidates": true
+    },
+    "result": "Pass — actual storage integration, not authenticated browser",
+    "observations": {
+      "sourceEntries": 51,
+      "distinct": 34,
+      "visible": 6,
+      "deferred": 13,
+      "sourceRevisionUnchanged": true,
+      "backlog": [
+        "requirement-36"
+      ],
+      "progress": {
+        "rejected": false,
+        "completed": false,
+        "exercises": {
+          "old-fixture": {
+            "correct": true,
+            "attempts": 2,
+            "feedback": "Saved synthetic feedback",
+            "hintsUsed": 1,
+            "firstAttemptHints": 0,
+            "firstAttemptCorrect": false
+          }
+        },
+        "simplerShown": false,
+        "currentExerciseId": "old-fixture"
+      }
+    },
+    "cleanup": {
+      "jobsRemoved": 1
+    },
+    "finishedAt": "2026-12-03T03:23:46.747Z"
+  },
+  "optical": {
+    "startedAt": "2026-12-03T03:25:18.101Z",
+    "criteriaEstablishedBeforeExecution": "2026-12-03T03:25:18.101Z",
+    "criteria": "Exact original optical input accepted; Python control/SPC potential needs; optical/data strengths; preferred unknown ellipsometry; no lost references",
+    "method": "One actual live HTTP analysis request with valid mode/consent; initial harness request omitted mode and was rejected before AI (separately retained); no cover letter, plan/lesson generation or authentication",
+    "input": {
+      "job": "Fictional role: Optical Instrumentation Engineer at Example Photonics. Develop automated instrument-control routines in Python, acquire and analyze optical measurements, use statistical process control to monitor measurement repeatability, and document calibration and troubleshooting procedures. Familiarity with spectroscopic ellipsometry is preferred.",
+      "background": "Final-year chemistry PhD researching optical materials. I have hands-on spectroscopy, experimental design, optical alignment, and data analysis experience. I use Python to plot and fit data, but have not used it to control instruments. I have no formal statistical process control training. I have not stated whether I have experience with spectroscopic ellipsometry."
+    },
+    "result": "Pass",
+    "status": 200,
+    "output": {
+      "source": "live",
+      "model": "gpt-5.4-mini",
+      "roleSummary": "Optical instrumentation role focused on Python-based instrument control, optical measurement acquisition and analysis, SPC for repeatability, and documentation; spectroscopic ellipsometry is preferred but not required.",
+      "skills": [
+        {
+          "category": "Technical methods",
+          "basis": "explicit",
+          "requirementType": "skill",
+          "id": "skill-1",
+          "name": "develop automated instrument-control routines in Python",
+          "importance": "required",
+          "status": "potential_gap",
+          "jobQuote": "Develop automated instrument-control routines in Python",
+          "backgroundQuote": "I use Python to plot and fit data, but have not used it to control instruments.",
+          "rationale": "The role needs Python for automated instrument control. The background shows Python for plotting and fitting, but explicitly says it has not been used to control instruments, so this is a likely training need rather than demonstrated capability.",
+          "clarification": "Have you ever written or maintained Python code that communicates with lab hardware or instruments?",
+          "beginnerObjectives": [
+            "Learn the basic structure of Python instrument-control scripts.",
+            "Understand how to send commands to common lab instruments safely and reliably."
+          ],
+          "intermediateObjectives": [
+            "Build a small script that reads a measurement from a mock or benchtop device.",
+            "Add logging and simple error handling to an instrument-control workflow."
+          ],
+          "nextSteps": [
+            "Review example Python drivers for laboratory instruments such as VISA/SCPI examples.",
+            "Practice on a simulation or non-critical device before using real hardware.",
+            "Document how commands, responses, and failures are handled in a simple test script."
+          ],
+          "activity": "recommendation_only"
+        },
+        {
+          "category": "Instruments and software",
+          "basis": "explicit",
+          "requirementType": "skill",
+          "id": "skill-2",
+          "name": "Python",
+          "importance": "required",
+          "status": "transferable",
+          "jobQuote": "Develop automated instrument-control routines in Python",
+          "backgroundQuote": "I use Python to plot and fit data, but have not used it to control instruments.",
+          "rationale": "Python is relevant to the role, and the background shows hands-on use for plotting and fitting. That supports transferable programming experience, though it does not establish instrument-control proficiency.",
+          "clarification": "Which Python libraries, if any, have you used for data handling, plotting, or fitting?",
+          "beginnerObjectives": [
+            "Review core Python data structures used in lab scripts.",
+            "Practice reading and plotting measurement data from files."
+          ],
+          "intermediateObjectives": [
+            "Create a Python workflow that loads, plots, and fits optical data.",
+            "Refactor a data-analysis script for reuse and clearer documentation."
+          ],
+          "nextSteps": [
+            "Summarize one or two Python projects that show your current programming comfort level.",
+            "Compare analysis scripts with example instrument-control scripts to see the extra steps involved.",
+            "Practice separating data analysis code from hardware-control code."
+          ],
+          "activity": "recommendation_only"
+        },
+        {
+          "category": "Technical methods",
+          "basis": "explicit",
+          "requirementType": "skill",
+          "id": "skill-3",
+          "name": "acquire optical measurements",
+          "importance": "required",
+          "status": "demonstrated",
+          "jobQuote": "acquire and analyze optical measurements",
+          "backgroundQuote": "I have hands-on spectroscopy, experimental design, optical alignment, and data analysis experience.",
+          "rationale": "The background explicitly states hands-on spectroscopy experience, which is directly relevant to acquiring optical measurements in an instrumentation setting.",
+          "clarification": "What specific optical measurement setups have you used, and how independently did you run them?",
+          "beginnerObjectives": [
+            "Review the measurement sequence for a standard optical spectroscopy setup.",
+            "Revisit safe alignment and sample-handling practices for optical experiments."
+          ],
+          "intermediateObjectives": [
+            "Practice setting up a repeatable measurement workflow with defined parameters.",
+            "Compare measurements from multiple runs to check consistency."
+          ],
+          "nextSteps": [
+            "List the optical measurement techniques you have personally used.",
+            "Identify one measurement setup you could explain step by step to another person.",
+            "Write a short note on how you verify signal quality before collecting data."
+          ],
+          "activity": "recommendation_only"
+        },
+        {
+          "category": "Analysis and quality",
+          "basis": "explicit",
+          "requirementType": "skill",
+          "id": "skill-4",
+          "name": "analyze optical measurements",
+          "importance": "required",
+          "status": "demonstrated",
+          "jobQuote": "acquire and analyze optical measurements",
+          "backgroundQuote": "I have hands-on spectroscopy, experimental design, optical alignment, and data analysis experience.",
+          "rationale": "The background explicitly includes data analysis experience, which aligns with analyzing optical measurements. This supports relevance, though the exact analysis methods are not specified.",
+          "clarification": "What kinds of optical analysis tasks have you done, such as fitting, baseline correction, or uncertainty checking?",
+          "beginnerObjectives": [
+            "Refresh the main steps of cleaning and organizing measurement data.",
+            "Review common ways to inspect optical data for trends or anomalies."
+          ],
+          "intermediateObjectives": [
+            "Practice fitting a simple optical dataset and interpreting the parameters.",
+            "Compare repeated measurements and summarize variation clearly."
+          ],
+          "nextSteps": [
+            "Describe one analysis you have already done on spectroscopy data.",
+            "Make a checklist for reviewing optical data before drawing conclusions.",
+            "Try reproducing an analysis workflow on a second dataset to check consistency."
+          ],
+          "activity": "recommendation_only"
+        },
+        {
+          "category": "Analysis and quality",
+          "basis": "explicit",
+          "requirementType": "skill",
+          "id": "skill-5",
+          "name": "use statistical process control to monitor measurement repeatability",
+          "importance": "required",
+          "status": "potential_gap",
+          "jobQuote": "use statistical process control to monitor measurement repeatability",
+          "backgroundQuote": "I have no formal statistical process control training.",
+          "rationale": "The job explicitly requires statistical process control to monitor measurement repeatability. The background states there is no formal SPC training, which suggests a training need, though it does not prove inability to do the work.",
+          "clarification": "Have you used control charts or other repeatability monitoring methods in any setting, formal or informal?",
+          "beginnerObjectives": [
+            "Learn the purpose of statistical process control in measurement monitoring.",
+            "Understand basic control-chart terms such as center line, variation, and out-of-control signal."
+          ],
+          "intermediateObjectives": [
+            "Apply a simple control chart to repeated measurement data.",
+            "Interpret whether variation is stable or suggests a process change."
+          ],
+          "nextSteps": [
+            "Read a short introduction to SPC focused on laboratory measurements.",
+            "Practice building a basic control chart from repeated experimental readings.",
+            "Relate SPC concepts to measurement repeatability in your own spectroscopy work."
+          ],
+          "activity": "spc"
+        },
+        {
+          "category": "Analysis and quality",
+          "basis": "explicit",
+          "requirementType": "skill",
+          "id": "skill-6",
+          "name": "statistical process control",
+          "importance": "required",
+          "status": "potential_gap",
+          "jobQuote": "use statistical process control to monitor measurement repeatability",
+          "backgroundQuote": "I have no formal statistical process control training.",
+          "rationale": "Statistical process control is explicitly part of the role, and the background says there is no formal training. That is a likely learning need, but it should remain provisional because informal experience is not ruled out.",
+          "clarification": "Do you have any practical experience using control charts, repeatability checks, or similar quality-monitoring tools?",
+          "beginnerObjectives": [
+            "Learn the core idea of monitoring variation over time in repeated measurements.",
+            "Recognize when measurement variation is likely normal versus worth investigating."
+          ],
+          "intermediateObjectives": [
+            "Use repeated optical measurements to practice basic SPC interpretation.",
+            "Connect process variation to instrument stability and data quality."
+          ],
+          "nextSteps": [
+            "Study one example of a laboratory control chart and identify its main parts.",
+            "Create a small spreadsheet or notebook to track repeated measurements over time.",
+            "Compare SPC-style monitoring with the way you already check spectroscopy repeatability."
+          ],
+          "activity": "spc"
+        },
+        {
+          "category": "Analysis and quality",
+          "basis": "explicit",
+          "requirementType": "skill",
+          "id": "skill-7",
+          "name": "monitor measurement repeatability",
+          "importance": "required",
+          "status": "unknown",
+          "jobQuote": "use statistical process control to monitor measurement repeatability",
+          "backgroundQuote": "I have no formal statistical process control training.",
+          "rationale": "The role explicitly requires statistical process control to monitor measurement repeatability, but the background only states no formal training. That does not confirm a practical gap in the skill itself, so this remains a clarification need rather than a confirmed deficit.",
+          "clarification": "Have you used control charts or other repeatability monitoring methods in any project, even informally?",
+          "beginnerObjectives": [
+            "Learn the purpose of control charts for tracking measurement repeatability.",
+            "Practice identifying common sources of variation in repeated optical measurements."
+          ],
+          "intermediateObjectives": [
+            "Create a simple control chart from repeated measurement data.",
+            "Interpret trends or out-of-control signals in the context of an instrument workflow."
+          ],
+          "nextSteps": [
+            "Review basic SPC concepts and the role of control charts in measurement repeatability.",
+            "Work through a small example using repeated laboratory measurements and plot them over time.",
+            "If possible, compare repeatability before and after a calibration or alignment change."
+          ],
+          "activity": "spc"
+        },
+        {
+          "category": "Communication and workflow",
+          "basis": "explicit",
+          "requirementType": "skill",
+          "id": "skill-8",
+          "name": "document calibration procedures",
+          "importance": "required",
+          "status": "unknown",
+          "jobQuote": "document calibration and troubleshooting procedures",
+          "backgroundQuote": "",
+          "rationale": "The job asks for documenting calibration procedures, but the background does not state whether the learner has documented procedures in a lab or research setting. This is an omission, not a confirmed gap.",
+          "clarification": "Have you written calibration notes, SOPs, or step-by-step procedures for any instruments or methods?",
+          "beginnerObjectives": [
+            "Learn the structure of a clear calibration procedure note.",
+            "Practice recording instrument settings, reference standards, and acceptance criteria."
+          ],
+          "intermediateObjectives": [
+            "Draft a concise calibration procedure that another person could follow.",
+            "Revise documentation to improve clarity, traceability, and reproducibility."
+          ],
+          "nextSteps": [
+            "Find an example of a calibration SOP and note its sections and level of detail.",
+            "Practice writing a short procedure for one instrument setup from your research.",
+            "Ask someone to follow your draft and identify unclear steps."
+          ],
+          "activity": "recommendation_only"
+        },
+        {
+          "category": "Communication and workflow",
+          "basis": "explicit",
+          "requirementType": "skill",
+          "id": "skill-9",
+          "name": "document troubleshooting procedures",
+          "importance": "required",
+          "status": "unknown",
+          "jobQuote": "document calibration and troubleshooting procedures",
+          "backgroundQuote": "",
+          "rationale": "The role requires troubleshooting documentation, but the background does not say whether the learner has documented faults, fixes, or diagnostic steps. This is a clarification need.",
+          "clarification": "Have you documented troubleshooting steps, fault logs, or repair notes for instruments or experiments?",
+          "beginnerObjectives": [
+            "Learn how to record symptoms, checks, and outcomes in a troubleshooting log.",
+            "Practice separating observations from interpretations in problem-solving notes."
+          ],
+          "intermediateObjectives": [
+            "Write a reusable troubleshooting template for a common instrument issue.",
+            "Use a structured approach to document root causes and corrective actions."
+          ],
+          "nextSteps": [
+            "Review a sample troubleshooting log and identify the information it captures.",
+            "Write up one past experimental problem using symptom, cause, action, and result.",
+            "Create a checklist for recurring issues in your lab workflow."
+          ],
+          "activity": "recommendation_only"
+        },
+        {
+          "category": "Technical methods",
+          "basis": "explicit",
+          "requirementType": "skill",
+          "id": "skill-10",
+          "name": "spectroscopic ellipsometry",
+          "importance": "preferred",
+          "status": "unknown",
+          "jobQuote": "Familiarity with spectroscopic ellipsometry is preferred",
+          "backgroundQuote": "I have not stated whether I have experience with spectroscopic ellipsometry.",
+          "rationale": "The job lists spectroscopic ellipsometry as preferred, but the background explicitly says the learner has not stated whether they have experience with it. That leaves the skill unconfirmed rather than absent.",
+          "clarification": "Do you have any hands-on or coursework experience with spectroscopic ellipsometry, or related thin-film optical characterization methods?",
+          "beginnerObjectives": [
+            "Learn what spectroscopic ellipsometry measures and where it is used.",
+            "Become familiar with the basic outputs: Ψ, Δ, and model fitting ideas."
+          ],
+          "intermediateObjectives": [
+            "Interpret example ellipsometry spectra and fitting results.",
+            "Compare ellipsometry with other optical characterization methods you have used."
+          ],
+          "nextSteps": [
+            "Read a short overview of ellipsometry terminology and measurement geometry.",
+            "Look at example data sets and practice describing what the spectra indicate.",
+            "Relate any thin-film or optical materials work you have done to possible ellipsometry applications."
+          ],
+          "activity": "recommendation_only"
+        }
+      ],
+      "notes": [
+        "AI suggestions can be incomplete or wrong. Review every status before making a plan.",
+        "Missing information is not missing competence. Unknown items remain clarification tasks unless you choose otherwise.",
+        "Job-first inventory: every extracted requirement was compared; AI extraction can still miss or misinterpret items. Review coverage is not a hiring-fit score.",
+        "Saved plans and progressive lessons are separately generated by AI. Prepared SPC practice follows reviewed rules.",
+        "Unverifiable job citations are excluded; unverifiable background citations become unknown rather than gaps. Review for missed requirements."
+      ],
+      "coverLetterReview": []
+    },
+    "finishedAt": "2026-12-03T03:25:34.840Z",
+    "checks": {
+      "accepted": true,
+      "controlNeed": true,
+      "spcNeed": true,
+      "ellipsometry": true,
+      "strength": true,
+      "uniqueReferences": true
+    },
+    "postResponseHarnessError": "r.ok is not a function",
+    "evaluatedAt": "2026-12-03T03:28:13.335Z",
+    "note": "One valid live response retained; corrected Response.ok property handling and evaluated already-retained output. No second live analysis call made.",
+    "localProjection": {
+      "version": 1,
+      "groups": [
+        {
+          "id": "skill-1",
+          "title": "develop automated instrument-control routines in Python",
+          "bucket": "core",
+          "memberIds": [
+            "skill-1"
+          ]
+        },
+        {
+          "id": "skill-2",
+          "title": "Python",
+          "bucket": "core",
+          "memberIds": [
+            "skill-2"
+          ]
+        },
+        {
+          "id": "skill-3",
+          "title": "acquire optical measurements",
+          "bucket": "core",
+          "memberIds": [
+            "skill-3"
+          ]
+        },
+        {
+          "id": "skill-4",
+          "title": "analyze optical measurements",
+          "bucket": "core",
+          "memberIds": [
+            "skill-4"
+          ]
+        },
+        {
+          "id": "skill-5",
+          "title": "use statistical process control to monitor measurement repeatability",
+          "bucket": "core",
+          "memberIds": [
+            "skill-5",
+            "skill-6",
+            "skill-7"
+          ]
+        },
+        {
+          "id": "skill-8",
+          "title": "document calibration procedures",
+          "bucket": "core",
+          "memberIds": [
+            "skill-8"
+          ]
+        },
+        {
+          "id": "skill-9",
+          "title": "document troubleshooting procedures",
+          "bucket": "core",
+          "memberIds": [
+            "skill-9"
+          ]
+        },
+        {
+          "id": "skill-10",
+          "title": "spectroscopic ellipsometry",
+          "bucket": "preferred",
+          "memberIds": [
+            "skill-10"
+          ]
+        }
+      ],
+      "selectedIds": [
+        "skill-1",
+        "skill-2",
+        "skill-3",
+        "skill-4",
+        "skill-5",
+        "skill-10"
+      ],
+      "visibleIds": [
+        "skill-1",
+        "skill-2",
+        "skill-3",
+        "skill-4",
+        "skill-5",
+        "skill-10"
+      ]
+    }
+  },
+  "harnessHistory": {
+    "initialTestRun": "One unavailable jest-dom matcher and a cross-realm URL passed to fs caused new test harness failures; corrected, final complete suite passed.",
+    "firstOpticalRequest": {
+      "startedAt": "2026-12-03T03:24:29.994Z",
+      "method": "One real live analysis API request; exact original T1; no cover letter; no new model plan/lesson request",
+      "input": {
+        "job": "Fictional role: Optical Instrumentation Engineer at Example Photonics. Develop automated instrument-control routines in Python, acquire and analyze optical measurements, use statistical process control to monitor measurement repeatability, and document calibration and troubleshooting procedures. Familiarity with spectroscopic ellipsometry is preferred.",
+        "background": "Final-year chemistry PhD researching optical materials. I have hands-on spectroscopy, experimental design, optical alignment, and data analysis experience. I use Python to plot and fit data, but have not used it to control instruments. I have no formal statistical process control training. I have not stated whether I have experience with spectroscopic ellipsometry."
+      },
+      "criteria": "Accepted; Python instrument-control and SPC potential needs, optical/data evidence, preferred/unconfirmed ellipsometry; requirement reference coverage remains intact",
+      "result": "Fail",
+      "status": 400,
+      "output": {
+        "code": "INVALID_INPUT",
+        "error": "Analysis did not start. Provide both fields and a mode, within 12,000 characters each. No input is silently truncated. For a longer posting analyze labeled parts separately, continuing with the next part; each result covers only that part, not the whole posting.",
+        "fields": {}
+      },
+      "finishedAt": "2026-12-03T03:24:30.065Z"
+    },
+    "postResponseProcessingError": "Valid live response returned 200 and was retained, but the harness then called Response.ok as a function. Corrected local evaluation of retained output; no additional live request.",
+    "testingHelper": "subagent config kind testing was unavailable; supported Clerk programmatic browser sign-in therefore not used. Local guest Chromium and direct store integration clearly separated."
+  },
+  "limits": [
+    "Conservative curated phrase/context semantic normalization, not arbitrary semantic equivalence; unfamiliar paraphrases can remain separate",
+    "Current signed-in UI save/reload/resume Not run; React remount and actual PostgreSQL store read/write passed",
+    "No new human usability timing, expert content validation, keyboard/screen-reader/physical-device certification",
+    "Historical live lesson authoring remains Partial; no new lesson generation attempted"
+  ]
+}

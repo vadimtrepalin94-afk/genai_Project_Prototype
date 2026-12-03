@@ -6,8 +6,8 @@ import {
   GenerateLearningModuleBody, RecordLearningEventBody, ReportLearningModuleBody,
 } from "@workspace/api-zod";
 import { ownedJob, publicJob, persist, summaries, insertJob, removeJob } from "../lib/learning/store";
-import { applyEvent, fail, freshProgress, LearningError, sourceHash, validateSnapshot, type StoredModule } from "../lib/learning/domain";
-import { generatePlan } from "../lib/learning/generation";
+import { applyEvent, fail, freshProgress, LearningError, sourceHash, validateSnapshot, isReviewExtension, type StoredModule } from "../lib/learning/domain";
+import { generatePlan, extendReviewBacklog } from "../lib/learning/generation";
 import { generateProgressive } from "../lib/learning/progressive";
 import { getClerkProxyHost } from "../middlewares/clerkProxyMiddleware";
 
@@ -65,9 +65,10 @@ router.put("/jobs/:jobId", wrap(async (req, res, owner) => {
   checkRevision(row.revision, input.expectedRevision);
   if (!input.consent) fail(400, "SAVE_CONSENT", "Confirm saving to your account.");
   validateSnapshot(input.snapshot);
-  const changed = sourceHash(row.data.snapshot) !== sourceHash(input.snapshot);
+  const changed = sourceHash(row.data.snapshot) !== sourceHash(input.snapshot) && !isReviewExtension(row.data.snapshot, input.snapshot);
   row.data.snapshot = input.snapshot;
   if (changed) delete row.data.lastModuleId;
+  else extendReviewBacklog(row.data.plans, input.snapshot, row.sourceRevision);
   res.json(await persist(row, input.expectedRevision, { role: input.role?.trim() ?? row.role, company: input.company?.trim() ?? row.company, sourceRevision: row.sourceRevision + Number(changed) }));
 }));
 router.delete("/jobs/:jobId", wrap(async (req, res, owner) => { await removeJob(owner, id(req)); res.status(204).end(); }));

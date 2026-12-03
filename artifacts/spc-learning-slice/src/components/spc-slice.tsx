@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   analyzeSkills, useGetAnalysisStatus,
-  type AnalysisError, type AnalysisInput, type ReviewedSnapshot, type SkillAnalysis, type SkillFinding,
+  type AnalysisError, type AnalysisInput, type ReviewedSnapshot, type SkillAnalysis, type SkillFinding, type SkillReviewScope,
 } from "@workspace/api-client-react";
 import { useAnalysisSources } from "@/hooks/use-analysis-sources";
 import { SourceInputs } from "@/components/sources/source-inputs";
 import { SourceSummary } from "@/components/sources/source-summary";
 import { CoverLetterReview } from "@/components/cover-letter-review";
+import { SkillReviewList } from "@/components/skill-review-list";
+import { createReviewScope, confirmGroup } from "@/lib/review-inventory";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
@@ -64,6 +66,7 @@ export type SpcSliceProps = {
   active?: boolean;
   /** Rehydrates a reviewed saved snapshot. Read once on mount; remount (key) to load another. */
   initialSnapshot?: ReviewedSnapshot;
+  reviewRequest?: number;
   /** Called with the complete reviewed snapshot whenever it is valid, or null when it is not. */
   onSnapshotChange?: (snapshot: ReviewedSnapshot | null) => void;
   /** Save panel or other accessory rendered below the current step. */
@@ -74,7 +77,7 @@ export type SpcSliceProps = {
   variant?: "draft" | "saved";
 };
 
-export function SpcSlice({ initialSnapshot, onSnapshotChange, accessory, context, variant = "draft", active = true }: SpcSliceProps = {}) {
+export function SpcSlice({ initialSnapshot, onSnapshotChange, accessory, context, variant = "draft", active = true, reviewRequest = 0 }: SpcSliceProps = {}) {
   const status = useGetAnalysisStatus();
   const init = useRef(initialSnapshot).current;
   const initP = useMemo(() => (init ? readPractice(init.practice) : null), [init]);
@@ -86,6 +89,7 @@ export function SpcSlice({ initialSnapshot, onSnapshotChange, accessory, context
   const [loading, setLoading] = useState(false);
   const [reqErr, setReqErr] = useState<ReqErr | null>(null);
   const [analysis, setAnalysis] = useState<SkillAnalysis | null>(init?.analysis ?? null);
+  const [reviewScope, setReviewScope] = useState<SkillReviewScope | undefined>(init?.reviewScope);
   // Rehydration: the analyzed key is the key of the rehydrated sources, so nothing is treated as stale.
   const [analyzedKey, setAnalyzedKey] = useState<string | null>(init ? src.key : null);
   const [analyzedLabels, setAnalyzedLabels] = useState<{ job: string; bg: string; cover: string | null } | null>(
@@ -105,18 +109,19 @@ export function SpcSlice({ initialSnapshot, onSnapshotChange, accessory, context
   const genRef = useRef(0);
   const sentKeyRef = useRef<string | null>(null);
 
-  const plan = useMemo(() => (analysis ? buildLearningPlan(analysis, corr) : null), [analysis, corr]);
+  const plan = useMemo(() => (analysis ? buildLearningPlan(analysis, corr, reviewScope) : null), [analysis, corr, reviewScope]);
 
-  // Report the reviewed snapshot (only when every finding is confirmed and it matches the effective inputs).
+  // Legacy snapshots require full review; scoped snapshots save reviewed
+  // decisions plus the intact deferred inventory, never inferred deficits.
   const snapCbRef = useRef(onSnapshotChange); snapCbRef.current = onSnapshotChange;
   const snapshot = useMemo<ReviewedSnapshot | null>(() => {
     if (!analysis || !plan?.ready || analyzedKey !== src.key || !src.effJob || !src.effBg) return null;
-    if (analysis.skills.some((f) => !corr[f.id]?.reviewed)) return null;
+    if (!reviewScope && analysis.skills.some((f) => !corr[f.id]?.reviewed)) return null;
     const practice: Practice = { step, phase, exp, route, started, qs, reconciled };
-    const out: ReviewedSnapshot = { job: src.effJob, background: src.effBg, mode: analysis.source, analysis, corrections: corr, practice: practice as unknown as Record<string, unknown> };
+    const out: ReviewedSnapshot = { job: src.effJob, background: src.effBg, mode: analysis.source, analysis, corrections: corr, practice: practice as unknown as Record<string, unknown>, ...(reviewScope ? { reviewScope } : {}) };
     if (src.effCover) out.coverLetter = src.effCover;
     return out;
-  }, [analysis, plan?.ready, analyzedKey, src.key, src.effJob, src.effBg, src.effCover, corr, step, phase, exp, route, started, qs, reconciled]);
+  }, [analysis, plan?.ready, analyzedKey, src.key, src.effJob, src.effBg, src.effCover, corr, step, phase, exp, route, started, qs, reconciled, reviewScope]);
   const lastSent = useRef<string | undefined>(undefined);
   useEffect(() => {
     const k = snapshot ? JSON.stringify(snapshot) : "null";
@@ -156,7 +161,8 @@ export function SpcSlice({ initialSnapshot, onSnapshotChange, accessory, context
 
   const resetPractice = () => { setQs(freshQ()); setStarted([]); setPhase("plan"); setExp(null); setRoute(null); };
   const cancelPending = () => { genRef.current++; abortRef.current?.abort(); abortRef.current = null; sentKeyRef.current = null; setLoading(false); };
-  const clearAnalysis = () => { setAnalysis(null); setAnalyzedKey(null); setAnalyzedLabels(null); setReconciled({}); setCorr({}); resetPractice(); };
+  const clearAnalysis = () => { setAnalysis(null); setReviewScope(undefined); setAnalyzedKey(null); setAnalyzedLabels(null); setReconciled({}); setCorr({}); resetPractice(); };
+  useEffect(() => { if (reviewRequest && analysis) go(2); }, [reviewRequest]);
 
   // Any change to what would be sent (method switch, edit, review untick, cover include)
   // cancels a pending request and clears results built from the old sources.
@@ -203,7 +209,7 @@ export function SpcSlice({ initialSnapshot, onSnapshotChange, accessory, context
       const res = await analyzeSkills(input, { signal: ctrl.signal });
       if (gen !== genRef.current) return;
       sentKeyRef.current = null;
-      setAnalysis(res); setAnalyzedKey(sentKey); setAnalyzedLabels(labels); setReconciled({}); setCorr(initialCorrections(res));
+      setAnalysis(res); setReviewScope(createReviewScope(res, src.effJob ?? "")); setAnalyzedKey(sentKey); setAnalyzedLabels(labels); setReconciled({}); setCorr(initialCorrections(res));
       resetPractice(); setStaleNotice(false); setLoading(false);
       setAnnounce(`Analysis ready with ${res.skills.length} findings.`);
       // The current render still has the previous analysis, so canReach(2)
@@ -275,7 +281,7 @@ export function SpcSlice({ initialSnapshot, onSnapshotChange, accessory, context
     return c.experience === "some" && c.practiceRequested ? `${e}, practice requested` : e;
   };
 
-  const renderFinding = (f: SkillFinding) => {
+  const renderFinding = (f: SkillFinding, memberIds?: string[]) => {
     const c = corr[f.id]; if (!c) return null;
     const elig = isEligibility(f);
     const legacy = !c.experience;
@@ -338,7 +344,7 @@ export function SpcSlice({ initialSnapshot, onSnapshotChange, accessory, context
             <><span className="ok" data-testid={`text-confirmed-${f.id}`}>Confirmed: {confirmedLabel(c)}{!elig && c.experience === "none" ? " · learner-confirmed learning gap" : ""}</span>
               <button type="button" className="btn alt sm" onClick={() => setC(f.id, { reviewed: false })} data-testid={`button-edit-${f.id}`}>Change</button></>
           ) : (
-            <button type="button" className="btn sm" disabled={unreconciled > 0} onClick={() => setC(f.id, { reviewed: true })} data-testid={`button-confirm-${f.id}`}>Confirm this finding</button>
+            <button type="button" className="btn sm" disabled={unreconciled > 0} onClick={() => memberIds ? setCorr(prev => confirmGroup(prev, memberIds, f.id)) : setC(f.id, { reviewed: true })} data-testid={`button-confirm-${f.id}`}>Confirm this {memberIds ? "competency" : "finding"}</button>
           )}
         </div>
       </article>
@@ -377,7 +383,7 @@ export function SpcSlice({ initialSnapshot, onSnapshotChange, accessory, context
               <legend>How should this be analyzed?</legend>
               <label className={`opt${mode === "live" ? " sel" : ""}`}>
                 <input type="radio" name="mode" checked={mode === "live"} onChange={() => { setMode("live"); setLocalErr({}); }} data-testid="radio-mode-live" />
-                <span><strong>Live AI analysis</strong> <span className="tag ai">AI, may be wrong</span><br /><span className="sub">Your text is interpreted by a language model. You review and correct every finding.</span></span>
+                <span><strong>Live AI analysis</strong> <span className="tag ai">AI, may be wrong</span><br /><span className="sub">Your text is interpreted by a language model. Review a prioritized selection, then continue with remaining skills when useful.</span></span>
               </label>
               <label className={`opt${mode === "prepared" ? " sel" : ""}`}>
                 <input type="radio" name="mode" checked={mode === "prepared"} onChange={() => { setMode("prepared"); setLocalErr({}); }} data-testid="radio-mode-prepared" />
@@ -470,11 +476,12 @@ export function SpcSlice({ initialSnapshot, onSnapshotChange, accessory, context
               <CoverLetterReview notes={coverNotes} sent={!!analyzedLabels?.cover} reconciled={reconciled} onReconcile={(i, v) => setReconciled((r) => ({ ...r, [i]: v }))} />
             )}
             {unreconciled > 0 && <p className="note warn" role="status" data-testid="text-reconcile-needed">{unreconciled} cover-letter contradiction{unreconciled > 1 ? "s" : ""} to reconcile before you confirm findings.</p>}
-            <p className="progress-line" data-testid="text-reviewed-count">{reviewedCount} of {analysis.skills.length} findings confirmed · {analysis.skills.length - reviewedCount} still to review</p>
+            <p className="progress-line" data-testid="text-reviewed-count">{reviewedCount} of {analysis.skills.length} original evidence-entry decisions confirmed{!reviewScope && ` · ${analysis.skills.length - reviewedCount} still to review`}</p>
             <p className="sub">Choose as many findings as you need to; nothing limits how many you mark as learning needs. A manageable first plan is built later, and the rest stay visible as a backlog.</p>
 
             {analysis.skills.length === 0 && <p className="note" data-testid="text-no-findings">No skill findings were returned. Edit your sources and analyze again.</p>}
-            {groups.map(([cat, list]) => {
+            {!reviewScope && <p><button type="button" className="btn" onClick={() => setReviewScope(createReviewScope(analysis, src.effJob ?? "", corr))} data-testid="button-use-prioritized">Use prioritized review — preserve all existing decisions</button></p>}
+            {reviewScope ? <SkillReviewList analysis={analysis} corrections={corr} scope={reviewScope} onScope={setReviewScope} renderFinding={renderFinding} /> : groups.map(([cat, list]) => {
               const done = list.filter((f) => corr[f.id]?.reviewed).length;
               return (
                 <details key={cat} className="inv-group" open={done < list.length || undefined} data-testid={`group-category-${cat}`}>
@@ -491,7 +498,8 @@ export function SpcSlice({ initialSnapshot, onSnapshotChange, accessory, context
               <button type="button" className="btn alt" onClick={() => go(1)} data-testid="button-back-1">Edit sources</button>
               <button type="button" className="btn" disabled={!plan?.ready} onClick={() => { setPhase("plan"); go(3); }} data-testid="button-generate-plan">Generate learning plan</button>
             </div>
-            {!plan?.ready && analysis.skills.length > 0 && <p className="sub" data-testid="text-confirm-needed">Confirm every finding to generate the plan.</p>}
+            {!plan?.ready && analysis.skills.length > 0 && <p className="sub" data-testid="text-confirm-needed">{reviewScope ? "Confirm at least one competency to create a plan from reviewed decisions only." : "Confirm every finding, or switch to prioritized review, to generate the plan."}</p>}
+            {reviewScope && plan?.ready && <p className="sub">Your plan uses reviewed decisions only. {plan.unreviewedIds.length} source entries are unreviewed, not confirmed deficits. Return to review and save later decisions to add needs without erasing earlier learning.</p>}
           </section>
         )}
 
@@ -502,6 +510,7 @@ export function SpcSlice({ initialSnapshot, onSnapshotChange, accessory, context
             {phase === "plan" && (
               <div data-testid="panel-plan">
                 <p className="note">Built by fixed rules from your confirmed corrections, reusing the objectives the analysis suggested. Required items come first. It is a set of recommendations, not completed courses.</p>
+                {reviewScope && <p className="sub" data-testid="text-plan-review-scope">Only reviewed competencies are assessed here; {plan.unreviewedIds.length} source entries remain unreviewed. Deferred items are neither confirmed gaps nor assumed strengths.</p>}
                 <h3>Learning priorities</h3>
                 {plan.learning.length === 0 ? <p className="sub" data-testid="text-no-learning">No confirmed learning needs.</p> : (
                   <ol className="plan">

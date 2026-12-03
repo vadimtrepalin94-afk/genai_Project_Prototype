@@ -156,3 +156,9 @@ The controlled save-outage browser check also exposed an inaccurate generic mess
 ### Risk response
 
 A supplied quote establishes provenance, not that an inference is true. Omitted experience remains unconfirmed; authoritative learner corrections and added experience drive the eligible learning-need set. T5 explicitly tests that correcting omitted ellipsometry to already experienced excludes it from deficits while keeping confirmed uncertainty training. A failed model identity check is now reported as a system/model issue, not evidence of poor learner input. Neither review counts nor completion metrics are hiring scores.
+
+## Later usability revision — December 3, 2026
+
+The user independently reported 51 partly redundant skill items made review overwhelming; their original input was not supplied. [The focused review revision](skill-review-usability-revision.md) appends the rationale, conservative semantic grouping, per-category first-review limits, working continuation, saved scope/backlog handling, actual methods and evidence. Its synthetic 51-item case is not presented as their exact input.
+
+The original T3 result remains **Pass for full twelve-requirement coverage**. The new display expectation is **eight initially selected plus four deferred**, not twelve expanded at once; all twelve original references remain available. A new live optical API regression passed. These usability results do not erase any historical failure or resolve the separate Partial live lesson-authoring journey.

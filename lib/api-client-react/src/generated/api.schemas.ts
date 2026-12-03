@@ -234,6 +234,38 @@ export type ReviewedSnapshotCorrections = {[key: string]: ReviewedCorrection};
 
 export type ReviewedSnapshotPractice = { [key: string]: unknown };
 
+export type SkillReviewScopeVersion = typeof SkillReviewScopeVersion[keyof typeof SkillReviewScopeVersion];
+
+
+export const SkillReviewScopeVersion = {
+  NUMBER_1: 1,
+} as const;
+
+export type SkillReviewGroupBucket = typeof SkillReviewGroupBucket[keyof typeof SkillReviewGroupBucket];
+
+
+export const SkillReviewGroupBucket = {
+  core: 'core',
+  preferred: 'preferred',
+  unspecified: 'unspecified',
+  eligibility: 'eligibility',
+} as const;
+
+export interface SkillReviewGroup {
+  id: string;
+  title: string;
+  bucket: SkillReviewGroupBucket;
+  /** @minItems 1 */
+  memberIds: string[];
+}
+
+export interface SkillReviewScope {
+  version: SkillReviewScopeVersion;
+  groups: SkillReviewGroup[];
+  selectedIds: string[];
+  visibleIds?: string[];
+}
+
 export interface ReviewedSnapshot {
   /**
      * @minLength 1
@@ -251,6 +283,7 @@ export interface ReviewedSnapshot {
   analysis: SkillAnalysis;
   corrections: ReviewedSnapshotCorrections;
   practice: ReviewedSnapshotPractice;
+  reviewScope?: SkillReviewScope;
 }
 
 export interface LearningJobInput {

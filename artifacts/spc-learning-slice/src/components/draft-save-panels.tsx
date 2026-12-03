@@ -26,7 +26,7 @@ export function GuestSavePanel({ snapshot }: { snapshot: ReviewedSnapshot | null
   return (
     <section className="savepanel" aria-labelledby="h-guest-save" data-testid="panel-guest-save">
       <h2 id="h-guest-save">Keep this reviewed job</h2>
-      <p>Your findings are reviewed. As a guest, nothing is stored: it clears when you reload. To keep it and get a personalized plan with short lessons, sign in and save it.</p>
+      <p>Your confirmed decisions and any remaining inventory can be saved together. As a guest, nothing is stored: it clears when you reload. To keep this review and get a personalized plan with short lessons, sign in and save it.</p>
       <div className="row"><button type="button" className="btn" onClick={() => { setErr(null); setOpen(true); }} data-testid="button-sign-in-to-save">Sign in to save</button></div>
       {err && <p className="note warn" role="alert" data-testid="error-handoff">{err}</p>}
       <AlertDialog open={open} onOpenChange={setOpen}>

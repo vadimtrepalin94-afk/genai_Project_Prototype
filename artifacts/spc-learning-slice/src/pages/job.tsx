@@ -53,6 +53,7 @@ function JobWorkspace({ job, refetching }: { job: LearningJob; refetching: boole
   const [tab, setTab] = useState<"learn" | "summary" | "edit">(new URLSearchParams(search).get("view") === "summary" ? "summary" : "learn");
   const curPlan = [...job.plans].reverse().find((p) => p.sourceRevision === job.sourceRevision) ?? null;
   const [editorEpoch, setEditorEpoch] = useState(0);
+  const [reviewRequest, setReviewRequest] = useState(0);
   const [editSnap, setEditSnap] = useState<ReviewedSnapshot | null>(job.snapshot);
   const [role, setRole] = useState(job.role);
   const [company, setCompany] = useState(job.company);
@@ -87,7 +88,7 @@ function JobWorkspace({ job, refetching }: { job: LearningJob; refetching: boole
         <div><label htmlFor="ed-company">Company</label><input id="ed-company" className="inp" maxLength={160} value={company} onChange={(e) => setCompany(e.target.value)} data-testid="input-edit-company" /></div>
       </div>
       {!editSnap ? (
-        <p className="note warn" role="status" data-testid="text-save-blocked">Not savable yet: confirm every finding and keep the analyzed sources unchanged (or analyze again). The saved version is untouched.</p>
+        <p className="note warn" role="status" data-testid="text-save-blocked">Not savable yet: confirm a competency in prioritized review, or finish legacy full review. Keep sources unchanged or analyze again; the saved version is untouched.</p>
       ) : (
         <p className="sub" data-testid="text-dirty">{dirty ? "Unsaved changes, including your exact SPC practice position." : "Everything here matches the saved version."} Changing reviewed text or corrections makes earlier plans previous-input versions.</p>
       )}
@@ -124,7 +125,7 @@ function JobWorkspace({ job, refetching }: { job: LearningJob; refetching: boole
           </button>
         </div>
         <div role="tabpanel" id="p-learn" aria-labelledby="t-learn" hidden={tab !== "learn"}>
-          <PlanView job={job} runner={runner} onOpenSpc={() => setTab("edit")} />
+          <PlanView job={job} runner={runner} onOpenSpc={() => setTab("edit")} onReview={() => { setTab("edit"); setReviewRequest(n => n + 1); }} />
         </div>
         <div role="tabpanel" id="p-sum" aria-labelledby="t-sum" hidden={tab !== "summary"} data-testid="panel-job-summary">
           {!curPlan || curPlan.modules.length === 0 ? (
@@ -140,7 +141,7 @@ function JobWorkspace({ job, refetching }: { job: LearningJob; refetching: boole
         </div>
       </div>
       <div role="tabpanel" id="p-edit" aria-labelledby="t-edit" hidden={tab !== "edit"}>
-        <SpcSlice key={editorEpoch} active={tab === "edit"} variant="saved" initialSnapshot={job.snapshot} onSnapshotChange={setEditSnap}
+        <SpcSlice key={editorEpoch} active={tab === "edit"} variant="saved" reviewRequest={reviewRequest} initialSnapshot={job.snapshot} onSnapshotChange={setEditSnap}
           context={<p className="ctxline" data-testid="text-editor-context">Editing the saved reviewed snapshot. Text comes from what you reviewed; original files were not kept. Changes are stored only when you press Save changes.</p>}
           accessory={savePanel} />
       </div>

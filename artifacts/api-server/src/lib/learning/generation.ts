@@ -27,18 +27,33 @@ async function request<T extends z.ZodType>(schema: T, name: string, instruction
   return schema.parse(JSON.parse(response.choices[0]?.message.content ?? ""));
 }
 export function learningNeeds(s: Snapshot) {
-  return s.analysis.skills.filter(f => {
+  const candidates = s.analysis.skills.filter(f => {
     const c = s.corrections[f.id];
     if (f.requirementType === "eligibility" || !c?.reviewed || c.status === "reject") return false;
     if (c.experience) return c.experience === "none" || (c.experience === "some" && c.practiceRequested === true);
     return c.status === "needs_learning"; // compatible with older reviewed snapshots
   });
+  if (!s.reviewScope) return candidates;
+  return s.reviewScope.groups.flatMap(g => {
+    const decisions = g.memberIds.filter(id => s.corrections[id]?.reviewed).map(id => s.corrections[id]);
+    if (new Set(decisions.map(c => `${c.status}:${c.experience ?? ""}:${!!c.practiceRequested}`)).size > 1) return [];
+    const candidate = candidates.find(f => g.memberIds.includes(f.id));
+    return candidate ? [candidate] : [];
+  });
+}
+export function extendReviewBacklog(plans: StoredPlan[], snapshot: Snapshot, sourceRevision: number) {
+  const needs = learningNeeds(snapshot);
+  for (const plan of plans.filter(p => p.sourceRevision === sourceRevision)) {
+    const assigned = new Set(plan.modules.flatMap(m => m.skillIds));
+    const covered = (id: string) => assigned.has(id) || snapshot.reviewScope?.groups.some(g => g.memberIds.includes(id) && g.memberIds.some(member => assigned.has(member)));
+    plan.backlog = needs.filter(f => !covered(f.id)).map(f => f.id);
+  }
 }
 export async function generatePlan(snapshot: Snapshot, sourceRevision: number, requestAI: typeof request = request, selectedIds?: string[]): Promise<StoredPlan> {
   const allNeeds = learningNeeds(snapshot);
   const eligible = selectedIds?.length ? allNeeds.filter(f => selectedIds.includes(f.id)) : allNeeds;
   if (selectedIds?.some(id => !eligible.some(f => f.id === id))) fail(400, "REVIEW_SCOPE", "Choose only confirmed learning needs or requested practice from your backlog.");
-  const clarifications = snapshot.analysis.skills.filter(f => snapshot.corrections[f.id]?.status === "unsure")
+  const clarifications = snapshot.analysis.skills.filter(f => snapshot.corrections[f.id]?.reviewed && snapshot.corrections[f.id]?.status === "unsure")
     .map(f => `${f.name} (${f.importance}): ${f.clarification}`);
   const base = { id: randomUUID(), sourceRevision, createdAt: new Date().toISOString(), clarifications };
   if (!eligible.length) return { ...base, source: "no_learning_needs", introduction: "No user-confirmed learning needs remain. Clarify unknown experience if useful; no AI learning deficits were invented.", modules: [] };
@@ -48,7 +63,7 @@ export async function generatePlan(snapshot: Snapshot, sourceRevision: number, r
     `Generate AT MOST ${maximum} prioritized focused modules from the ${eligible.length} allowed reviewed needs, fewer if appropriate. Never create more modules than distinct allowed skills. Map ONLY to allowed skillIds, each allowed ID in at most ONE module. Prioritize required over preferred. Each has 3–6 main objectives where justified, role relevance, estimated study minutes and prerequisiteIndexes referring only to EARLIER modules (zero based). Do not make unrelated skills prerequisites just because one module is earlier. Respect chosen level: BEGINNER foundations and simple applications; INTERMEDIATE objectives must require interpreting evidence, debugging, calculations or multi-step decisions, NOT merely understanding basic terminology. A full module will later have 3–5 progressive sections and about 8–12 meaningful activities where justified. Do not generate lessons yet. Do not add extra skills. Requested practice is not a deficit.`, {
       job: snapshot.job, background: snapshot.background,
       reviewedNeeds: eligible.map(f => ({ id: f.id, name: f.name, importance: f.importance, jobQuote: f.jobQuote, correction: snapshot.corrections[f.id] })),
-      notLearningDeficits: snapshot.analysis.skills.filter(f => !eligible.some(e => e.id === f.id)).map(f => ({ name: f.name, status: snapshot.corrections[f.id]?.status })),
+      notLearningDeficits: snapshot.analysis.skills.filter(f => !eligible.some(e => e.id === f.id)).map(f => ({ name: f.name, status: snapshot.corrections[f.id]?.reviewed ? snapshot.corrections[f.id]?.status : "Unreviewed — not a confirmed deficit or strength" })),
     });
   if (output.modules.length > eligible.length) fail(502, "PLAN_VALIDATION", "The AI invented more modules than reviewed learning needs. Prior saved work is unchanged; retry.");
   const ids = output.modules.map(() => randomUUID()), assigned = new Set<string>();

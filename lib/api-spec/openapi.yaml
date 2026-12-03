@@ -405,6 +405,32 @@ components:
           type: object
           additionalProperties: { $ref: "#/components/schemas/ReviewedCorrection" }
         practice: { type: object, additionalProperties: true }
+        reviewScope: { $ref: "#/components/schemas/SkillReviewScope" }
+    SkillReviewGroup:
+      type: object
+      required: [id, title, bucket, memberIds]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        bucket: { type: string, enum: [core, preferred, unspecified, eligibility] }
+        memberIds:
+          type: array
+          minItems: 1
+          items: { type: string }
+    SkillReviewScope:
+      type: object
+      required: [version, groups, selectedIds]
+      properties:
+        version: { type: integer, enum: [1] }
+        groups:
+          type: array
+          items: { $ref: "#/components/schemas/SkillReviewGroup" }
+        selectedIds:
+          type: array
+          items: { type: string }
+        visibleIds:
+          type: array
+          items: { type: string }
     LearningJobInput:
       type: object
       required: [snapshot, consent]

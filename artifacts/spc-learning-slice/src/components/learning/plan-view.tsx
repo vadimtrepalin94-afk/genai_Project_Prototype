@@ -10,7 +10,7 @@ import { fmtDate } from "@/lib/format";
 
 type Runner = ReturnType<typeof useJobRunner>;
 
-export function PlanView({ job, runner, onOpenSpc }: { job: LearningJob; runner: Runner; onOpenSpc: () => void }) {
+export function PlanView({ job, runner, onOpenSpc, onReview }: { job: LearningJob; runner: Runner; onOpenSpc: () => void; onReview?: () => void }) {
   const [chosen, setChosen] = useState<string[]>([]);
   const plans = job.plans;
   const current = [...plans].reverse().find((p) => p.sourceRevision === job.sourceRevision) ?? null;
@@ -55,6 +55,11 @@ export function PlanView({ job, runner, onOpenSpc }: { job: LearningJob; runner:
 
   return (
     <div data-testid="panel-learning">
+      {!!job.snapshot.reviewScope && <section className="card">
+        <h2>Review scope</h2><p>Plans use confirmed decisions only. {job.snapshot.reviewScope.groups.filter(g => g.memberIds.some(id => !job.snapshot.corrections[id]?.reviewed)).length} competencies remain unreviewed or partially reviewed; none is assumed to be a gap or satisfied.</p>
+        <button type="button" className="btn alt" onClick={onReview ?? onOpenSpc} data-testid="button-continue-skill-review">Review remaining skills</button>
+        <p className="sub">Save additional decisions to add confirmed needs to the current backlog without erasing lessons or progress. Changing earlier decisions keeps previous plans as historical versions.</p>
+      </section>}
       {plans.length === 0 || !current ? (
         <section className="card gen" data-testid="panel-generate-plan">
           <h2>{plans.length === 0 ? "Personalized learning plan" : "Your inputs changed"}</h2>

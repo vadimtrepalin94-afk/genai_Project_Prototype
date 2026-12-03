@@ -52,16 +52,41 @@ export function matchesRubric(response: string, groups: string[][]) {
   }));
 }
 export function validateSnapshot(s: Snapshot) {
+  if (s.reviewScope) {
+    const scope = s.reviewScope, ids = s.analysis.skills.map(f => f.id), groupIds = scope.groups.map(g => g.id);
+    const members = scope.groups.flatMap(g => g.memberIds);
+    if (new Set(ids).size !== ids.length || new Set(members).size !== ids.length || members.length !== ids.length
+      || members.some(id => !ids.includes(id)) || new Set(groupIds).size !== groupIds.length
+      || scope.groups.some(g => !g.memberIds.includes(g.id))
+      || new Set(scope.selectedIds).size !== scope.selectedIds.length || scope.selectedIds.some(id => !groupIds.includes(id))
+      || scope.visibleIds?.some(id => !scope.selectedIds.includes(id)))
+      fail(400, "REVIEW_SCOPE", "Review groups must retain every original requirement exactly once. Your work has not been replaced.");
+    if (!ids.some(id => s.corrections[id]?.reviewed)) fail(400, "REVIEW_REQUIRED", "Confirm at least one competency before saving.");
+  }
   for (const f of s.analysis.skills) {
-    if (!s.corrections[f.id]?.reviewed) fail(400, "REVIEW_REQUIRED", "Confirm every finding before saving.");
+    if (!s.reviewScope && !s.corrections[f.id]?.reviewed) fail(400, "REVIEW_REQUIRED", "Confirm every finding before saving.");
     if (!sourceExcerpt(s.job, f.jobQuote)) fail(400, "STALE_SOURCES", "The job text and analysis no longer match. Analyze and review again.");
     if (f.backgroundQuote && !sourceExcerpt(s.background, f.backgroundQuote)) fail(400, "STALE_SOURCES", "The background and analysis no longer match. Analyze and review again.");
   }
   if (Buffer.byteLength(JSON.stringify(s.practice)) > 40000) fail(400, "STATE_LIMIT", "Practice state is too large. Keep your current work and retry with a smaller state.");
 }
 export function sourceHash(s: Snapshot) {
-  const { practice: _practice, ...reviewed } = s;
-  return createHash("sha256").update(JSON.stringify(reviewed)).digest("hex");
+  const { practice: _practice, reviewScope: _scope, ...reviewed } = s;
+  return createHash("sha256").update(stableReviewJSON(reviewed)).digest("hex");
+}
+// PostgreSQL JSONB reorders object keys. Key order is not a learner edit.
+function stableReviewJSON(v: unknown): string {
+  if (Array.isArray(v)) return `[${v.map(stableReviewJSON).join(",")}]`;
+  if (v && typeof v === "object") return `{${Object.entries(v).filter(([, x]) => x !== undefined).sort(([a],[b]) => a.localeCompare(b)).map(([k,x]) => `${JSON.stringify(k)}:${stableReviewJSON(x)}`).join(",")}}`;
+  return JSON.stringify(v) ?? "null";
+}
+/** Continuing review is additive only: any changed earlier decision/source
+ * follows the existing stale-plan path instead of silently repurposing work. */
+export function isReviewExtension(before: Snapshot, after: Snapshot) {
+  return !!after.reviewScope && before.job === after.job && before.background === after.background
+    && before.coverLetter === after.coverLetter && before.mode === after.mode
+    && stableReviewJSON(before.analysis) === stableReviewJSON(after.analysis)
+    && Object.entries(before.corrections).every(([id, c]) => !c.reviewed || stableReviewJSON(c) === stableReviewJSON(after.corrections[id]));
 }
 export function validatedLesson(raw: z.infer<typeof lessonSchema>, module: StoredModule): Lesson {
   const required = raw.exercises.filter(e => !e.optional);

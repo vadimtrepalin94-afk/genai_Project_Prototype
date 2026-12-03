@@ -1,4 +1,5 @@
-import type { SkillAnalysis, SkillFinding } from "@workspace/api-client-react";
+import type { SkillAnalysis, SkillFinding, SkillReviewScope } from "@workspace/api-client-react";
+import { reviewedRepresentatives } from "./review-inventory";
 
 /** User-corrected status. Derived from the AI status, then confirmed or changed by the user. */
 export type UserStatus = "needs_learning" | "have_experience" | "unsure" | "reject";
@@ -86,16 +87,18 @@ export type LearningPlan = {
 const rank: Record<SkillFinding["importance"], number> = { required: 0, preferred: 1, unclear: 2 };
 
 /** Deterministic plan from corrected findings. Rejected findings and eligibility requirements are never learning items. */
-export function buildLearningPlan(analysis: SkillAnalysis, corrections: Corrections): LearningPlan {
+export function buildLearningPlan(analysis: SkillAnalysis, corrections: Corrections, scope?: SkillReviewScope): LearningPlan {
   const sorted = analysis.skills
     .map((f, i) => ({ f, i }))
     .sort((a, b) => rank[a.f.importance] - rank[b.f.importance] || a.i - b.i)
     .map((x) => x.f);
   const unreviewedIds = sorted.filter((f) => !corrections[f.id]?.reviewed).map((f) => f.id);
-  const plan: LearningPlan = { ready: unreviewedIds.length === 0 && sorted.length > 0, unreviewedIds, learning: [], clarification: [], strengths: [], eligibility: [], rejectedIds: [] };
-  if (unreviewedIds.length) return plan;
+  const eligible = scope ? reviewedRepresentatives(scope, corrections) : null;
+  const plan: LearningPlan = { ready: scope ? !!eligible?.size : unreviewedIds.length === 0 && sorted.length > 0, unreviewedIds, learning: [], clarification: [], strengths: [], eligibility: [], rejectedIds: [] };
+  if (!scope && unreviewedIds.length) return plan;
   for (const f of sorted) {
     const c = corrections[f.id];
+    if (!c?.reviewed || (eligible && !eligible.has(f.id))) continue;
     const added = c.addedExperience.trim();
     if (c.status === "reject") { plan.rejectedIds.push(f.id); continue; }
     if (isEligibility(f)) { plan.eligibility.push({ id: f.id, name: f.name, importance: f.importance, jobQuote: f.jobQuote, status: c.status }); continue; }

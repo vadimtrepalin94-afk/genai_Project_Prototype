@@ -34,6 +34,7 @@ export const saveLearningJobBodySnapshotCorrectionsAddedExperienceMax = 2000;
 
 
 
+
 export const SaveLearningJobBody = zod.object({
   "role": zod.string().max(saveLearningJobBodyRoleMax).optional(),
   "company": zod.string().max(saveLearningJobBodyCompanyMax).optional(),
@@ -79,7 +80,18 @@ export const SaveLearningJobBody = zod.object({
   "addedExperience": zod.string().max(saveLearningJobBodySnapshotCorrectionsAddedExperienceMax),
   "reviewed": zod.boolean()
 })),
-  "practice": zod.record(zod.string(), zod.unknown())
+  "practice": zod.record(zod.string(), zod.unknown()),
+  "reviewScope": zod.object({
+  "version": zod.literal(1),
+  "groups": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "bucket": zod.enum(['core', 'preferred', 'unspecified', 'eligibility']),
+  "memberIds": zod.array(zod.string()).min(1)
+})),
+  "selectedIds": zod.array(zod.string()),
+  "visibleIds": zod.array(zod.string()).optional()
+}).optional()
 }),
   "consent": zod.boolean()
 })
@@ -91,6 +103,7 @@ export const saveLearningJobResponseSnapshotBackgroundMax = 12000;
 export const saveLearningJobResponseSnapshotCoverLetterMax = 12000;
 
 export const saveLearningJobResponseSnapshotCorrectionsAddedExperienceMax = 2000;
+
 
 
 
@@ -144,7 +157,18 @@ export const SaveLearningJobResponse = zod.object({
   "addedExperience": zod.string().max(saveLearningJobResponseSnapshotCorrectionsAddedExperienceMax),
   "reviewed": zod.boolean()
 })),
-  "practice": zod.record(zod.string(), zod.unknown())
+  "practice": zod.record(zod.string(), zod.unknown()),
+  "reviewScope": zod.object({
+  "version": zod.literal(1),
+  "groups": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "bucket": zod.enum(['core', 'preferred', 'unspecified', 'eligibility']),
+  "memberIds": zod.array(zod.string()).min(1)
+})),
+  "selectedIds": zod.array(zod.string()),
+  "visibleIds": zod.array(zod.string()).optional()
+}).optional()
 }),
   "plans": zod.array(zod.object({
   "backlog": zod.array(zod.string()).optional(),
@@ -285,6 +309,7 @@ export const getLearningJobResponseSnapshotCorrectionsAddedExperienceMax = 2000;
 
 
 
+
 export const GetLearningJobResponse = zod.object({
   "id": zod.string(),
   "role": zod.string(),
@@ -335,7 +360,18 @@ export const GetLearningJobResponse = zod.object({
   "addedExperience": zod.string().max(getLearningJobResponseSnapshotCorrectionsAddedExperienceMax),
   "reviewed": zod.boolean()
 })),
-  "practice": zod.record(zod.string(), zod.unknown())
+  "practice": zod.record(zod.string(), zod.unknown()),
+  "reviewScope": zod.object({
+  "version": zod.literal(1),
+  "groups": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "bucket": zod.enum(['core', 'preferred', 'unspecified', 'eligibility']),
+  "memberIds": zod.array(zod.string()).min(1)
+})),
+  "selectedIds": zod.array(zod.string()),
+  "visibleIds": zod.array(zod.string()).optional()
+}).optional()
 }),
   "plans": zod.array(zod.object({
   "backlog": zod.array(zod.string()).optional(),
@@ -481,6 +517,7 @@ export const updateLearningJobBodyOneSnapshotCorrectionsAddedExperienceMax = 200
 
 
 
+
 export const UpdateLearningJobBody = zod.object({
   "role": zod.string().max(updateLearningJobBodyOneRoleMax).optional(),
   "company": zod.string().max(updateLearningJobBodyOneCompanyMax).optional(),
@@ -526,7 +563,18 @@ export const UpdateLearningJobBody = zod.object({
   "addedExperience": zod.string().max(updateLearningJobBodyOneSnapshotCorrectionsAddedExperienceMax),
   "reviewed": zod.boolean()
 })),
-  "practice": zod.record(zod.string(), zod.unknown())
+  "practice": zod.record(zod.string(), zod.unknown()),
+  "reviewScope": zod.object({
+  "version": zod.literal(1),
+  "groups": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "bucket": zod.enum(['core', 'preferred', 'unspecified', 'eligibility']),
+  "memberIds": zod.array(zod.string()).min(1)
+})),
+  "selectedIds": zod.array(zod.string()),
+  "visibleIds": zod.array(zod.string()).optional()
+}).optional()
 }),
   "consent": zod.boolean()
 }).and(zod.object({
@@ -540,6 +588,7 @@ export const updateLearningJobResponseSnapshotBackgroundMax = 12000;
 export const updateLearningJobResponseSnapshotCoverLetterMax = 12000;
 
 export const updateLearningJobResponseSnapshotCorrectionsAddedExperienceMax = 2000;
+
 
 
 
@@ -593,7 +642,18 @@ export const UpdateLearningJobResponse = zod.object({
   "addedExperience": zod.string().max(updateLearningJobResponseSnapshotCorrectionsAddedExperienceMax),
   "reviewed": zod.boolean()
 })),
-  "practice": zod.record(zod.string(), zod.unknown())
+  "practice": zod.record(zod.string(), zod.unknown()),
+  "reviewScope": zod.object({
+  "version": zod.literal(1),
+  "groups": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "bucket": zod.enum(['core', 'preferred', 'unspecified', 'eligibility']),
+  "memberIds": zod.array(zod.string()).min(1)
+})),
+  "selectedIds": zod.array(zod.string()),
+  "visibleIds": zod.array(zod.string()).optional()
+}).optional()
 }),
   "plans": zod.array(zod.object({
   "backlog": zod.array(zod.string()).optional(),
@@ -752,6 +812,7 @@ export const generateLearningPlanResponseSnapshotCorrectionsAddedExperienceMax =
 
 
 
+
 export const GenerateLearningPlanResponse = zod.object({
   "id": zod.string(),
   "role": zod.string(),
@@ -802,7 +863,18 @@ export const GenerateLearningPlanResponse = zod.object({
   "addedExperience": zod.string().max(generateLearningPlanResponseSnapshotCorrectionsAddedExperienceMax),
   "reviewed": zod.boolean()
 })),
-  "practice": zod.record(zod.string(), zod.unknown())
+  "practice": zod.record(zod.string(), zod.unknown()),
+  "reviewScope": zod.object({
+  "version": zod.literal(1),
+  "groups": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "bucket": zod.enum(['core', 'preferred', 'unspecified', 'eligibility']),
+  "memberIds": zod.array(zod.string()).min(1)
+})),
+  "selectedIds": zod.array(zod.string()),
+  "visibleIds": zod.array(zod.string()).optional()
+}).optional()
 }),
   "plans": zod.array(zod.object({
   "backlog": zod.array(zod.string()).optional(),
@@ -955,6 +1027,7 @@ export const generateLearningModuleResponseSnapshotCorrectionsAddedExperienceMax
 
 
 
+
 export const GenerateLearningModuleResponse = zod.object({
   "id": zod.string(),
   "role": zod.string(),
@@ -1005,7 +1078,18 @@ export const GenerateLearningModuleResponse = zod.object({
   "addedExperience": zod.string().max(generateLearningModuleResponseSnapshotCorrectionsAddedExperienceMax),
   "reviewed": zod.boolean()
 })),
-  "practice": zod.record(zod.string(), zod.unknown())
+  "practice": zod.record(zod.string(), zod.unknown()),
+  "reviewScope": zod.object({
+  "version": zod.literal(1),
+  "groups": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "bucket": zod.enum(['core', 'preferred', 'unspecified', 'eligibility']),
+  "memberIds": zod.array(zod.string()).min(1)
+})),
+  "selectedIds": zod.array(zod.string()),
+  "visibleIds": zod.array(zod.string()).optional()
+}).optional()
 }),
   "plans": zod.array(zod.object({
   "backlog": zod.array(zod.string()).optional(),
@@ -1160,6 +1244,7 @@ export const recordLearningEventResponseSnapshotCorrectionsAddedExperienceMax = 
 
 
 
+
 export const RecordLearningEventResponse = zod.object({
   "id": zod.string(),
   "role": zod.string(),
@@ -1210,7 +1295,18 @@ export const RecordLearningEventResponse = zod.object({
   "addedExperience": zod.string().max(recordLearningEventResponseSnapshotCorrectionsAddedExperienceMax),
   "reviewed": zod.boolean()
 })),
-  "practice": zod.record(zod.string(), zod.unknown())
+  "practice": zod.record(zod.string(), zod.unknown()),
+  "reviewScope": zod.object({
+  "version": zod.literal(1),
+  "groups": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "bucket": zod.enum(['core', 'preferred', 'unspecified', 'eligibility']),
+  "memberIds": zod.array(zod.string()).min(1)
+})),
+  "selectedIds": zod.array(zod.string()),
+  "visibleIds": zod.array(zod.string()).optional()
+}).optional()
 }),
   "plans": zod.array(zod.object({
   "backlog": zod.array(zod.string()).optional(),
@@ -1364,6 +1460,7 @@ export const reportLearningModuleResponseSnapshotCorrectionsAddedExperienceMax =
 
 
 
+
 export const ReportLearningModuleResponse = zod.object({
   "id": zod.string(),
   "role": zod.string(),
@@ -1414,7 +1511,18 @@ export const ReportLearningModuleResponse = zod.object({
   "addedExperience": zod.string().max(reportLearningModuleResponseSnapshotCorrectionsAddedExperienceMax),
   "reviewed": zod.boolean()
 })),
-  "practice": zod.record(zod.string(), zod.unknown())
+  "practice": zod.record(zod.string(), zod.unknown()),
+  "reviewScope": zod.object({
+  "version": zod.literal(1),
+  "groups": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "bucket": zod.enum(['core', 'preferred', 'unspecified', 'eligibility']),
+  "memberIds": zod.array(zod.string()).min(1)
+})),
+  "selectedIds": zod.array(zod.string()),
+  "visibleIds": zod.array(zod.string()).optional()
+}).optional()
 }),
   "plans": zod.array(zod.object({
   "backlog": zod.array(zod.string()).optional(),

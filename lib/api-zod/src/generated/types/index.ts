@@ -58,3 +58,7 @@ export * from './skillFindingBasis';
 export * from './skillFindingImportance';
 export * from './skillFindingRequirementType';
 export * from './skillFindingStatus';
+export * from './skillReviewGroup';
+export * from './skillReviewGroupBucket';
+export * from './skillReviewScope';
+export * from './skillReviewScopeVersion';

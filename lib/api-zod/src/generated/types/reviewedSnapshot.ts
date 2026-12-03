@@ -9,6 +9,7 @@ import type { ReviewedSnapshotCorrections } from './reviewedSnapshotCorrections'
 import type { ReviewedSnapshotMode } from './reviewedSnapshotMode';
 import type { ReviewedSnapshotPractice } from './reviewedSnapshotPractice';
 import type { SkillAnalysis } from './skillAnalysis';
+import type { SkillReviewScope } from './skillReviewScope';
 
 export interface ReviewedSnapshot {
   /**
@@ -27,4 +28,5 @@ export interface ReviewedSnapshot {
   analysis: SkillAnalysis;
   corrections: ReviewedSnapshotCorrections;
   practice: ReviewedSnapshotPractice;
+  reviewScope?: SkillReviewScope;
 }
