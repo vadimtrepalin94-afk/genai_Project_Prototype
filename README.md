@@ -63,9 +63,9 @@ PDF/DOCX/TXT: **5 MiB/file**, PDF **20 pages**, extracted text **100,000 charact
 
 ## Demo Video
 
-[Watch the checkpoint prototype demo (MP4) on Google Drive](https://drive.google.com/file/d/1yNiEcu_R-PCxoFfrFOkW1myS7K2sHXWd/view?usp=sharing).
+[Watch the final JoBridge demo (MP4, 6:03) on Google Drive](https://drive.google.com/file/d/1-AE-X8w2dbyidopf4HgWsMTkW-qiMifZ/view?usp=drivesdk). The recording shows the JoBridge-branded development preview; the public deployment may look different.
 
-The shorter final-project demo is pending. The link above is the checkpoint recording. For the final Canvas assignment, upload the final MP4 directly alongside the public repository URL and link that same video here.
+For the final Canvas assignment, submit the repository URL and upload the same MP4 directly. The [checkpoint demo](https://drive.google.com/file/d/1yNiEcu_R-PCxoFfrFOkW1myS7K2sHXWd/view?usp=sharing) is retained for reference.
 
 ## Development setup and checks
 
