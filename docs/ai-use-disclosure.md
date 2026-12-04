@@ -1,4 +1,4 @@
-# Draft AI-use disclosure — Project Prototype Revision
+# AI-use disclosure: Prototype Revision and JoBridge final project
 
 **For owner review against course policy.** This describes recorded assistance, not a claim of unaided authorship, independent expert validation or completed human testing.
 
@@ -39,3 +39,9 @@ Original uploaded bytes are transient extraction inputs. After review/consent, a
 The [submission's evaluation](prototype-revision-submission.md#five-case-evaluation) preserves initial failures, three repeated live optical analyses, correction-risk evidence and the later shortlist regression. The original manual results are **user-reported**, not Agent-run. Clerk tickets provide real synthetic authentication, not a human signup study. A seeded twelve-activity completion validates save/summary/resume mechanics, not reliable full live course generation or learning effectiveness.
 
 No new model calls were needed to write this submission. Public links were checked read-only; a successful entry page is not a deployed end-to-end evaluation. Complete live lesson authoring, independent expert review, new beginner/accessibility sessions, human signup and the demo video remain pending. The owner should review this disclosure and the writing before hand-in; no such final human approval is fabricated.
+
+## Final-project addendum
+
+Replit Agent assisted with a visual-only redesign request in the development preview. ChatGPT (Bob) helped brainstorm and revise the pitch, build the one-slide presentation, generate its bridge illustration, and edit the speaker notes and practice script. The project owner selected the name **JoBridge**, the slogan and visual metaphor, asked to broaden the pitch from STEM PhDs to STEM graduates, and reported presenting and submitting the slide.
+
+ChatGPT also helped draft the final PRD and the implementation and ethics reflection, link them from the README, and update this disclosure. The drafts use the preserved tests, feedback and project decisions; they do not imply unaided writing or new testing. The project owner should review the reflection for accuracy and personal judgment before submitting. This documentation update did not change the application, run new model evaluations, or submit materials through Canvas.

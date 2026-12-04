@@ -1,15 +1,20 @@
-# STEM Industry Skills — Project Prototype Revision
+# JoBridge
 
-A focused educational prototype helping final-year laboratory STEM PhD students compare a target job with reviewed background evidence, correct potential learning needs and practice without overstating workplace competence.
+JoBridge helps STEM graduates moving into industry see how their experience fits a target job, confirm the gaps and practice what matters. The checkpoint prototype focused on laboratory STEM PhDs; the final pitch broadened the intended audience to STEM graduates.
 
-**Working title, not an approved brand.** Began as the *Current State of Generative AI* First Working Slice; this is the Prototype Revision, not a final PRD or certification.
+Final project for ESTM 60244, Generative AI + Algorithmic Systems. Earlier materials refer to the same prototype as *STEM Industry Skills*.
 
-## Submission entry points
+## Final submission
+
+- **[Final product requirements document](prd-final.md)** — audience, workflow, AI role, feature status and evaluation findings.
+- **[Implementation and ethics reflection](implementation-ethics.md)** — product decisions, safeguards and what the evidence does and does not show.
+
+### Checkpoint evidence
 
 - **[Written Prototype Revision submission](docs/prototype-revision-submission.md)** — three improvements, anonymized feedback, five cases, repeats, same-input comparison, risk response, limitations and priorities.
-- **[Draft AI-use disclosure](docs/ai-use-disclosure.md)** — actual tools/models, prompt excerpts, human decisions, corrected outputs and verification boundaries.
+- **[AI-use disclosure and final-project addendum](docs/ai-use-disclosure.md)** — actual tools/models, prompt excerpts, human decisions, corrected outputs and verification boundaries.
 - **[Validation and version/access record](docs/submission-validation.md)**.
-- **[Demo outline and remaining delivery checklist](docs/demo-video-checklist.md)**.
+- **[Historical checkpoint demo checklist](docs/demo-video-checklist.md)**.
 - Repository: https://github.com/vadimtrepalin94-afk/genai_Project_Prototype .
 
 ## Open the prototype
@@ -58,9 +63,9 @@ PDF/DOCX/TXT: **5 MiB/file**, PDF **20 pages**, extracted text **100,000 charact
 
 ## Demo Video
 
-[Watch the narrated prototype demo (MP4) on Google Drive](https://drive.google.com/file/d/1yNiEcu_R-PCxoFfrFOkW1myS7K2sHXWd/view?usp=sharing).
+[Watch the checkpoint prototype demo (MP4) on Google Drive](https://drive.google.com/file/d/1yNiEcu_R-PCxoFfrFOkW1myS7K2sHXWd/view?usp=sharing).
 
-For the Canvas submission, upload the same MP4 directly alongside the public repository URL.
+The shorter final-project demo is pending. The link above is the checkpoint recording. For the final Canvas assignment, upload the final MP4 directly alongside the public repository URL and link that same video here.
 
 ## Development setup and checks
 
